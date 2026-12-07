@@ -116,6 +116,23 @@ p{text-wrap:pretty}
 .tip b{display:block;font-family:var(--fd);font-weight:600;font-size:16.5px;line-height:1.3;margin-top:3px}
 .tip span{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--ultra-soft);color:var(--ultra)}
 
+.pill{display:inline-flex;align-items:center;gap:10px;margin-bottom:26px;padding:7px 16px 7px 8px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(226,180,79,.4);color:#fff;text-decoration:none;font-size:14.5px;font-weight:500;transition:background .2s}
+.pill:hover{background:rgba(255,255,255,.14)}
+.pill i{font-style:normal;font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;background:var(--gold);color:var(--night);padding:4px 10px;border-radius:999px}
+
+/* ---------- анонс ---------- */
+.next{padding:56px 0 0}
+.next-card{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:40px;align-items:center;padding:44px 48px;border-radius:32px;background:linear-gradient(135deg,#FBF1D9,#F6E3B4);color:var(--night);position:relative;overflow:hidden}
+.next-card::after{content:"";position:absolute;right:-80px;bottom:-140px;width:360px;height:360px;border-radius:50%;border:1px solid rgba(14,26,58,.12);box-shadow:0 0 0 40px rgba(14,26,58,.03)}
+.next-tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7B5A10}
+.next h2{font-size:clamp(26px,3vw,40px);line-height:1.12;margin-top:10px}
+.next p{margin-top:14px;color:#3C4566;max-width:640px}
+.next-meta{position:relative;z-index:1;display:grid;gap:14px}
+.next-meta dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15.5px}
+.next-meta dt{color:#7B5A10;font-weight:600}
+.next-meta .btn{width:100%}
+.next-meta small{color:#5A6484;font-size:13.5px;text-align:center}
+
 /* ---------- секції ---------- */
 .sec{padding:120px 0}
 .sec.tint{background:var(--paper)}
@@ -197,7 +214,7 @@ p{text-wrap:pretty}
 .road span{display:block;color:var(--muted);font-size:15.5px}
 
 /* партнери-печатки */
-.seals{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:28px 22px}
+.seals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 28px}
 .seal{text-align:center}
 .seal svg{width:100%;max-width:168px;aspect-ratio:1;display:block;margin:0 auto}
 .seal .ring{transform-origin:100px 100px;transition:transform 1.2s cubic-bezier(.3,.7,.2,1)}
@@ -277,6 +294,7 @@ p{text-wrap:pretty}
   .gal a:nth-child(4){grid-column:auto}
   .ev.has-img{grid-template-columns:150px 100px minmax(0,1fr) 120px}
   .seals{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .next-card{grid-template-columns:minmax(0,1fr);padding:36px 32px}
   .knor{padding:56px 40px}
 }
 @media(max-width:960px){
@@ -306,6 +324,8 @@ p{text-wrap:pretty}
   .fmt-grid,.row,.foot-grid,.modes{grid-template-columns:minmax(0,1fr)}
   .fmt,.fmt:nth-child(even),.fmt:nth-child(odd){padding:28px 0;border-right:0}
   .knor{padding:44px 24px;border-radius:24px}
+  .next{padding-top:40px}
+  .next-card{padding:28px 22px;border-radius:24px;gap:24px}
   .editions li{grid-template-columns:58px minmax(0,1fr);gap:14px}
   .editions .roman{font-size:30px}
   .seals{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}
@@ -357,7 +377,10 @@ p{text-wrap:pretty}
   <div class="stars" aria-hidden="true"></div>
   <div class="wrap">
     <div class="hero-copy">
+      <div>
+      <a class="pill" id="heroPill" href="#next" hidden><i>Анонс</i><span id="heroPillText"></span></a>
       <h1>Студентська наука, яка виходить за стіни аудиторії</h1>
+      </div>
       <div class="hero-side">
         <p class="lead">Path of Science — наукова спільнота студентів і молодих дослідників. Проводимо міжнародні конференції, видаємо збірники тез, запрошуємо до університету дослідників, аналітиків і дипломатів.</p>
         <div class="hero-act">
@@ -373,6 +396,10 @@ p{text-wrap:pretty}
       <div class="tip" id="tip" aria-hidden="true"></div>
     </div>
   </div>
+</section>
+
+<section class="next" id="next" hidden aria-labelledby="nextTitle">
+  <div class="wrap"><div class="next-card" id="nextCard"></div></div>
 </section>
 
 <section class="sec" id="formats">
@@ -540,8 +567,17 @@ const DATA = {
      Якщо порожньо або сервер недоступний — форма готує текст і відкриває Direct. */
   formEndpoint: "https://script.google.com/macros/s/AKfycbxsv1ukqnYhUT8zoGMTrPb_1JyhLnKuBSwalO319baIZbJgW_ymIi-xTGN9HUIvlds/exec",
 
+  /* Анонс найближчої події. Блок сам ховається після until (РРРР-ММ-ДД). Порожній масив — анонсу немає. */
+  upcoming: [
+    { until:"2026-12-19", tag:"V Міжнародна конференція пам’яті Юрія Кнорозова", title:"Україна – Латинська Америка: українські студії та дипломатія знань", short:"V конференція пам’яті Кнорозова, 18–19 грудня",
+      text:"Ювілейний випуск нашої головної наукової конференції. У центрі — українські студії в Латинській Америці, академічна співпраця та дипломатія знань. Ключова панель: «Українські студії в Латинській Америці: досвід, виклики та перспективи».",
+      meta:[["Коли","18–19 грудня 2026, відкриття 18 грудня о 16:00"],["Де","Київ, гібридний формат"],["Реєстрація","доповідачі й слухачі, до 15 грудня"],["Збірник","матеріали до 31 грудня, за бажанням"]],
+      cta:"Зареєструватися", url:"https://forms.gle/d27a11WjNejwUasb8", deadline:"2026-12-15", post:"p/DgpSnXzDSXQ" }
+  ],
+
   /* Події. Нову подію додавай зверху. kind: conf | dip | lec | course. date — РРРР-ММ-ДД. */
   events: [
+    { date:"2026-11-22", show:"22 листопада 2026", kind:"dip", title:"Молодіжний діалог «Roots and Belonging»", text:"Разом із ГО «Ранганатха» в галереї «Скрипаль на даху»: молодь, дипломати кількох посольств і правозахисники про культурну спадщину та громадянську ідентичність в Україні.", post:"reel/DgGDfeTMS5_" },
     { date:"2026-11-03", show:"3 листопада 2026", kind:"dip", title:"Зустріч із Послом Австрії в Україні Робертом Мюллером", text:"Говорили про українсько-австрійські відносини, дипломатію, безпеку та про те, як молоді будувати кар’єру в дипломатії.", post:"reel/DfRw-xyt7_j" },
     { date:"2026-07-15", show:"15 липня 2026", kind:"lec", title:"Вебінар «Міжкультурні компетенції: кому й навіщо вони потрібні»", text:"Спікерка — Вікторія Спащенко, тренерка з міжкультурної взаємодії. Онлайн, Zoom.", post:"p/DaYkf-NstDl" },
     { date:"2026-05-13", show:"13 травня 2026", kind:"lec", title:"Панельна дискусія «Чи ефективна ООН сьогодні?»", text:"Разом з UDP у Червоному корпусі КНУ: історія, сучасний стан і перспективи ООН.", post:"p/DYSYpFfswG3" },
@@ -571,6 +607,7 @@ const DATA = {
 
   /* Кнорозовська конференція: випуски. */
   knorozov: [
+    { n:"V", date:"18–19 грудня 2026", title:"Українські студії та дипломатія знань", note:"Ювілейний випуск. Співорганізатори — КНУ, «Українська призма», посольства України в Перу, Бразилії та Уругваї, Фонд Президента України з підтримки освіти, науки та спорту.", post:"p/DgpSnXzDSXQ", soon:true },
     { n:"IV", date:"19–20 грудня 2025", title:"Геополітичні трансформації та нові форми взаємодії", note:"Наймасштабніший випуск: секції, панельна дискусія, круглий стіл.", post:"reel/DShNUWQjKM-" },
     { n:"III", date:"13–14 грудня 2024", title:"Публічна дипломатія на шляху до взаєморозуміння", note:"На відкритті — ректор КНУ та Посол Мексики в Україні. Чотири академічні секції.", post:"p/DDohbpqt_s8" },
     { n:"II", date:"24–25 листопада 2023", title:"Виклики та перспективи глобального партнерства", note:"Понад 100 учасників з університетів України, ЄС і Латинської Америки.", post:"reel/C0G2GrXNM6K" },
@@ -578,7 +615,7 @@ const DATA = {
   ],
 
   formats: [
-    { icon:"M4 20h16M6 20V9l6-5 6 5v11M10 20v-6h4v6", title:"Міжнародні наукові конференції", text:"Подаєш тези, виступаєш перед дослідниками з України та з-за кордону, обговорюєш свою роботу у фаховій секції.", ex:"Щорічна конференція пам’яті Юрія Кнорозова, чотири випуски поспіль." },
+    { icon:"M4 20h16M6 20V9l6-5 6 5v11M10 20v-6h4v6", title:"Міжнародні наукові конференції", text:"Подаєш тези, виступаєш перед дослідниками з України та з-за кордону, обговорюєш свою роботу у фаховій секції.", ex:"Щорічна конференція пам’яті Юрія Кнорозова, п’ятий випуск у грудні 2026." },
     { icon:"M5 4h11l3 3v13H5zM9 9h6M9 13h6M9 17h4", title:"Збірники та публікації", text:"За підсумками конференцій видаємо збірники тез. Для багатьох учасників це перша наукова публікація.", ex:"Збірники тез із присвоєнням ISBN." },
     { icon:"M4 5h16v11H4zM8 20h8M12 16v4", title:"Відкриті лекції та дискусії", text:"Запрошуємо до університету дослідників, аналітиків і журналістів. Вхід вільний за реєстрацією.", ex:"«Чи ефективна ООН сьогодні?», травень 2026." },
     { icon:"M12 3l9 5-9 5-9-5 9-5zM6 11v5c2 2 10 2 12 0v-5", title:"Курси та інтенсиви", text:"Короткі практичні програми про те, як працює держава, адвокація та зовнішня політика.", ex:"«Курс молодого політика», два дні в Києві." },
@@ -590,6 +627,7 @@ const DATA = {
     { t:"2021", b:"Перша міжнародна конференція", s:"«Connecting Minds, Creating the Future»." },
     { t:"2022", b:"Початок кнорозовської серії", s:"Конференція «Україна – Латинська Америка» до 100-річчя вченого." },
     { t:"2024", b:"Офіційний статус ГО", s:"«Ініціативна група «Вітер змін»» стає громадською організацією." },
+    { t:"2025", b:"Меморандум із ГО «Науковці»", s:"Стратегічне партнерство для спільних освітніх і наукових проєктів." },
     { t:"2026", b:"Курс молодого політика", s:"Перша власна освітня програма за підтримки Youth Connect for Ukraine." },
     { t:"2026", b:"Зустріч із Послом Австрії", s:"Перша зустріч наших студентів із послом іноземної держави." }
   ],
@@ -601,6 +639,8 @@ const DATA = {
     { mono:"УП", ring:"РАДА ЗОВНІШНЬОЇ ПОЛІТИКИ · УКРАЇНСЬКА ПРИЗМА ·", name:"«Українська призма»", note:"Співорганізатор лекцій і конференцій", tone:"gold" },
     { mono:"SII", ring:"SNAKE ISLAND INSTITUTE · ANALYTICAL CENTER ·", name:"Snake Island Institute", note:"Презентація звіту «The Values Index»", tone:"wine" },
     { mono:"ВМЦ", ring:"ВСЕУКРАЇНСЬКИЙ МОЛОДІЖНИЙ ЦЕНТР · ДЕРЖАВНА УСТАНОВА ·", name:"Всеукраїнський молодіжний центр", note:"Блок «Курсу молодого політика»", tone:"navy" },
+    { mono:"CI", ring:"CASA IBEROAMERICANA · КНУ ІМЕНІ ТАРАСА ШЕВЧЕНКА ·", name:"Центр «Casa Iberoamericana»", note:"Центр латиноамериканських та іберійських студій КНУ, співорганізатор кнорозовської конференції", tone:"wine" },
+    { mono:"ФП", ring:"ФОНД ПРЕЗИДЕНТА УКРАЇНИ · ОСВІТА · НАУКА · СПОРТ ·", name:"Фонд Президента України з підтримки освіти, науки та спорту", note:"Співорганізатор V кнорозовської конференції", tone:"ultra" },
     { mono:"РМВ", ring:"РАДА МОЛОДИХ ВЧЕНИХ · ІСТОРИЧНИЙ ФАКУЛЬТЕТ КНУ ·", name:"Рада молодих вчених історичного факультету", note:"Співорганізатор лекцій і конференцій", tone:"gold" }
   ],
 
@@ -686,6 +726,20 @@ let rT; new ResizeObserver(() => { clearTimeout(rT); rT = setTimeout(() => { doc
 /* формати */
 $("#fmtGrid").innerHTML = DATA.formats.map(f => `<article class="fmt"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${f.icon}"/></svg></div><h3>${f.title}</h3><p>${f.text}</p><p class="ex"><b>Приклад:</b> ${f.ex}</p></article>`).join("");
 
+/* анонс */
+(() => {
+  const today = new Date().toISOString().slice(0, 10);
+  const u = (DATA.upcoming || []).find(x => x.until >= today);
+  if (!u) return;
+  const open = !u.deadline || u.deadline >= today;
+  $("#nextCard").innerHTML = `<div style="position:relative;z-index:1"><span class="next-tag">${esc(u.tag)}</span><h2 id="nextTitle">«${esc(u.title)}»</h2><p>${esc(u.text)}</p></div>
+    <div class="next-meta"><dl>${u.meta.map(m => `<dt>${esc(m[0])}</dt><dd>${esc(m[1])}</dd>`).join("")}</dl>
+    ${open ? `<a class="btn btn-ultra" href="${u.url}" target="_blank" rel="noopener">${esc(u.cta)}</a>` : `<a class="btn btn-line" href="${postUrl(u.post)}" target="_blank" rel="noopener">Реєстрацію закрито, деталі в Instagram</a>`}
+    <small>Форма відкриється в Google Forms. <a href="${postUrl(u.post)}" target="_blank" rel="noopener">Повний анонс</a></small></div>`;
+  $("#next").hidden = false;
+  $("#heroPillText").textContent = u.short; $("#heroPill").hidden = false;
+})();
+
 /* галерея: події з фото, спершу позначені feature, далі найсвіжіші */
 (() => {
   const withImg = DATA.events.filter(e => e.img).sort((a, b) => (b.feature ? 1 : 0) - (a.feature ? 1 : 0) || b.date.localeCompare(a.date)).slice(0, 7);
@@ -695,7 +749,7 @@ $("#fmtGrid").innerHTML = DATA.formats.map(f => `<article class="fmt"><div class
 })();
 
 /* кнорозов */
-$("#editions").innerHTML = DATA.knorozov.map(k => `<li><span class="roman" aria-label="Випуск ${k.n}">${k.n}</span><div><time>${k.date}</time><b>${esc(k.title)}</b><span>${esc(k.note)}</span><a href="${postUrl(k.post)}" target="_blank" rel="noopener">Дивитися допис<span class="vh"> про ${k.n} конференцію</span></a></div></li>`).join("");
+$("#editions").innerHTML = DATA.knorozov.map(k => `<li><span class="roman" aria-label="Випуск ${k.n}">${k.n}</span><div><time>${k.date}${k.soon ? " · незабаром" : ""}</time><b>${esc(k.title)}</b><span>${esc(k.note)}</span><a href="${k.soon ? "#next" : postUrl(k.post)}"${k.soon ? "" : ' target="_blank" rel="noopener"'}>${k.soon ? "Як долучитися" : "Дивитися допис"}<span class="vh"> про ${k.n} конференцію</span></a></div></li>`).join("");
 
 /* архів подій */
 let evFilter = "all", evAll = false;
