@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://path-of-science.vercel.app/sitemap.xml

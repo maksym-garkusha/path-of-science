@@ -163,9 +163,25 @@ p{text-wrap:pretty}
 .ev time{font-size:14.5px;color:var(--muted)}
 .ev h3{font-size:19.5px;font-weight:600}
 .ev p{color:var(--muted);font-size:15.5px;margin-top:5px;max-width:700px}
+.ev.has-img{grid-template-columns:170px 120px minmax(0,1fr) 140px;align-items:center}
 .ev .kind{justify-self:end;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;white-space:nowrap}
 .k-conf{background:#FBF1D9;color:#7B5A10}.k-dip{background:var(--ultra-soft);color:#2238A8}.k-lec{background:#EEF0F5;color:#3C4566}.k-course{background:#E2F2EA;color:#1B6540}
 .ev-more{margin-top:30px}
+
+/* галерея */
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:230px;gap:14px}
+.gal a{position:relative;display:block;border-radius:22px;overflow:hidden;background:var(--night2);text-decoration:none;color:#fff;isolation:isolate}
+.gal a:first-child{grid-column:span 2;grid-row:span 2}
+.gal a:nth-child(4){grid-column:span 2}
+.gal figure{height:100%}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.gal a:hover img{transform:scale(1.045)}
+.gal a::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(9,16,38,.86));z-index:1}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:18px 20px}
+.gal time{display:block;font-size:13px;color:var(--gold2);font-weight:600;letter-spacing:.02em}
+.gal b{display:block;font-family:var(--fd);font-weight:600;font-size:17px;line-height:1.3;margin-top:3px}
+.gal a:first-child b{font-size:clamp(20px,2vw,26px)}
+.ev-img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block;background:var(--paper)}
 
 /* про нас */
 .about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:80px;align-items:start}
@@ -257,6 +273,9 @@ p{text-wrap:pretty}
 .mobile-cta{display:none}
 
 @media(max-width:1080px){
+  .gal{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .gal a:nth-child(4){grid-column:auto}
+  .ev.has-img{grid-template-columns:150px 100px minmax(0,1fr) 120px}
   .seals{grid-template-columns:repeat(3,minmax(0,1fr))}
   .knor{padding:56px 40px}
 }
@@ -290,7 +309,13 @@ p{text-wrap:pretty}
   .editions li{grid-template-columns:58px minmax(0,1fr);gap:14px}
   .editions .roman{font-size:30px}
   .seals{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}
-  .ev{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+  .ev,.ev.has-img{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+  .ev .ev-img{display:none}
+  .gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:170px;gap:10px}
+  .gal a:first-child{grid-column:span 2;grid-row:span 1}
+  .gal a{border-radius:16px}
+  .gal figcaption{padding:12px 14px}
+  .gal b{font-size:15px}
   .ev .body{grid-column:1/-1}
   .ev .kind{grid-column:2;grid-row:1}
   .form{padding:24px 18px;border-radius:22px}
@@ -357,6 +382,16 @@ p{text-wrap:pretty}
       <p>У центрі — наука: дослідження, тези, виступи й публікації. Можна прийти слухачем на одну лекцію, а можна вирости до модератора секції на міжнародній конференції.</p>
     </div>
     <div class="fmt-grid" id="fmtGrid"></div>
+  </div>
+</section>
+
+<section class="sec" id="gallery" hidden>
+  <div class="wrap">
+    <div class="head">
+      <h2>Як це виглядає</h2>
+      <p>Кадри з наших конференцій, лекцій і зустрічей. Натисни на фото, щоб відкрити допис із підсумками в Instagram.</p>
+    </div>
+    <div class="gal" id="gal"></div>
   </div>
 </section>
 
@@ -575,7 +610,8 @@ const DATA = {
     { q:"Чи потрібен науковий досвід, щоб виступити на конференції?", a:"Ні. Для багатьох учасників наша конференція стає першою. Вимоги до тез публікуємо разом з анонсом, а якщо щось незрозуміло, допоможемо." },
     { q:"Чи дають сертифікати й публікацію?", a:"Учасники конференцій і курсів отримують сертифікати, а тези конференцій виходять у збірнику." },
     { q:"Я не з Києва. Чи є сенс подаватися?", a:"Так. Частина конференцій і лекцій проходить онлайн або у змішаному форматі, а деякі події ми проводимо в інших містах, наприклад в Ужгороді." },
-    { q:"Як потрапити на зустріч із дипломатами?", a:"Залиш заявку і познач «Зустріч із дипломатами». Кількість місць на таких зустрічах обмежена, тому учасників ми відбираємо з-поміж найактивніших студентів." },
+    { q:"Як відбирають учасників, коли місць мало?", a:"На закриті зустрічі, зокрема з дипломатами, запрошуємо тих, хто вже активно долучався до наших конференцій і лекцій. Тому найкращий старт — подати тези або прийти на відкриту подію." },
+    { q:"Чи можна приєднатися до команди організаторів?", a:"Зараз команду не розширюємо. Але долучитися до подій як учасник чи доповідач можна завжди: залиш заявку, і ми напишемо, коли відкриється реєстрація." },
     { q:"Ми хочемо зробити спільну подію. Куди писати?", a:"Обери у формі «Співпраця» та коротко опиши ідею." }
   ]
 };
@@ -650,6 +686,14 @@ let rT; new ResizeObserver(() => { clearTimeout(rT); rT = setTimeout(() => { doc
 /* формати */
 $("#fmtGrid").innerHTML = DATA.formats.map(f => `<article class="fmt"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${f.icon}"/></svg></div><h3>${f.title}</h3><p>${f.text}</p><p class="ex"><b>Приклад:</b> ${f.ex}</p></article>`).join("");
 
+/* галерея: події з фото, спершу позначені feature, далі найсвіжіші */
+(() => {
+  const withImg = DATA.events.filter(e => e.img).sort((a, b) => (b.feature ? 1 : 0) - (a.feature ? 1 : 0) || b.date.localeCompare(a.date)).slice(0, 7);
+  if (withImg.length < 3) return;
+  $("#gal").innerHTML = withImg.map((e, i) => `<a href="${postUrl(e.post)}" target="_blank" rel="noopener"><figure><img src="${e.img}" alt="${esc(e.alt || e.title)}" loading="${i < 2 ? "eager" : "lazy"}" decoding="async"><figcaption><time datetime="${e.date}">${e.show}</time><b>${esc(e.short || e.title)}</b></figcaption></figure></a>`).join("");
+  $("#gallery").hidden = false;
+})();
+
 /* кнорозов */
 $("#editions").innerHTML = DATA.knorozov.map(k => `<li><span class="roman" aria-label="Випуск ${k.n}">${k.n}</span><div><time>${k.date}</time><b>${esc(k.title)}</b><span>${esc(k.note)}</span><a href="${postUrl(k.post)}" target="_blank" rel="noopener">Дивитися допис<span class="vh"> про ${k.n} конференцію</span></a></div></li>`).join("");
 
@@ -667,7 +711,7 @@ function drawEvents() {
   list.forEach(e => {
     const yy = e.date.slice(0, 4);
     if (yy !== y) { y = yy; html += `<h3 class="year">${y}</h3>`; }
-    html += `<a class="ev" href="${postUrl(e.post)}" target="_blank" rel="noopener"><time datetime="${e.date}">${e.show}</time>
+    html += `<a class="ev${e.img ? " has-img" : ""}" href="${postUrl(e.post)}" target="_blank" rel="noopener"><time datetime="${e.date}">${e.show}</time>${e.img ? `<img class="ev-img" src="${e.img}" alt="" loading="lazy" decoding="async">` : ""}
       <div class="body"><h3>${esc(e.title)}</h3>${e.text ? `<p>${esc(e.text)}</p>` : ""}</div><span class="kind k-${e.kind}">${DATA.kinds[e.kind]}</span></a>`;
   });
   $("#evList").innerHTML = html || `<p style="padding:30px 0;color:var(--muted)">У цій категорії подій ще не було. Стеж за анонсами в Instagram.</p>`;
@@ -713,7 +757,7 @@ $$("main section[id]").forEach(s => spy.observe(s));
 
 /* ================= ФОРМА ЗАЯВКИ ================= */
 const form = $("#form"), box = $("#formBox"), statusEl = $("#formStatus"), DRAFT = "pos-application-draft";
-$("#fEvent").innerHTML = ["Наукова конференція (виступ з доповіддю)", "Відкрита лекція або дискусія", "Курс чи інтенсив", "Зустріч із дипломатами", "Усе, надсилайте анонси"].map(o => `<option>${o}</option>`).join("");
+$("#fEvent").innerHTML = ["Наукова конференція (виступ з доповіддю)", "Наукова конференція (слухачем)", "Відкрита лекція або дискусія", "Курс чи інтенсив", "Усе, надсилайте анонси"].map(o => `<option>${o}</option>`).join("");
 const MODE = {
   event:   { title:"Подія", label:"Кілька слів про себе", hint:"Що вивчаєш, над якою темою працюєш або хотів би працювати." },
   partner: { title:"Співпраця", label:"Що пропонуєте", hint:"Ідея, формат, орієнтовні дати. Можна англійською." }
@@ -754,7 +798,9 @@ form.addEventListener("submit", async e => {
   if (DATA.formEndpoint) {
     btn.disabled = true; btn.textContent = "Надсилаємо…"; statusEl.textContent = "";
     try {
-      const r = await fetch(DATA.formEndpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(d) });
+      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 20000);
+      const r = await fetch(DATA.formEndpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(d), signal: ctl.signal });
+      clearTimeout(timer);
       const j = await r.json(); if (!j.ok) throw new Error(j.error || "server");
       return done("sent", d);
     } catch (err) { /* сервер недоступний: заявка не губиться, показуємо запасний шлях */ }
