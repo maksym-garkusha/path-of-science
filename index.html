@@ -600,12 +600,12 @@ const DATA = {
      Якщо порожньо або сервер недоступний — форма готує текст і відкриває Direct. */
   formEndpoint: "https://script.google.com/macros/s/AKfycbxsv1ukqnYhUT8zoGMTrPb_1JyhLnKuBSwalO319baIZbJgW_ymIi-xTGN9HUIvlds/exec",
 
-  /* Анонс найближчої події. Блок сам ховається після until (РРРР-ММ-ДД). Порожній масив — анонсу немає. */
+  /* Анонс найближчої події. Блок сам ховається в момент until (дата й час за Києвом). Порожній масив — анонсу немає. */
   upcoming: [
-    { until:"2026-12-19", tag:"V Міжнародна конференція пам’яті Юрія Кнорозова", title:"Україна – Латинська Америка: українські студії та дипломатія знань", short:"V конференція пам’яті Кнорозова, 18–19 грудня",
+    { until:"2026-12-18T09:00:00+02:00", tag:"V Міжнародна конференція пам’яті Юрія Кнорозова", title:"Україна – Латинська Америка: українські студії та дипломатія знань", short:"V конференція пам’яті Кнорозова, 18–19 грудня",
       text:"Ювілейний випуск нашої головної наукової конференції. У центрі — українські студії в Латинській Америці, академічна співпраця та дипломатія знань. Ключова панель: «Українські студії в Латинській Америці: досвід, виклики та перспективи».",
       meta:[["Коли","18–19 грудня 2026, відкриття 18 грудня о 16:00"],["Де","Київ, гібридний формат"],["Реєстрація","доповідачі й слухачі, до 15 грудня"],["Збірник","матеріали до 31 грудня, за бажанням"]],
-      cta:"Зареєструватися", heroCta:"Реєстрація на конференцію 18–19 грудня", url:"https://forms.gle/d27a11WjNejwUasb8", deadline:"2026-12-15", post:"p/DgpSnXzDSXQ" }
+      cta:"Зареєструватися", heroCta:"Реєстрація на конференцію 18–19 грудня", url:"https://forms.gle/d27a11WjNejwUasb8", post:"p/DgpSnXzDSXQ" }
   ],
 
   /* Події. Нову подію додавай зверху. kind: conf | dip | lec | course. date — РРРР-ММ-ДД. */
@@ -768,10 +768,10 @@ $("#fmtGrid").innerHTML = DATA.formats.map(f => `<article class="fmt"><div class
 
 /* анонс */
 (() => {
-  const today = new Date().toISOString().slice(0, 10);
-  const u = (DATA.upcoming || []).find(x => x.until >= today);
+  const now = Date.now();
+  const u = (DATA.upcoming || []).find(x => new Date(x.until).getTime() > now);
   if (!u) return;
-  const open = !u.deadline || u.deadline >= today;
+  const open = true;
   $("#nextCard").innerHTML = `<div style="position:relative;z-index:1"><span class="next-tag">${esc(u.tag)}</span><h2 id="nextTitle">«${esc(u.title)}»</h2><p>${esc(u.text)}</p></div>
     <div class="next-meta"><dl>${u.meta.map(m => `<dt>${esc(m[0])}</dt><dd>${esc(m[1])}</dd>`).join("")}</dl>
     ${open ? `<a class="btn btn-ultra" href="${u.url}" target="_blank" rel="noopener">${esc(u.cta)}</a>` : `<a class="btn btn-line" href="${postUrl(u.post)}" target="_blank" rel="noopener">Реєстрацію закрито, деталі в Instagram</a>`}
@@ -790,7 +790,9 @@ $("#fmtGrid").innerHTML = DATA.formats.map(f => `<article class="fmt"><div class
 })();
 
 /* кнорозов */
-$("#editions").innerHTML = DATA.knorozov.map(k => `<li><span class="roman" aria-label="Випуск ${k.n}">${k.n}</span><div><time>${k.date}${k.soon ? " · незабаром" : ""}</time><b>${esc(k.title)}</b><span>${esc(k.note)}</span><a href="${k.soon ? "#next" : "#/podiia/" + k.ev}">${k.soon ? "Як долучитися" : "Фото й підсумки"}<span class="vh"> про ${k.n} конференцію</span></a></div></li>`).join("");
+const soonUntil = new Date((DATA.upcoming[0] || {}).until || 0).getTime();
+DATA.knorozov.forEach(k => { if (k.soon && Date.now() >= soonUntil) { k.soon = false; k.ext = true; } });
+$("#editions").innerHTML = DATA.knorozov.map(k => `<li><span class="roman" aria-label="Випуск ${k.n}">${k.n}</span><div><time>${k.date}${k.soon ? " · незабаром" : ""}</time><b>${esc(k.title)}</b><span>${esc(k.note)}</span><a href="${k.soon ? "#next" : k.ext ? postUrl(k.post) : "#/podiia/" + k.ev}"${k.ext ? ' target="_blank" rel="noopener"' : ""}>${k.soon ? "Як долучитися" : k.ext ? "Допис в Instagram" : "Фото й підсумки"}<span class="vh"> про ${k.n} конференцію</span></a></div></li>`).join("");
 
 /* архів подій */
 let evFilter = "all", evAll = false;
