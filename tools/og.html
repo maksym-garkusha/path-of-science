@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<title>Path of Science: картинка для прев’ю посилань</title>
+<!-- Шаблон картинок og-2026.jpg та og-2026-en.jpg (1200×630). Знімок робить tools/render-images.mjs, ?lang=en дає англійську. -->
+<style>
+@font-face{font-family:'Literata';font-weight:500 700;src:url(../fonts/literata-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Literata';font-weight:500 700;src:url(../fonts/literata-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Onest';font-weight:400 700;src:url(../fonts/onest-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Onest';font-weight:400 700;src:url(../fonts/onest-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+*{box-sizing:border-box;margin:0}
+html,body{width:1200px;height:630px;overflow:hidden}
+body{position:relative;isolation:isolate;background:#0E1A3A;color:#fff;font:400 26px/1.45 Onest,sans-serif;-webkit-font-smoothing:antialiased}
+/* небо з першого екрана сайту: синє світло вгорі праворуч, фіолетова смуга, золоте світло внизу ліворуч, зорі */
+.sky{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.sky i{position:absolute;border-radius:50%}
+.sky .blue{right:-330px;top:-420px;width:1060px;height:900px;background:radial-gradient(closest-side,rgba(47,75,218,.66),rgba(47,75,218,.22) 52%,rgba(47,75,218,0))}
+.sky .violet{left:16%;top:250px;width:1060px;height:360px;transform:rotate(-17deg);background:radial-gradient(closest-side,rgba(118,84,224,.34),rgba(118,84,224,0))}
+.sky .gold{left:-16%;bottom:-380px;width:1100px;height:640px;background:radial-gradient(closest-side,rgba(226,180,79,.27),rgba(226,180,79,0))}
+.sky .stars{inset:0;border-radius:0;opacity:.85;
+  background-image:radial-gradient(1.2px 1.2px at 12% 14%,#fff9 50%,transparent),radial-gradient(1px 1px at 33% 9%,#fff7 50%,transparent),radial-gradient(1.4px 1.4px at 56% 24%,#fff8 50%,transparent),radial-gradient(1px 1px at 61% 6%,#fff6 50%,transparent),radial-gradient(1.6px 1.6px at 93% 30%,#fffa 50%,transparent),radial-gradient(1px 1px at 47% 42%,#fff5 50%,transparent),radial-gradient(1px 1px at 4% 52%,#fff6 50%,transparent),radial-gradient(1.3px 1.3px at 58% 88%,#fff5 50%,transparent),radial-gradient(1.5px 1.5px at 97% 8%,#fff9 50%,transparent),radial-gradient(1px 1px at 95% 72%,#fff5 50%,transparent),radial-gradient(1.2px 1.2px at 44% 5%,#fff8 50%,transparent),radial-gradient(1px 1px at 27% 93%,#fff4 50%,transparent)}
+
+main{display:flex;flex-direction:column;width:780px;height:100%;padding:58px 0 54px 76px}
+.logo{display:flex;align-items:center;gap:14px;font:700 30px/1 Literata,Georgia,serif;letter-spacing:-.01em}
+.logo img{width:36px;height:46px;filter:drop-shadow(0 4px 14px rgba(226,180,79,.3))}
+h1{margin-top:auto;font:600 82px/.98 Literata,Georgia,serif;letter-spacing:-.03em}
+h1 span{display:block;-webkit-background-clip:text;background-clip:text;color:transparent;padding:.04em 0 .2em;margin:-.04em 0 -.2em}
+h1 .a{background-image:linear-gradient(100deg,#FFE9C4,#fff 42%,#DDE4FF)}
+h1 .b{background-image:linear-gradient(100deg,#F4D88F 8%,#E2B44F 52%,#F2A065);filter:drop-shadow(0 0 26px rgba(226,180,79,.32))}
+.lead{max-width:560px;margin-top:30px;color:#CDD3EA;text-wrap:pretty}
+.site{margin-top:auto;font:500 24px/1 Onest,sans-serif;letter-spacing:.01em;color:#F4D88F}
+
+/* арка з фото, як у першому екрані сайту: тепле світло позаду й золотий контур, що тане донизу */
+.photo{position:absolute;right:72px;top:95px;width:336px;height:440px;isolation:isolate}
+.photo::before{content:"";position:absolute;z-index:-2;left:-70%;right:-70%;top:-42%;bottom:-42%;border-radius:50%;background:radial-gradient(closest-side,rgba(240,84,58,.7),rgba(226,66,48,.36) 34%,rgba(216,64,47,.12) 62%,rgba(216,64,47,0))}
+.photo::after{content:"";position:absolute;z-index:-1;inset:-14px;border:1.5px solid #F4D88F;border-radius:50% 50% 34px 34px/calc(40% + 3px) calc(40% + 3px) 34px 34px;opacity:.7;-webkit-mask-image:linear-gradient(#000 30%,transparent 96%);mask-image:linear-gradient(#000 30%,transparent 96%)}
+.photo div{position:absolute;inset:0;overflow:hidden;border-radius:50% 50% 22px 22px/40% 40% 22px 22px;background:#15244D;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 0 70px 4px rgba(255,112,78,.32),0 46px 80px -38px rgba(0,0,0,.9)}
+.photo div::after{content:"";position:absolute;inset:auto 0 0 0;height:34%;background:linear-gradient(180deg,rgba(9,16,38,0),rgba(9,16,38,.55))}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:88% 50%;transform:scale(1.16);transform-origin:52% 46%}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><i class="blue"></i><i class="violet"></i><i class="gold"></i><i class="stars"></i></div>
+<main>
+  <p class="logo"><img src="../img/brand/mark.svg" alt="">Path of Science</p>
+  <h1><span class="a" data-en="Science is open.">Наука відкрита.</span><span class="b" data-en="Come in.">Заходьте.</span></h1>
+  <p class="lead" data-en="International conferences, open lectures and short courses. Kyiv, other cities and online. Free to take part.">Міжнародні конференції, відкриті лекції та курси. Київ, інші міста й онлайн. Участь безкоштовна.</p>
+  <p class="site" data-en="pathscience.me/en">pathscience.me</p>
+</main>
+<!-- студентка ставить запитання із зали: зустріч із Владленом Мараєвим, 21 листопада 2023 -->
+<figure class="photo"><div><img src="../img/ev/g/2023-11-21-03.webp" alt=""></div></figure>
+<script>
+if (new URLSearchParams(location.search).get("lang") === "en") {
+  document.documentElement.lang = "en";
+  for (const el of document.querySelectorAll("[data-en]")) el.textContent = el.dataset.en;
+}
+</script>
+</body>
+</html>
