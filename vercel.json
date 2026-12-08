@@ -1,5 +1,13 @@
 {
+  "buildCommand": "node tools/build-en.mjs",
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/en/",
+      "destination": "/en",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -45,7 +53,7 @@
       ]
     },
     {
-      "source": "/(og.jpg|apple-touch-icon.png|favicon-32.png)",
+      "source": "/(og.jpg|og-en.jpg|apple-touch-icon.png|favicon-32.png)",
       "headers": [
         {
           "key": "Cache-Control",
