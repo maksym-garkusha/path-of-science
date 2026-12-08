@@ -563,7 +563,10 @@ body.menu-open .top .lang-sw{border-color:rgba(127,140,180,.42)}
 /* під курсором рядок підсвічується кольором свого виду події */
 .ev::before{content:"";position:absolute;left:-18px;top:16px;bottom:16px;width:3px;border-radius:3px;background:var(--h);transform:scaleY(0);transition:transform .2s}
 .ev:hover{background:linear-gradient(90deg,rgba(255,255,255,0),var(--hs) 10%,var(--hs) 60%,rgba(255,255,255,0))}
-.ev:hover::before,.ev:focus-visible::before{transform:scaleY(1)}
+.ev:hover::before{transform:scaleY(1)}
+/* рамка фокуса всередині рядка: звичайний контур налазив на лінію року над першим рядком */
+.ev:focus-visible{outline:none}
+.ev:focus-visible::after{content:"";position:absolute;inset:6px -12px;border:3px solid var(--ultra);border-radius:14px;pointer-events:none}
 .ev-meta{grid-area:m;display:flex;flex-direction:column;gap:5px;padding-top:4px;font-size:14.5px;line-height:1.4}
 .ev-meta time{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ev-k{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13.5px}
@@ -581,6 +584,19 @@ body.menu-open .top .lang-sw{border-color:rgba(127,140,180,.42)}
 .k-conf{background:var(--gold-soft);color:#6E500C}.k-dip{background:var(--ultra-soft);color:#2238A8}.k-lec{background:var(--red-soft);color:#8A2A21}.k-course{background:var(--jade-soft);color:#0A5B4C}
 .ev-empty{padding:30px 0;color:var(--muted)}
 .ev-more{margin-top:30px}
+#events .head a{color:var(--ultra);font-weight:600;text-underline-offset:3px;padding:12px 0}
+#events .head a:focus-visible{padding:0}
+/* на вузькому екрані фільтри стоять в один рядок, який гортається вбік, а не розсипаються на три-чотири.
+   Рядок заходить на поля сторінки: чипи доїжджають до краю екрана, а рамці фокуса є де стати */
+@media(max-width:1080px){
+  .filters{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:-8px -32px 2px;padding:8px 32px;scroll-padding-inline:32px}
+  .filters::-webkit-scrollbar{display:none}
+  .chip{flex:none}
+  .filters.fl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 44px);mask-image:linear-gradient(90deg,transparent,#000 44px)}
+  .filters.fr{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}
+  .filters.fl.fr{-webkit-mask-image:linear-gradient(90deg,transparent,#000 44px,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,transparent,#000 44px,#000 calc(100% - 44px),transparent)}
+}
+@media(max-width:640px){.filters{margin:-8px -20px 2px;padding:8px 20px;scroll-padding-inline:20px}}
 
 /* галерея: темна смуга, щоб фото світилися */
 /* синє світло вище краю: у блок Кнорозова смуга переходить без шва */
@@ -626,8 +642,50 @@ body.menu-open .top .lang-sw{border-color:rgba(127,140,180,.42)}
 .evp-photo img{display:block;max-width:100%;max-height:78vh}
 .evp-photo.crop{justify-self:stretch}
 .evp-photo.crop img{width:100%;aspect-ratio:1/1;max-height:none;object-fit:cover}
+/* на широкому екрані сітку задає форма обкладинки; клас ставить скрипт, щойно прийдуть розміри файлу, а доти (до 0,4 с) вміст прозорий,
+   щоб не перескакував. Широкий кадр стає під заголовком на всю колонку, і під ним не лишається порожнечі.
+   Високий займає лише свою ширину і стоїть на лівій лінії разом з «Усі події» та галереєю */
+@media(min-width:961px){
+  .evp-in>*{transition:opacity .2s}
+  .evp-in.wait>*{opacity:0}
+  .evp-in.wide{grid-template-areas:"m m" "h h" "p l" "p a";grid-template-rows:auto auto auto 1fr;row-gap:0}
+  .evp-in.wide>.evp-tx{display:contents}
+  .evp-in.wide .evp-meta{grid-area:m}
+  .evp-in.wide h1{grid-area:h;max-width:20em}
+  .evp-in.wide .evp-photo{grid-area:p;justify-self:stretch;margin-top:36px}
+  .evp-in.wide .evp-photo img{width:100%;max-height:none}
+  .evp-in.wide .lead{grid-area:l;margin-top:30px}
+  .evp-in.wide .evp-acts{grid-area:a}
+  .evp-in.tall{grid-template-columns:fit-content(calc(50% - 28px)) minmax(0,1fr)}
+  .evp-in.tall .evp-photo{justify-self:start}
+  .evp-in.tall .evp-tx{max-width:680px}
+  /* довга назва в половині екрана інакше йде в п’ять рядків; над широким кадром їй вистачає місця і так */
+  .evp-in:not(.wide) h1.long{font-size:clamp(30px,2.6vw,38px)}
+}
+/* на планшеті й телефоні висока обкладинка не забирає весь перший екран: під нею видно вид, дату й заголовок */
+@media(max-width:960px){
+  .evp-photo img{max-height:min(54vh,560px)}
+  .evp-photo.crop{justify-self:center;width:min(100%,54vh,560px)}
+}
+@media(max-width:640px){
+  .evp-photo img{max-height:min(58vh,440px);max-height:min(58svh,440px)}
+  .evp-photo.crop{width:min(100%,58vh,440px);width:min(100%,58svh,440px)}
+}
+@media(max-width:640px) and (max-height:700px){
+  .evp-photo img{max-height:50vh;max-height:50svh}
+  .evp-photo.crop{width:min(100%,50vh);width:min(100%,50svh)}
+}
+/* телефон лежачи: обкладинка ліворуч на висоту екрана, текст праворуч, інакше перший екран був би самим фото */
+@media(max-height:500px) and (orientation:landscape) and (min-width:600px){
+  .evp-bar .wrap{height:56px}
+  .evp .evp-in{grid-template-columns:fit-content(45%) minmax(0,1fr);gap:28px}
+  .evp .evp-photo{position:sticky;top:76px;justify-self:start}
+  .evp-photo img{max-height:calc(100vh - 104px);max-height:calc(100svh - 104px)}
+  .evp-photo.crop{width:calc(100vh - 104px);width:calc(100svh - 104px)}
+  .evp h1{font-size:26px;line-height:1.14}
+}
 /* на обкладинці: скільки ще фото є нижче; кнопка прокручує до галереї */
-.evp-more{position:absolute;right:16px;bottom:16px;display:inline-flex;align-items:center;gap:8px;padding:10px 17px 10px 13px;border:0;border-radius:999px;background:rgba(255,255,255,.94);color:var(--ink);font-size:14.5px;font-weight:600;line-height:1.2;cursor:pointer;box-shadow:0 12px 26px -12px rgba(7,13,34,.6);transition:transform .2s,background .2s}
+.evp-more{position:absolute;right:16px;bottom:16px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 17px 10px 13px;border:0;border-radius:999px;background:rgba(255,255,255,.94);color:var(--ink);font-size:14.5px;font-weight:600;line-height:1.2;cursor:pointer;box-shadow:0 12px 26px -12px rgba(7,13,34,.6);transition:transform .2s,background .2s}
 .evp-more:hover{background:#fff;transform:translateY(-1px)}
 .evp-more svg{width:19px;height:19px;color:var(--ht);flex:none}
 .evp-solo{grid-column:1/-1;max-width:760px}
@@ -637,9 +695,13 @@ body.menu-open .top .lang-sw{border-color:rgba(127,140,180,.42)}
 .evp .lead{font-size:18.5px;color:var(--ink);margin-top:22px}
 .evp-acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
 .evp-acts .btn{max-width:100%;white-space:normal;text-align:center}
+/* куди стежити за наступними подіями: рядок під квитком */
+.evp-follow{flex:1 1 100%;margin-top:4px;color:var(--muted);font-size:15.5px}
+.evp-follow a{color:var(--ultra);font-weight:600;text-underline-offset:3px;padding:12px 0}
+.evp-follow a:focus-visible{padding:0}
 /* корінець квитка з першого екрана: веде до анонсу конференції, де й лежить єдина форма реєстрації */
 .evp-next{display:block;flex:1 1 100%;max-width:560px;border-radius:18px;color:var(--night);text-decoration:none}
-.evp-next>span{--stub:178px;display:grid;grid-template-columns:minmax(0,1fr) var(--stub);border-radius:18px;transition:transform .2s;
+.evp-next>span{--stub:clamp(150px,32%,178px);display:grid;grid-template-columns:minmax(0,1fr) var(--stub);border-radius:18px;transition:transform .2s;
   background:radial-gradient(420px 200px at 0% 0%,rgba(255,255,255,.7),rgba(255,255,255,0) 70%),linear-gradient(135deg,#FBEBC0,#F3D88C 62%,#EDC66E);box-shadow:inset 0 0 0 1px rgba(142,104,18,.2);
   -webkit-mask:radial-gradient(circle 9px at calc(100% - var(--stub)) 0,#0000 8px,#000 9px) top/100% 51% no-repeat,radial-gradient(circle 9px at calc(100% - var(--stub)) 100%,#0000 8px,#000 9px) bottom/100% 51% no-repeat;
   mask:radial-gradient(circle 9px at calc(100% - var(--stub)) 0,#0000 8px,#000 9px) top/100% 51% no-repeat,radial-gradient(circle 9px at calc(100% - var(--stub)) 100%,#0000 8px,#000 9px) bottom/100% 51% no-repeat}
@@ -654,8 +716,11 @@ body.menu-open .top .lang-sw{border-color:rgba(127,140,180,.42)}
 /* наприкінці сторінки сусідні події з прев’ю, щоб після фото було куди йти далі */
 .evp-nav{position:relative;border-top:1px solid var(--line)}
 .evp .evp-nav .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px;padding-top:40px;padding-bottom:64px}
-.evp-nav a{display:grid;grid-template-columns:128px minmax(0,1fr);align-items:center;gap:22px;text-decoration:none}
+/* текст притиснутий до верху прев’ю: «Раніше» й «Пізніше» стоять на одній лінії, хоч би скільки рядків мала назва */
+.evp-nav a{display:grid;grid-template-columns:128px minmax(0,1fr);align-items:start;gap:22px;text-decoration:none}
 .evp-nav .nx{grid-column:2;grid-template-columns:minmax(0,1fr) 128px;text-align:right}
+/* у першої й останньої події сусід один: він бере всю ширину, і довга назва не стоїть стовпчиком */
+.evp-nav a:only-child{grid-column:1/-1}
 .evp-nav .pic{border-radius:12px;overflow:hidden;background:var(--hs)}
 .evp-nav img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 30%;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
 .evp-nav a:hover img{transform:scale(1.05)}
@@ -664,6 +729,12 @@ body.menu-open .top .lang-sw{border-color:rgba(127,140,180,.42)}
 .evp-nav small svg{width:16px;height:16px;flex:none}
 .evp-nav b{display:block;margin-top:4px;font-family:var(--fd);font-weight:600;font-size:19px;line-height:1.3;text-wrap:balance;text-decoration:underline 2px transparent;text-underline-offset:4px;transition:text-decoration-color .2s}
 .evp-nav a:hover b{text-decoration-color:var(--h)}
+/* на планшеті прев’ю менші, щоб назва в половині ширини не йшла в чотири рядки */
+@media(max-width:960px){
+  .evp-nav a{grid-template-columns:96px minmax(0,1fr);gap:16px}
+  .evp-nav .nx{grid-template-columns:minmax(0,1fr) 96px}
+  .evp-nav b{font-size:17px}
+}
 /* без анімацій прев’ю й квиток не зсуваються при наведенні: підказкою лишаються підкреслення й тло */
 @media(prefers-reduced-motion:reduce){.ev:hover .ev-pic img,.evp-nav a:hover img,.evp-next:hover>span,.evp-next:hover .evp-go svg{transform:none}}
 body.evp-open{overflow:hidden}
@@ -680,11 +751,11 @@ body.evp-open{overflow:hidden}
 .eg-t:hover{transform:translateY(-3px);box-shadow:0 22px 36px -22px var(--h)}
 .eg-t:hover img{transform:scale(1.04)}
 .eg-t:focus-visible{border-radius:14px}
-/* одне фото на широкому екрані не розтягується: заголовок стає ліворуч від нього */
-.eg-side .eg-in{grid-template-columns:minmax(0,1fr) auto}
+/* одне фото на широкому екрані не розтягується: заголовок стає ліворуч від нього, кнопка одразу під заголовком */
+.eg-side .eg-in{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr}
 .eg-side .eg-grid{grid-row:span 2}
-/* після останнього ряду: решта кадрів лишилась у дописі */
-.eg-ig{justify-self:start;align-self:end}
+/* після останнього ряду: решта фото лишилась у дописі */
+.eg-ig{justify-self:start;align-self:start}
 /* перегляд фото: темне вікно на весь екран поверх сторінки події */
 .lb{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;color:#fff;background:radial-gradient(1100px 760px at 50% 46%,#131D42,var(--deep) 72%);overflow:hidden;overscroll-behavior:contain}
 .lb[open]{display:grid;grid-template:76px minmax(0,1fr) auto/112px minmax(0,1fr) 112px;grid-template-areas:"n . x" "p s q" "c c c";align-items:center;animation:lbIn .2s ease}
@@ -693,7 +764,7 @@ body.evp-open{overflow:hidden}
 @keyframes lbIn{from{opacity:0}}
 .lb-n{grid-area:n;padding-left:30px;font-size:15px;color:#A9B2CF;font-variant-numeric:tabular-nums;white-space:nowrap}
 .lb-n b{color:var(--hl);font-weight:600}
-.lb-x{grid-area:x;justify-self:end;margin-right:26px}
+.lb-x{grid-area:x;justify-self:end;margin-right:30px}
 .lb-pv{grid-area:p;justify-self:center}
 .lb-nx{grid-area:q;justify-self:center}
 .lb-x,.lb-b{display:grid;place-items:center;width:52px;height:52px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#fff;cursor:pointer;transition:background .2s,border-color .2s}
@@ -710,6 +781,18 @@ body.evp-open{overflow:hidden}
 .lb-ph .f.ok{opacity:1}
 .lb-tt{grid-area:c;justify-self:center;max-width:min(880px,calc(100% - 48px));padding:18px 0 26px;text-align:center;color:#C9CFE6;font-size:15px;line-height:1.45}
 .lb-tt time{color:#8D97BC;white-space:nowrap}
+.lb-tt i{font-style:normal}
+/* під великим фото лічильник і підпис не дрібніші за текст сторінки, інакше читаються як примітка */
+@media(min-width:1280px){
+  .lb-n{font-size:16.5px}
+  .lb-tt{font-size:16.5px;color:#DDE2F2}
+  .lb-tt time{color:#A9B2CF}
+}
+/* планшет стоячи: стрілки йдуть униз до підпису, як на телефоні, і фото отримує всю ширину екрана */
+@media(min-width:641px) and (max-width:960px) and (orientation:portrait){
+  .lb[open]{grid-template-areas:"n . x" "s s s" "p c q"}
+  .lb-st{padding:0 24px}
+}
 
 /* про нас */
 #about{--lamp:radial-gradient(620px 340px at 0% 360px,rgba(226,180,79,.24),rgba(226,180,79,0)),radial-gradient(620px 340px at 100% calc(100% - 360px),rgba(47,75,218,.13),rgba(47,75,218,0))}
@@ -1047,9 +1130,7 @@ body.evp-open{overflow:hidden}
   .evp-tk{padding:16px 20px 14px}
   .evp-go{justify-content:flex-start;min-height:48px;padding:0 20px;border-left:0;border-top:2px dashed rgba(14,26,58,.28)}
   .evp .evp-nav .wrap{grid-template-columns:minmax(0,1fr);gap:18px;padding-top:28px;padding-bottom:40px}
-  .evp-nav a{grid-template-columns:96px minmax(0,1fr);gap:16px}
-  .evp-nav .nx{grid-column:auto;grid-template-columns:minmax(0,1fr) 96px}
-  .evp-nav b{font-size:17px}
+  .evp-nav .nx{grid-column:auto}
   .eg{padding:40px 0 48px}
   .eg-in{gap:18px}
   .eg-head h2{font-size:24px}
@@ -1060,7 +1141,12 @@ body.evp-open{overflow:hidden}
   .lb-x{margin-right:12px;width:46px;height:46px}
   .lb-b{width:48px;height:48px}
   .lb-ph{border-radius:0}
-  .lb-tt{max-width:none;padding:14px 0;font-size:13.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  /* назва й дата окремими рядками: обрізається лише довга назва, а відступ лежить поза обрізанням,
+     тож трикрапка з’являється тільки там, де текст справді не вмістився */
+  .lb-tt{max-width:none;padding:10px 0 calc(12px + env(safe-area-inset-bottom));font-size:13.5px;line-height:1.4}
+  .lb-tt span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .lb-tt time{display:block;margin-top:2px}
+  .lb-tt i{display:none}
   .faq summary{padding-right:50px}
   .faq details p{padding-right:0}
   .mobile-cta{display:block;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:90;transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .3s}
@@ -1142,10 +1228,14 @@ body.evp-open{overflow:hidden}
   .lb[open]{grid-template:64px minmax(0,1fr) auto/96px minmax(0,1fr) 96px;grid-template-areas:"n s x" "p s q" "c c c"}
   .lb-st{padding-top:12px}
   .lb-n{padding-left:24px}
-  .lb-x{margin-right:25px;width:46px;height:46px}
+  .lb-x{margin-right:24px;width:46px;height:46px}
   .lb-b{width:48px;height:48px}
   .lb-ph{border-radius:10px}
-  .lb-tt{max-width:calc(100% - 48px);padding:8px 0 12px;font-size:13.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  /* підпис в один рядок: трикрапка лише там, де назва не вмістилась, дата лишається цілою */
+  .lb-tt{display:flex;justify-content:center;gap:.3em;max-width:calc(100% - 48px);padding:8px 0 calc(10px + env(safe-area-inset-bottom));font-size:13.5px;line-height:1.4;white-space:nowrap}
+  .lb-tt span{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .lb-tt time{display:block;flex:none;margin-top:0}
+  .lb-tt i{display:inline}
   /* лінія тут низька: підказка коротша й вужча, тож завжди стає над позначкою або збоку від неї */
   .tip{width:340px;grid-template-columns:68px minmax(0,1fr);gap:12px;padding:10px 14px 10px 10px}
   .tip b{-webkit-line-clamp:3}
@@ -1279,7 +1369,7 @@ body.evp-open{overflow:hidden}
   <div class="wrap">
     <div class="head">
       <h2 data-en="Events we have held">Події, які ми вже провели</h2>
-      <p data-en="Open any event to see photos and a description. New events are announced here, on Instagram and in our Telegram channel.">Відкрийте будь-яку подію, щоб побачити фото й опис. Анонси нових подій з’являються тут, в Instagram і в Telegram-каналі.</p>
+      <p><span data-en="Open any event to see photos and a description. New events are announced here, in our">Відкрийте будь-яку подію, щоб побачити фото й опис. Анонси нових подій з’являються тут, у</span> <a href="https://t.me/science_woc" target="_blank" rel="noopener" data-en="Telegram channel">Telegram-каналі</a> <span data-en="and on">та в</span> <a href="https://www.instagram.com/path_of_science/" target="_blank" rel="noopener">Instagram</a>.</p>
     </div>
     <div class="filters" id="filters" role="group" aria-label="Фільтр подій" data-en-aria-label="Filter events"></div>
     <div id="evList"></div>
@@ -1482,6 +1572,9 @@ const DATA = {
     { date:"2021-12-02", show:"2 грудня 2021", kind:"conf", title:"Міжнародна наукова конференція «Connecting Minds, Creating the Future»", short:"«Connecting Minds, Creating the Future»", text:"У межах участі України в Expo\u00A02020.", post:"reel/Cmjks3_JNBF", img:"Cmjks3_JNBF", about:"Перша велика подія, з якої почався Path\u00A0of\u00A0Science: конференція в межах участі України в Expo\u00A02020.",
       en:{ title:"International academic conference ‘Connecting Minds, Creating the Future’", short:"‘Connecting Minds, Creating the Future’", text:"Part of Ukraine’s participation in Expo\u00A02020.", about:"The first major event in the history of Path\u00A0of\u00A0Science: a conference held as part of Ukraine’s participation in Expo\u00A02020." } }
   ],
+  /* обкладинки-афіші (код з img): у списку і внизу сторінки події їх видно цілими з img/ev/p/<код>.jpg,
+     бо обрізаний текст афіші читається як помилка */
+  posters: ["DaYkf-NstDl", "DVwWzRijN6x", "DV3ohtrDOhY", "DUQxqxxDDtg", "DRmolF_DLIo", "DHS66JeNGga", "CxYe642NITX", "CthQtzjtSlO", "CoiD1GLNB5U", "CksOnqDNkum"],
   kinds: { conf:"Конференція", dip:"Міжнародний діалог", lec:"Лекція", course:"Курс" },
   kindsPlural: { conf:"Конференції", lec:"Лекції та дискусії", course:"Курси", dip:"Міжнародні діалоги" },
   kindsEn: { conf:"Conference", dip:"International dialogue", lec:"Lecture", course:"Course" },
@@ -1982,11 +2075,22 @@ const ICON_PHOTOS = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" 
 /* архів подій */
 let evFilter = "all", evAll = false;
 const mqS = matchMedia("(max-width: 640px)");
+/* прев’ю: афішу видно цілою (img/ev/p/), фото обрізане до 4:3 */
+const PIC = e => DATA.posters.includes(e.img) ? "img/ev/p/" + e.img + ".jpg" : THUMB(e.img);
+/* чипи будуються один раз: якби вони малювалися наново, фокус клавіатури після вибору губився б */
+const evF = $("#filters"), evCount = { all: DATA.events.length };
+DATA.events.forEach(e => evCount[e.kind] = (evCount[e.kind] || 0) + 1);
+evF.innerHTML = [["all", T("Усі", "All")], ...Object.entries(EN ? DATA.kindsPluralEn : DATA.kindsPlural)].map(([k, t]) =>
+  `<button class="chip${KHUE[k] ? " h-" + KHUE[k] : ""}" type="button" data-k="${k}" aria-pressed="false">${t}<span>${evCount[k] || 0}</span></button>`).join("");
+/* край рядка чипів тане, поки за ним є ще чипи */
+const evEdge = () => { evF.classList.toggle("fl", evF.scrollLeft > 1); evF.classList.toggle("fr", evF.scrollWidth - evF.clientWidth - evF.scrollLeft > 1); };
+evF.addEventListener("scroll", evEdge, { passive: true });
+new ResizeObserver(evEdge).observe(evF);
 function drawEvents() {
-  const counts = { all: DATA.events.length };
-  DATA.events.forEach(e => counts[e.kind] = (counts[e.kind] || 0) + 1);
-  $("#filters").innerHTML = [["all", T("Усі", "All")], ...Object.entries(EN ? DATA.kindsPluralEn : DATA.kindsPlural)].map(([k, t]) =>
-    `<button class="chip${KHUE[k] ? " h-" + KHUE[k] : ""}" type="button" data-k="${k}" aria-pressed="${k === evFilter}">${t}<span>${counts[k] || 0}</span></button>`).join("");
+  $$(".chip", evF).forEach(b => b.setAttribute("aria-pressed", b.dataset.k === evFilter));
+  /* вибраний чип, що стоїть під згасаючим краєм рядка, виїжджає на середину */
+  const on = $('[aria-pressed="true"]', evF), a = on.getBoundingClientRect(), r = evF.getBoundingClientRect();
+  if (evF.scrollWidth > evF.clientWidth && (a.left < r.left + 44 || a.right > r.right - 44)) evF.scrollTo({ left: evF.scrollLeft + a.left - r.left - (r.width - a.width) / 2, behavior: reduce ? "auto" : "smooth" });
   let list = DATA.events.filter(e => evFilter === "all" || e.kind === evFilter).sort((a, b) => b.date.localeCompare(a.date));
   const lim = mqS.matches ? 5 : 8, hidden = Math.max(0, list.length - lim), total = list.length;
   if (!evAll) list = list.slice(0, lim);
@@ -1996,7 +2100,7 @@ function drawEvents() {
     if (yy !== y) { y = yy; html += `<h3 class="year">${y}</h3>`; }
     /* назва стоїть першою, щоб читач екрана називав посилання з неї; на екрані порядок задає сітка */
     html += `<a class="ev h-${KHUE[e.kind]}${e.img ? "" : " no-pic"}" href="${evHref(e)}"><h4>${esc(L(e, "title"))}</h4><span class="ev-meta"><time datetime="${e.date}">${D(e.show)}</time><span class="ev-k">${KIND(e)}</span></span>${e.text ? `<p>${esc(L(e, "text"))}</p>` : ""}
-      ${e.img ? `<span class="ev-pic"><img src="${THUMB(e.img)}" alt="" width="360" height="270" loading="lazy" decoding="async">${ph ? `<span class="ev-n">${ICON_PHOTOS}${ph}<span class="vh"> ${EN ? pl(ph, "photo", "photos") : "фото"}</span></span>` : ""}</span>` : ""}</a>`;
+      ${e.img ? `<span class="ev-pic"><img src="${PIC(e)}" alt="" width="360" height="270" loading="lazy" decoding="async">${ph ? `<span class="ev-n">${ICON_PHOTOS}${ph}<span class="vh"> ${EN ? pl(ph, "photo", "photos") : "фото"}</span></span>` : ""}</span>` : ""}</a>`;
   });
   $("#evList").innerHTML = html || `<p class="ev-empty">${T("У цій категорії подій ще не було. Стежте за анонсами в Instagram.", "No events in this category yet. Follow our announcements on Instagram.")}</p>`;
   /* ховаємо обгортку: у самої кнопки display з .btn сильніший за атрибут hidden */
@@ -2005,8 +2109,13 @@ function drawEvents() {
   return { shown: list.length, total };
 }
 const evSay = r => { $("#evStatus").textContent = EN ? `Showing ${r.shown} of ${r.total}` : `Показано ${r.shown} з ${r.total}`; };
-$("#filters").addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) { evFilter = b.dataset.k; evAll = false; evSay(drawEvents()); } });
-$("#evMore").addEventListener("click", () => { evAll = !evAll; evSay(drawEvents()); if (!evAll) $("#evMore").scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" }); });
+evF.addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) { evFilter = b.dataset.k; evAll = false; evSay(drawEvents()); } });
+/* «Згорнути» лишає кнопку на тому самому місці екрана: інакше після згортання читача відкидало б на кілька екранів униз */
+$("#evMore").addEventListener("click", () => {
+  const b = $("#evMore"), y = b.getBoundingClientRect().top;
+  evAll = !evAll; evSay(drawEvents());
+  if (!evAll) { const h = document.documentElement; h.style.scrollBehavior = "auto"; scrollBy(0, b.getBoundingClientRect().top - y); h.style.scrollBehavior = ""; }
+});
 mqS.addEventListener && mqS.addEventListener("change", () => { if (!evAll) drawEvents(); });
 drawEvents();
 
@@ -2085,14 +2194,14 @@ const langLink = h => `<div class="lang-sw" role="group" aria-label="${T("Мов
 const GSRC = (d, k, t) => `img/ev/g/${t ? "t/" : ""}${d}-${String(k + 1).padStart(2, "0")}.webp`;
 const ICON_X = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>`;
 let gal = null;
-const IG = (p, c = "") => `<a class="btn btn-line${c}" href="${postUrl(p)}" target="_blank" rel="noopener">${T("Більше фото в Instagram", "More photos on Instagram")}</a>`;
+const IG = (p, c = "", t = T("Більше фото в Instagram", "More photos on Instagram")) => `<a class="btn btn-line${c}" href="${postUrl(p)}" target="_blank" rel="noopener">${t}</a>`;
 /* сусідня подія внизу сторінки: прев’ю з боку, куди веде стрілка */
-const evNb = (x, nx) => { const pic = x.img ? `<span class="pic"><img src="${THUMB(x.img)}" alt="" width="360" height="270" loading="lazy" decoding="async"></span>` : "";
+const evNb = (x, nx) => { const pic = x.img ? `<span class="pic"><img src="${PIC(x)}" alt="" width="360" height="270" loading="lazy" decoding="async"></span>` : "";
   return `<a class="h-${KHUE[x.kind]}${nx ? " nx" : ""}" href="${evHref(x)}">${nx ? "" : pic}<span><small>${nx ? T("Пізніше", "Later") + CHEV : ICON_BACK + T("Раніше", "Earlier")}</small><b>${esc(L(x, "title"))}</b></span>${nx ? pic : ""}</a>`; };
 /* поки відкрита сторінка події, решта сайту під нею недоступна ні клавіатурі, ні читачу екрана */
 const behind = on => $$("body > :not(#evp):not(dialog):not(script)").forEach(el => { el.inert = on; });
 const galAlt = k => EN ? `${gal.short}: photo ${k + 1} of ${gal.n}` : `${gal.short}: фото ${k + 1} з ${gal.n}`;
-const galHTML = () => `<section class="eg" aria-labelledby="egTitle"><div class="wrap"><div class="eg-in"><div class="eg-head"><h2 id="egTitle">${T("Фото з події", "Photos from the event")}</h2><span>${gal.n} ${EN ? pl(gal.n, "photo", "photos") : plural(gal.n, "кадр", "кадри", "кадрів")}</span></div>
+const galHTML = () => `<section class="eg" aria-labelledby="egTitle"><div class="wrap"><div class="eg-in"><div class="eg-head"><h2 id="egTitle">${T("Фото з події", "Photos from the event")}</h2><span>${gal.n} ${EN ? pl(gal.n, "photo", "photos") : "фото"}</span></div>
     <div class="eg-grid">${gal.sizes.map(([w, h], k) => `<button class="eg-t" type="button" data-k="${k}" style="aspect-ratio:${w}/${h}"><img src="${GSRC(gal.date, k, 1)}" srcset="${GSRC(gal.date, k, 1)} ${Math.round(w * Math.min(1, 640 / Math.max(w, h)))}w, ${GSRC(gal.date, k)} ${w}w" sizes="(max-width:640px) 50vw, 400px" width="${w}" height="${h}" alt="${esc(galAlt(k))}" loading="lazy" decoding="async"></button>`).join("")}</div>${IG(gal.post, " eg-ig")}</div></div></section>`;
 /* розбиття на ряди: кожне фото має дістати площу, близьку до цільової (на телефоні фото 4:3 по два в ряд, на широкому екрані по три-чотири),
    перший ряд більший, бо перші фото найкращі. Фото в події небагато, тож перебираються всі розбиття */
@@ -2188,7 +2297,7 @@ function lbOpen(k) {
   lb.gal = gal;
   lb.className = `lb dark h-${gal.hue}${gal.n > 1 ? "" : " one"}`;
   lb.setAttribute("aria-label", T("Фото з події: ", "Photos from the event: ") + gal.title);
-  $(".lb-tt", lb).innerHTML = `${esc(gal.title)} <time datetime="${gal.date}">· ${gal.show}</time>`;
+  $(".lb-tt", lb).innerHTML = `<span>${esc(gal.title)}</span> <time datetime="${gal.date}"><i>· </i>${gal.show}</time>`;
   nbsp(lb);
   lb.showModal();
   lb.focus();
@@ -2222,17 +2331,27 @@ function route() {
   const next = REG_OPEN ? `<a class="evp-next" href="#next"><span><span class="evp-tk"><small>${T("Наступна подія", "Next event")}</small><b>${esc(L(NEXT, "short") || L(NEXT, "tag"))}</b></span><span class="evp-go">${T("Реєстрація", "Registration")}${CHEV}</span></span></a>`
     : `<a class="btn btn-ultra" href="#apply">${T("Хочу на наступну подію", "Tell me about the next event")}</a>`;
   evp.innerHTML = `<div class="evp-bar"><div class="wrap"><a class="evp-back" href="#events">${ICON_BACK}${T("Усі події", "All events")}</a><a class="evp-logo" href="#hero" aria-label="${T("Path of Science, на головну", "Path of Science, home page")}"><img src="img/brand/mark.svg" width="25" height="32" alt=""><span>Path of Science</span></a>${langLink(location.hash)}</div></div>
-    <div class="wrap evp-in">
+    <div class="wrap evp-in${e.img && !e.fit ? " wait" : ""}">
       ${e.img ? `<div class="evp-photo${e.fit ? " crop" : ""}"><img src="${IMG(e.img)}" alt="${esc(L(e, "title"))}"${e.fit ? ` style="object-position:50% ${e.fit}"` : ""}>${gal ? `<button class="evp-more" type="button">${ICON_PHOTOS}${EN ? `${gal.n} more ${pl(gal.n, "photo", "photos")}` : `Ще ${gal.n} фото`}</button>` : ""}</div>` : ""}
-      <div${e.img ? "" : ' class="evp-solo"'}>
+      <div class="${e.img ? "evp-tx" : "evp-solo"}">
         <p class="evp-meta"><span class="evp-kind k-${e.kind}">${KIND(e)}</span><time datetime="${e.date}">${D(e.show)}</time></p>
-        <h1 id="evpTitle">${esc(L(e, "title"))}</h1>
+        <h1 id="evpTitle"${L(e, "title").length > 60 ? ' class="long"' : ""}>${esc(L(e, "title"))}</h1>
         ${about ? `<p class="lead">${esc(about)}</p>` : ""}
-        <div class="evp-acts">${next}${gal ? "" : IG(e.post)}</div>
+        <div class="evp-acts">${next}${gal ? "" : IG(e.post, "", T("Допис в Instagram", "Instagram post"))}
+          <p class="evp-follow">${T("Про наступні події пишемо в", "We post about upcoming events on")} <a href="${DATA.tg}" target="_blank" rel="noopener">Telegram</a> ${T("та", "and")} <a href="${DATA.ig}" target="_blank" rel="noopener">Instagram</a>.</p></div>
       </div>
     </div>${gal ? galHTML() : ""}
     ${older || newer ? `<nav class="evp-nav" aria-label="${T("Інші події", "Other events")}"><div class="wrap">${older ? evNb(older) : ""}${newer ? evNb(newer, 1) : ""}</div></nav>` : ""}`;
   nbsp(evp);
+  /* розміри обкладинки відомі, щойно прийшли перші байти файлу: тоді сітка знає, широка вона чи висока */
+  const box = $(".evp-in", evp), im = box.classList.contains("wait") && $(".evp-photo img", box), t0 = performance.now();
+  const look = () => {
+    const w = im.naturalWidth, r = w / im.naturalHeight;
+    if (r >= 1.45 || r < .95) box.classList.add(r >= 1.45 ? "wide" : "tall");
+    if (w || im.complete || performance.now() - t0 > 400) box.classList.remove("wait");
+    if (!w && !im.complete && im.isConnected) requestAnimationFrame(look);
+  };
+  if (im) look();
   evp.hidden = false; behind(true); evp.scrollTop = 0; document.body.classList.add("evp-open");
   galRO.disconnect();
   if (gal) { galLayout(); galRO.observe($(".eg-in", evp)); }
@@ -2252,6 +2371,15 @@ evp.addEventListener("click", e => {
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !evp.hidden && !(lb && lb.open)) { history.pushState(null, "", "#events"); route(); $("#events").scrollIntoView(); } });
 addEventListener("hashchange", route);
 route();
+/* обкладинку вантажимо, щойно на посилання події навели мишу чи фокус: сторінка відкриється одразу з потрібною сіткою.
+   Дотики не рахуються, бо палець, що гортає список, зачіпає багато рядків, а на телефоні сітка від форми не залежить */
+const evWarmed = new Set(), evWarm = e => {
+  if (e.pointerType && e.pointerType !== "mouse") return;
+  const a = e.target.closest && e.target.closest('a[href^="#/podiia/"]'), x = a && byDate.find(v => evHref(v) === a.getAttribute("href"));
+  if (x && x.img && !evWarmed.has(x.img)) { evWarmed.add(x.img); new Image().src = IMG(x.img); }
+};
+document.addEventListener("pointerover", evWarm, { passive: true });
+document.addEventListener("focusin", evWarm);
 /* перемикач мови веде на ту саму подію або секцію в іншій версії */
 document.addEventListener("click", e => {
   const a = e.target.closest(".lang-sw a, a.foot-lang");
