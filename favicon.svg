@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+<!-- Щит з img/brand/mark.svg для вкладки: товстіший обідок і дуга, більші зорі, без сяйва, щоб знак читався на 16 px -->
+<defs>
+<path id="s" d="M100 3 L197 40 V134 C197 192 158 230 100 253 C42 230 3 192 3 134 V40 Z"/>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FAFBFD"/><stop offset=".55" stop-color="#DCE0EA"/><stop offset="1" stop-color="#BCC3D5"/></linearGradient>
+<linearGradient id="nv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D2F63"/><stop offset="1" stop-color="#0A1430"/></linearGradient>
+<linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4D88F"/><stop offset="1" stop-color="#D59A2A"/></linearGradient>
+</defs>
+<g transform="translate(28 0)">
+<use href="#s" fill="#0E1A3A"/>
+<use href="#s" fill="url(#rim)" transform="translate(100 128) scale(.93) translate(-100 -128)"/>
+<use href="#s" fill="url(#nv)" transform="translate(100 132) scale(.72) translate(-100 -132)"/>
+<path d="M136 80 C158 128 128 172 68 174" fill="none" stroke="url(#gd)" stroke-width="11" stroke-linecap="round"/>
+<path d="M136 50Q140.5 75.5 166 80Q140.5 84.5 136 110Q131.5 84.5 106 80Q131.5 75.5 136 50Z" fill="#fff"/>
+<path d="M128.8 131.2Q131.8 146.2 146.8 149.2Q131.8 152.2 128.8 167.2Q125.8 152.2 110.8 149.2Q125.8 146.2 128.8 131.2Z" fill="#fff"/>
+<path d="M68 140Q73.5 168.5 102 174Q73.5 179.5 68 208Q62.5 179.5 34 174Q62.5 168.5 68 140Z" fill="#F4D88F"/>
+</g>
+</svg>
