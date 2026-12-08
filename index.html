@@ -58,6 +58,7 @@ p{text-wrap:pretty}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
 :focus-visible{outline:3px solid var(--ultra);outline-offset:3px;border-radius:6px}
 .dark :focus-visible{outline-color:var(--gold2)}
+.top.solid :focus-visible,.menu-open .top :focus-visible{outline-color:var(--ultra)}
 .dark .form :focus-visible{outline-color:var(--ultra)}
 .skip{position:absolute;left:-999px;top:8px;background:#fff;padding:10px 16px;border-radius:10px;z-index:300}
 .skip:focus{left:8px}
@@ -90,11 +91,16 @@ p{text-wrap:pretty}
 .menu-open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
 .menu-open .burger span:nth-child(2){opacity:0}
 .menu-open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-.top-act{display:flex;align-items:center;gap:10px}
+.top-act{display:flex;align-items:center;gap:14px}
 /* перемикач мови: тиха пігулка поруч із кнопкою заявки */
-.lang{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 13px;border-radius:999px;border:1.5px solid rgba(127,140,180,.42);font-size:13.5px;font-weight:600;letter-spacing:.06em;text-decoration:none;white-space:nowrap;transition:border-color .2s,background .2s}
-.lang:hover{border-color:currentColor;background:rgba(127,140,180,.1)}
-.lang svg{width:16px;height:16px;flex:none;opacity:.85}
+/* перемикач мови: обидві мови в одній капсулі, поточна залита */
+.lang-sw{display:inline-flex;align-items:center;height:38px;padding:3px;gap:2px;border-radius:999px;border:1.5px solid rgba(127,140,180,.42);font-size:13px;font-weight:600;letter-spacing:.06em;line-height:1;flex:none}
+.lang-sw a{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:100%;padding:0 10px;border-radius:999px;text-decoration:none;color:inherit;opacity:.7;transition:background .2s,color .2s,opacity .2s}
+.lang-sw a:hover{opacity:1;background:rgba(127,140,180,.16)}
+.lang-sw a[aria-current="true"]{opacity:1;background:#fff;color:var(--night);cursor:default}
+.top.solid .lang-sw a[aria-current="true"],.menu-open .top .lang-sw a[aria-current="true"],.evp-bar .lang-sw a[aria-current="true"]{background:var(--night);color:#fff}
+.top.solid .lang-sw,.menu-open .top .lang-sw,.evp-bar .lang-sw{border-color:rgba(127,140,180,.6)}
+.lang-sw a:focus-visible{outline-offset:-2px}
 
 /* ---------- герой: шлях науки ---------- */
 .hero{position:relative;background:var(--night);color:#fff;overflow:hidden;padding-top:76px}
@@ -400,8 +406,8 @@ body.evp-open{overflow:hidden}
   .wrap{padding:0 20px}
   .top-in{gap:12px}
   .top-act{gap:6px}
-  .lang{height:40px;padding:0 12px;position:relative}
-  .lang::after{content:"";position:absolute;inset:-4px -3px}
+  .lang-sw{height:40px}
+  .lang-sw a{min-width:40px}
   .chip{padding:8px 14px;font-size:14.5px}
   .chip span{margin-left:6px}
   .evp h1{font-size:26px;line-height:1.14}
@@ -448,10 +454,20 @@ body.evp-open{overflow:hidden}
   .mobile-cta .btn{width:100%}
   .hero-act .btn{white-space:normal;text-align:center;flex:1 1 auto}
 }
-@media(max-width:374px){
+@media(max-width:414px){
   .logo{font-size:18px;gap:10px}
   .logo svg{width:32px;height:32px}
-  .lang svg{display:none}
+  .top-act{gap:4px}
+  .lang-sw a{min-width:36px;padding:0 9px}
+  .burger{width:42px;height:42px}
+}
+@media(max-width:374px){
+  .top-in.wrap{padding:0 14px;gap:8px}
+  .logo{font-size:17px;gap:8px}
+  .logo svg{width:28px;height:28px}
+  .lang-sw{height:38px;padding:2px}
+  .lang-sw a{min-width:31px;padding:0 6px}
+  .burger{width:40px;height:40px}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -478,7 +494,7 @@ body.evp-open{overflow:hidden}
       <a class="nav-cta" href="#apply" data-en="Get involved">Подати заявку</a>
     </nav>
     <div class="top-act">
-      <a class="lang" href="/en" hreflang="en" lang="en" data-en-href="/" data-en-hreflang="uk" data-en-lang="uk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 2.7 15.4 0 18M12 3c-2.7 2.6-2.7 15.4 0 18"/></svg><span data-en="UA">EN</span><span class="vh" data-en=", українська версія">, English version</span></a>
+      <div class="lang-sw" role="group" aria-label="Мова сайту" data-en-aria-label="Site language"><a href="/" hreflang="uk" lang="uk" aria-current="true" data-en-aria-current="false">UA<span class="vh"> українська</span></a><a href="/en" hreflang="en" lang="en" aria-current="false" data-en-aria-current="true">EN<span class="vh"> English</span></a></div>
       <a class="btn btn-sm" href="#apply" data-en="Get involved">Подати заявку</a>
       <button type="button" class="burger" id="burger" aria-label="Меню" data-en-aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
     </div>
@@ -1045,10 +1061,7 @@ $$("main section[id]").forEach(s => spy.observe(s));
 const evp = $("#evp"), byDate = [...DATA.events].sort((a, b) => b.date.localeCompare(a.date));
 let evpFrom = null;
 const ICON_BACK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>`;
-const GLOBE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 2.7 15.4 0 18M12 3c-2.7 2.6-2.7 15.4 0 18"/></svg>`;
-const langLink = h => EN
-  ? `<a class="lang" href="/${h}" hreflang="uk" lang="uk">${GLOBE}<span>UA</span><span class="vh">, українська версія</span></a>`
-  : `<a class="lang" href="/en${h}" hreflang="en" lang="en">${GLOBE}<span>EN</span><span class="vh">, English version</span></a>`;
+const langLink = h => `<div class="lang-sw" role="group" aria-label="${T("Мова сайту", "Site language")}"><a href="/${h}" hreflang="uk" lang="uk" aria-current="${!EN}">UA<span class="vh"> українська</span></a><a href="/en${h}" hreflang="en" lang="en" aria-current="${EN}">EN<span class="vh"> English</span></a></div>`;
 function route() {
   const m = location.hash.match(/^#\/podiia\/(\d{4}-\d{2}-\d{2})$/);
   const i = m ? byDate.findIndex(e => e.date === m[1]) : -1;
@@ -1083,8 +1096,9 @@ addEventListener("hashchange", route);
 route();
 /* перемикач мови веде на ту саму подію або секцію в іншій версії */
 document.addEventListener("click", e => {
-  const a = e.target.closest("a.lang, a.foot-lang");
+  const a = e.target.closest(".lang-sw a, a.foot-lang");
   if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  if (a.getAttribute("aria-current") === "true") { e.preventDefault(); return; }
   let h = !evp.hidden && /^#\/podiia\//.test(location.hash) ? location.hash : "";
   if (!h) { const sec = $$("main section[id]:not([hidden])").filter(x => x.getBoundingClientRect().top < innerHeight * .4).pop(); if (sec && sec.id !== "hero") h = "#" + sec.id; }
   e.preventDefault(); location.href = a.getAttribute("href").split("#")[0] + h;

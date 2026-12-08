@@ -41,7 +41,7 @@ const cyr = /[А-Яа-яІіЇїЄєҐґ]/;
 const ukrainian = [...new Set([
   ...[...markup.matchAll(/>([^<]+)</g)].map(m => m[1].trim()),
   ...[...markup.matchAll(/\s(?:aria-label|placeholder|title|alt|content)="([^"]*)"/g)].map(m => m[1])
-])].filter(t => cyr.test(t) && !/^,?\s*[Уу]країнська версія$/.test(t));
+])].filter(t => cyr.test(t) && !/^,?\s*[Уу]країнська( версія)?$/.test(t));
 if (leftovers) console.warn(`en.html: ${leftovers} data-en attribute(s) could not be applied (the element must hold only text)`);
 if (ukrainian.length) console.warn("en.html: still in Ukrainian:\n  " + ukrainian.join("\n  "));
 
