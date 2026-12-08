@@ -99,6 +99,7 @@ p{text-wrap:pretty}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 26px;border-radius:999px;border:1.5px solid transparent;font-weight:600;font-size:16px;text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .2s,box-shadow .2s;white-space:nowrap;text-wrap:balance}
 .btn:hover{transform:translateY(-1px)}
 .btn:active{transform:scale(.98)}
+.btn:disabled{cursor:progress;opacity:.7;transform:none;box-shadow:none}
 .btn-gold{background:linear-gradient(180deg,#F1CB6C,var(--gold));color:var(--night);box-shadow:0 14px 30px -14px rgba(226,180,79,.8),inset 0 1px 0 rgba(255,255,255,.45)}
 .btn-gold:hover{background:linear-gradient(180deg,#F8DD98,#EBC162);box-shadow:0 18px 36px -14px rgba(226,180,79,.95),inset 0 1px 0 rgba(255,255,255,.5)}
 .btn-ultra{background:linear-gradient(180deg,#3F5BEA,#2A45CF);color:#fff;box-shadow:0 14px 30px -14px rgba(47,75,218,.85),inset 0 1px 0 rgba(255,255,255,.22)}
@@ -287,6 +288,11 @@ p{text-wrap:pretty}
 .next-meta dt{color:#5E4408;font-weight:600}
 .next-meta .btn{width:100%}
 .next-meta small{color:#4A4630;font-size:13.5px;text-align:center}
+@media(max-width:420px){
+  .next-meta dl{grid-template-columns:minmax(0,1fr);gap:0}
+  .next-meta dd+dt{margin-top:10px}
+  .next-meta dt{font-size:13.5px}
+}
 
 /* ---------- секції ---------- */
 /* у кожної секції своє світло: --lamp задає колір і місце. Центр світла стоїть далі від верхнього й нижнього краю, ніж його радіус,
@@ -543,7 +549,7 @@ body.evp-open{overflow:hidden}
 .f input:focus,.f select:focus,.f textarea:focus{border-color:var(--ultra);box-shadow:0 0 0 4px rgba(47,75,218,.14)}
 .f textarea{min-height:110px;resize:vertical}
 .f .hint{font-size:14px;color:var(--muted);margin-top:6px}
-.f.bad input,.f.bad select,.f.bad textarea{border-color:var(--wine)}
+.f.bad input,.f.bad textarea{border-color:var(--wine)}
 .f .err{display:none;color:var(--wine);font-size:14px;margin-top:6px}
 .f.bad .err{display:block}
 .f-agree{margin-top:-14px}
@@ -567,12 +573,20 @@ body.evp-open{overflow:hidden}
 .result .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
 .form.sent form{display:none}.form.sent .result{display:block}
 .side{display:grid;gap:14px}
-.side-card{border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:24px;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03));box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+.side-card{border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:24px;background:rgba(255,255,255,.05)}
 .side-card h3{color:var(--gold2);margin-bottom:10px;font-size:19px}
 .side-card ol{padding-left:20px;color:#CDD3EA;font-size:15.5px;display:grid;gap:6px}
 .side-card ol li::marker{color:var(--gold2);font-weight:600}
-.side-card p{color:#CDD3EA;font-size:15.5px}
 .side-card a{color:#fff;font-weight:600}
+/* кожен рядок цілий є посиланням */
+.side-links{list-style:none;margin:0 -10px -10px}
+.side-links li+li{border-top:1px solid rgba(255,255,255,.1)}
+.side-links a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;min-height:56px;padding:9px 10px;border-radius:14px;text-decoration:none;transition:background .2s}
+.side-links a:hover{background:rgba(255,255,255,.07)}
+.side-links a::after{content:"";grid-column:2;grid-row:1/3;width:8px;height:8px;margin-right:6px;border-top:2px solid var(--gold2);border-right:2px solid var(--gold2);transform:rotate(45deg);transition:transform .2s}
+.side-links a:hover::after{transform:translateX(3px) rotate(45deg)}
+.side-links b{font-size:15.5px;line-height:1.3}
+.side-links small{color:#AEB7D4;font-size:14px;font-weight:400;line-height:1.35}
 
 /* FAQ */
 #faq{--lamp:radial-gradient(620px 360px at 0% calc(100% - 300px),rgba(226,180,79,.22),rgba(226,180,79,0)),radial-gradient(560px 320px at 100% 340px,rgba(47,75,218,.1),rgba(47,75,218,0))}
@@ -587,6 +601,10 @@ body.evp-open{overflow:hidden}
 .faq details[open] summary::after{transform:rotate(-135deg);top:33px;border-color:#fff}
 .faq details p{color:var(--muted);padding:0 56px 24px 0}
 .faq details a{color:var(--ultra);font-weight:600}
+/* заголовок і підказка, куди писати, лишаються поруч із відповідями */
+.faq-side{position:sticky;top:110px}
+.faq-ask{margin-top:22px;color:var(--muted);font-size:16.5px}
+.faq-ask a{color:var(--ultra);font-weight:600;text-underline-offset:3px;white-space:nowrap}
 
 /* футер */
 .foot{position:relative;background:var(--night);color:#AEB7D4;padding:72px 0 34px;isolation:isolate;overflow:hidden;overflow:clip}
@@ -645,7 +663,7 @@ body.evp-open{overflow:hidden}
 }
 @media(max-width:960px){
   .head,.knor-grid,.about,.apply-grid,.faq{grid-template-columns:minmax(0,1fr)}
-  .knor-grid>div:first-child{position:static}
+  .knor-grid>div:first-child,.faq-side{position:static}
   .hero-copy{grid-template-columns:minmax(0,.7fr) minmax(0,1fr);grid-template-areas:"photo head" "side side";column-gap:44px;row-gap:36px;padding-top:44px}
   .hero-head{align-self:center}
   .hero-photo figcaption{padding:0 20px 18px}
@@ -970,7 +988,11 @@ body.evp-open{overflow:hidden}
         </div>
         <div class="side-card">
           <h3 data-en="Prefer to message us?">Простіше написати?</h3>
-          <p><span data-en="Message us on Instagram:">Пишіть у Direct</span> <a href="https://ig.me/m/path_of_science" target="_blank" rel="noopener">@path_of_science</a>. <span data-en="Registration links for individual events are also on our">Реєстрації на окремі події також є в нашому</span> <a href="https://linktr.ee/science_woc" target="_blank" rel="noopener">Linktree</a>. <span data-en="We also post announcements in our">Анонси також публікуємо в нашому</span> <a href="https://t.me/science_woc" target="_blank" rel="noopener" data-en="Telegram channel">Telegram-каналі</a>.</p>
+          <ul class="side-links">
+            <li><a href="https://ig.me/m/path_of_science" target="_blank" rel="noopener"><b data-en="Message us on Instagram">Написати в Direct</b><small>@path_of_science</small></a></li>
+            <li><a href="https://t.me/science_woc" target="_blank" rel="noopener"><b data-en="Telegram channel">Telegram-канал</b><small data-en="announcements of new events">анонси нових подій</small></a></li>
+            <li><a href="https://linktr.ee/science_woc" target="_blank" rel="noopener"><b>Linktree</b><small data-en="registration for individual events">реєстрації на окремі події</small></a></li>
+          </ul>
         </div>
       </aside>
     </div>
@@ -979,7 +1001,10 @@ body.evp-open{overflow:hidden}
 
 <section class="sec" id="faq">
   <div class="wrap faq">
-    <h2 data-en="Frequently asked questions">Часті запитання</h2>
+    <div class="faq-side">
+      <h2 data-en="Frequently asked questions">Часті запитання</h2>
+      <p class="faq-ask"><span data-en="Didn’t find your answer?">Не знайшли відповіді?</span> <a href="https://ig.me/m/path_of_science" target="_blank" rel="noopener" data-en="Message us on Instagram">Напишіть нам у Direct</a></p>
+    </div>
     <div id="faqList"></div>
   </div>
 </section>
