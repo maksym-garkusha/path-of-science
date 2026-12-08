@@ -15,7 +15,7 @@
 <meta property="og:locale:alternate" content="en_GB" data-en-content="uk_UA">
 <meta property="og:site_name" content="Path of Science">
 <meta property="og:title" content="Path of Science — наукова спільнота, відкрита для всіх" data-en-content="Path of Science: a research community open to everyone">
-<meta property="og:description" content="Міжнародні наукові конференції, відкриті лекції та курси для школярів, студентів, науковців і всіх, кому цікаво. Участь безкоштовна." data-en-content="International academic conferences, open lectures and short courses for school pupils, students, researchers and anyone curious. Free to take part.">
+<meta property="og:description" content="Міжнародні наукові конференції, відкриті лекції та курси в Києві, інших містах України та онлайн. Для школярів, студентів, науковців і всіх, хто хоче знати більше. Участь безкоштовна." data-en-content="International academic conferences, open lectures and short courses for school pupils, students, researchers and anyone curious. Free to take part.">
 <meta property="og:url" content="https://pathscience.me/" data-en-content="https://pathscience.me/en">
 <meta property="og:image" content="https://pathscience.me/og.jpg" data-en-content="https://pathscience.me/og-en.jpg">
 <meta property="og:image:alt" content="Path of Science. Наука відкрита. Заходьте." data-en-content="Path of Science. Science is open. Come in.">
@@ -165,11 +165,6 @@ p{text-wrap:pretty}
 .hero-act{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 .hero-act .btn{max-width:100%;white-space:normal;text-align:center}
 /* кого запрошуємо: кожна мітка веде до свого рядка в розділі «Кому тут буде цікаво» */
-.who-chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:28px;font-size:14.5px;list-style:none}
-.who-chips .lbl{color:#AEB7D4;margin-right:4px}
-.who-chips a{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:5px 14px 5px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.17);background:rgba(255,255,255,.05);color:#E9ECF8;text-decoration:none;transition:background .2s,border-color .2s}
-.who-chips a::before{content:"";flex:none;width:8px;height:11px;border-radius:4px 4px 1px 1px;background:var(--hl)}
-.who-chips a:hover{background:rgba(255,255,255,.12);border-color:var(--hl)}
 /* цифри: одна скляна стрічка, у кожної цифри свій колір */
 .facts{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,auto)) minmax(0,1fr);margin-top:64px;border:1px solid rgba(255,255,255,.14);border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.035));box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 30px 60px -44px rgba(0,0,0,.8)}
 .facts>*{display:flex;align-items:center;gap:14px;padding:22px 30px;min-width:0}
@@ -185,7 +180,16 @@ p{text-wrap:pretty}
 .fp-stack img+img{margin-left:-10px}
 
 .path-wrap{position:relative;margin-top:30px;height:300px}
-#pathSvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.path-scroll{position:absolute;inset:-28px 0 0 0;overflow:visible}
+.path-scroll.scrolls{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent)}
+.path-scroll.scrolls::-webkit-scrollbar{display:none}
+#pathSvg{position:absolute;left:0;top:28px;width:100%;height:calc(100% - 28px);overflow:visible}
+#pathSvg .future{fill:none;stroke:#F4D88F;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:2 8;opacity:.9}
+#pathSvg .star{fill:#F4D88F;filter:drop-shadow(0 0 6px rgba(244,216,143,.8))}
+#pathSvg .star-node:hover .star,#pathSvg .star-node:focus-visible .star,#pathSvg .star-node.on .star{fill:#fff}
+.path-swipe{display:none}
+#pathSvg .roman-l{font-family:var(--fd);font-weight:600;font-size:13px;fill:var(--gold2);text-anchor:middle;pointer-events:none}
+.drawing #pathSvg .future{opacity:0;animation:areaIn .6s 2.3s ease forwards}
 #pathSvg .yr{font-family:var(--ft);font-size:13px;fill:#8791B5;letter-spacing:.04em}
 #pathSvg .yr-line{stroke:rgba(255,255,255,.08);stroke-width:1}
 #pathSvg .yr-band{fill:rgba(255,255,255,.025)}
@@ -590,16 +594,16 @@ body.evp-open{overflow:hidden}
   .hero-photo b{font-size:22px}
   .hero h1{font-size:clamp(32px,10.8vw,50px)}
   .hero-side .lead{font-size:17px}
-  .who-chips{margin-top:24px;gap:7px}
-  .who-chips .lbl{flex-basis:100%}
-  .facts{margin-top:36px;border-radius:20px}
+      .facts{margin-top:36px;border-radius:20px}
   .facts>*{flex-direction:column;align-items:flex-start;gap:6px;padding:16px 18px}
   .facts b{font-size:36px}
   .facts>*>span{font-size:13.5px}
   .facts .fp{border-radius:0 0 20px 0}
   .fp-stack{margin-left:0;margin-top:4px}
   .fp-stack img{width:30px;height:30px}
-  .path-wrap{height:230px;margin-top:34px}
+  .path-wrap{height:260px;margin-top:34px}
+  .path-swipe{display:block;position:absolute;left:0;right:0;bottom:40px;pointer-events:none;font-size:12.5px;color:#9BA5C6;text-align:center}
+  .path-swipe::before{content:"\2190  "}
   .path-hint{display:none}
   .path-top{font-size:12.5px}
   .path-key{gap:4px 14px}
@@ -709,19 +713,18 @@ body.evp-open{overflow:hidden}
       <h1><span class="h1-a" data-en="Science is open.">Наука відкрита.</span> <span class="h1-b" data-en="Come in.">Заходьте.</span></h1>
       </div>
       <div class="hero-side">
-        <p class="lead" data-en="Path of Science runs international conferences, open lectures and short courses where researchers, analysts and diplomats talk about history, politics and international relations. In Kyiv, Uzhhorod and online, free of charge.">Path of Science проводить міжнародні конференції, відкриті лекції та курси, де дослідники, аналітики й дипломати говорять про історію, політику та міжнародні відносини. У Києві, Ужгороді й онлайн, безкоштовно.</p>
+        <p class="lead" data-en="Path of Science runs international conferences, open lectures and short courses where researchers, analysts and diplomats talk about history, politics and international relations. We meet in Kyiv and in other cities across Ukraine, and you can always join online. Taking part is free.">Path of Science проводить міжнародні конференції, відкриті лекції та курси, де дослідники, аналітики й дипломати говорять про історію, політику та міжнародні відносини. Зустрічаємося в Києві та інших містах України, а долучитися можна й онлайн. Участь безкоштовна.</p>
         <div class="hero-act">
           <a class="btn btn-gold" href="#apply" id="heroCta" data-en="Get involved">Подати заявку</a>
           <a class="btn btn-ghost" href="#events" data-en="All events">Усі події</a>
         </div>
-        <p class="who-chips" id="heroWho"></p>
       </div>
     </div>
     <div class="facts" id="facts"></div>
     <div class="path-wrap" id="pathWrap">
       <div class="path-top"><ul class="path-key" id="pathKey" aria-label="Що означають кольори точок" data-en-aria-label="What the dot colours mean"></ul><p class="path-hint" data-en="Events by year. Each dot opens an event.">Події за роками. Кожна точка відкриває подію.</p></div>
-      <svg id="pathSvg" role="group" aria-label="Шлях спільноти: події з 2021 року" data-en-aria-label="Our journey: events since 2021"></svg>
-      <div class="tip" id="tip" aria-hidden="true"></div>
+      <div class="path-scroll" id="pathScroll"><svg id="pathSvg" role="group" aria-label="Шлях спільноти: події з 2021 року" data-en-aria-label="Our journey: events since 2021"></svg></div>
+      <div class="tip" id="tip" aria-hidden="true"></div><p class="path-swipe" aria-hidden="true" data-en="Swipe to see earlier years">Гортайте вбік, щоб побачити попередні роки</p>
     </div>
   </div>
 </section>
@@ -794,7 +797,7 @@ body.evp-open{overflow:hidden}
     <div>
       <h2 data-en="Who we are">Хто ми</h2>
       <p class="big" data-en="Path of Science is a project of the NGO ‘Wind of Change’ Initiative Group. We first came together at the Faculty of History of Taras Shevchenko National University of Kyiv; today students, PhD students, lecturers and researchers from many universities and cities take part in our events.">Path of Science — проєкт громадської організації «Ініціативна група „Вітер змін“». Нас об’єднав історичний факультет КНУ імені Тараса Шевченка, а сьогодні до подій долучаються студенти, аспіранти, викладачі й науковці з різних університетів і міст.</p>
-      <p class="sub" data-en="We believe research should not stay in the lecture hall. So we introduce anyone who is curious to the people who study the world and make decisions in it: academics, analysts, civil servants and diplomats.">Ми вважаємо, що наука не має лишатися в аудиторії. Тому знайомимо всіх, кому цікаво, з тими, хто досліджує світ і ухвалює рішення: науковцями, аналітиками, державними службовцями, дипломатами.</p>
+      <p class="sub" data-en="We believe research should not stay in the lecture hall. So we introduce anyone who is curious to the people who study the world and make decisions in it: academics, analysts, civil servants and diplomats.">Ми вважаємо, що наука не має лишатися в аудиторії. Тому знайомимо кожного, хто хоче знати більше, з тими, хто досліджує світ і ухвалює рішення: науковцями, аналітиками, державними службовцями, дипломатами.</p>
     </div>
     <ol class="road" id="road"></ol>
   </div>
@@ -1007,8 +1010,8 @@ const DATA = {
       en:{ title:"Researchers and lecturers", chip:"researchers and lecturers", text:"Give a paper or an open lecture, propose a joint session, or bring your students along. Researchers and lecturers from different cities and countries have already taken part in our conferences.", go:"Propose a talk" } },
     { id:"public", hue:"teal", title:"Державним службовцям і фахівцям", chip:"державних службовців", text:"Курси та інтенсиви про те, як працюють держава, адвокація та зовнішня політика. Інтенсив з адвокації в Ужгороді ми проводили для молоді, тих, хто працює з молоддю, і представників місцевого самоврядування.", go:"Курси, які вже відбулися", href:"#events", filter:"course",
       en:{ title:"Civil servants and professionals", chip:"civil servants", text:"Short courses on how the state, advocacy and foreign policy work. We ran our advocacy course in Uzhhorod for young people, youth workers and local government representatives.", go:"See past courses" } },
-    { id:"everyone", hue:"jade", title:"Усім, кому цікаво", chip:"усіх, кому цікаво", text:"Не обов’язково вчитися чи працювати в університеті. Відкриті лекції, дискусії та вебінари доступні за реєстрацією, частина подій відбувається онлайн, участь безкоштовна.", go:"Залишити контакт", href:"#apply", mode:"event",
-      en:{ title:"Anyone curious", chip:"anyone curious", text:"You don’t have to study or work at a university. Open lectures, discussions and webinars are available on registration, some events are held online, and taking part is free.", go:"Leave your details" } },
+    { id:"everyone", hue:"jade", title:"Тим, хто хоче знати більше", chip:"тих, хто хоче знати більше", text:"Не обов’язково вчитися чи працювати в університеті. Відкриті лекції, дискусії та вебінари доступні за реєстрацією, частина подій відбувається онлайн, участь безкоштовна.", go:"Залишити контакт", href:"#apply", mode:"event",
+      en:{ title:"Anyone who wants to know more", chip:"anyone who wants to know more", text:"You don’t have to study or work at a university. Open lectures, discussions and webinars are available on registration, some events are held online, and taking part is free.", go:"Leave your details" } },
     { id:"partners", hue:"night", title:"Експертам та організаціям", chip:"експертів та організації", text:"Аналітичним центрам, фондам, університетам, посольствам, медіа. Разом проводимо конференції, лекції та курси: запропонуйте тему, формат або спікера.", go:"Запропонувати співпрацю", href:"#apply", mode:"partner",
       en:{ title:"Experts and organisations", chip:"experts and organisations", text:"Think tanks, foundations, universities, embassies and media. We run conferences, lectures and courses together: suggest a topic, a format or a speaker.", go:"Propose a partnership" } }
   ],
@@ -1152,39 +1155,57 @@ const KHUE = { conf:"gold", lec:"red", course:"jade", dip:"ultra" };
 /* ===== шлях науки ===== */
 const evSorted = [...DATA.events].sort((a, b) => a.date.localeCompare(b.date));
 function drawPath(animate) {
-  const wrap = $("#pathWrap"), svg = $("#pathSvg"), W = wrap.clientWidth, H = wrap.clientHeight;
-  const t0 = new Date(evSorted[0].date.slice(0, 4) + "-01-01").getTime(), t1 = new Date((+evSorted.at(-1).date.slice(0, 4) + 1) + "-01-01").getTime();
-  const padL = 6, padR = 20, top = 34, bottom = H - 44;
+  const wrap = $("#pathWrap"), scroller = $("#pathScroll"), svg = $("#pathSvg"), H = wrap.clientHeight, W0 = wrap.clientWidth;
+  /* найближча подія з анонсу: крива тягнеться до неї пунктиром і закінчується зіркою */
+  const up = (DATA.upcoming || []).find(x => new Date(x.until).getTime() > Date.now());
+  const upDate = up && up.until.slice(0, 10);
+  const lastDate = upDate && upDate > evSorted.at(-1).date ? upDate : evSorted.at(-1).date;
+  const sm = W0 < 700, n = evSorted.length + (up ? 1 : 0);
+  /* на телефоні між точками щонайменше 38 px, щоб у кожну можна було влучити пальцем: лінія стає ширшою за екран і гортається */
+  const gap = sm ? 38 : 18, W = sm ? Math.max(W0, n * gap + 70) : W0;
+  const t0 = new Date(evSorted[0].date.slice(0, 4) + "-01-01").getTime(), t1 = new Date((+lastDate.slice(0, 4) + 1) + "-01-01").getTime();
+  const padL = 6, padR = 26, top = 40, bottom = H - 40;
   const X = d => padL + (new Date(d).getTime() - t0) / (t1 - t0) * (W - padL - padR);
-  /* лінія піднімається з роками, з легкою хвилею — шлях угору */
-  /* плавна крива без зубців: точки лежать на ній, а близькі за датою трохи розсунуті, щоб не налазили одна на одну */
+  /* плавний шлях угору: точки лежать на кривій, близькі за датою розсунуті */
   const Y = x => { const p = x / W; return bottom - Math.pow(p, 1.15) * (bottom - top) * .9 + Math.sin(p * Math.PI * 2.4) * (H * .045); };
-  const sm = W < 700, gap = sm ? 7 : 17, xs = evSorted.map(e => X(e.date));
+  const dates = evSorted.map(e => e.date); if (up) dates.push(upDate);
+  const xs = dates.map(X);
   for (let i = 1; i < xs.length; i++) xs[i] = Math.max(xs[i], xs[i - 1] + gap);
-  const over = xs.at(-1) - (W - padR - 8);
-  if (over > 0) for (let i = xs.length - 1; i >= 0; i--) { xs[i] = Math.min(xs[i], (i === xs.length - 1 ? W - padR - 8 : xs[i + 1] - gap)); }
+  const maxX = W - padR - 6;
+  for (let i = xs.length - 1; i >= 0; i--) xs[i] = Math.min(xs[i], i === xs.length - 1 ? maxX : xs[i + 1] - gap);
   const pts = evSorted.map((e, i) => ({ x: xs[i], y: Y(xs[i]), e }));
+  const fut = up ? { x: xs.at(-1), y: Y(xs.at(-1)), e: { show: up.meta[0][1].split(",")[0], title: up.tag, kind: "conf", badge: T("Незабаром", "Coming up"), en: { title: up.en.tag } }, future: true } : null;
+  const lastX = pts.at(-1).x;
   let d = "";
-  for (let x = 0; x <= W; x += 6) d += (x ? " L" : "M") + x.toFixed(1) + "," + Y(x).toFixed(1);
-  d += ` L${W},${Y(W).toFixed(1)}`;
-  const area = `${d} L${W},${H - 22} L0,${H - 22} Z`;
+  for (let x = 0; x <= lastX; x += 6) d += (x ? " L" : "M") + x.toFixed(1) + "," + Y(x).toFixed(1);
+  d += ` L${lastX.toFixed(1)},${Y(lastX).toFixed(1)}`;
+  let dF = "";
+  if (fut) { for (let x = lastX; x <= fut.x; x += 6) dF += (dF ? " L" : "M") + x.toFixed(1) + "," + Y(x).toFixed(1); dF += ` L${fut.x.toFixed(1)},${fut.y.toFixed(1)}`; }
+  const endX = fut ? fut.x : lastX, area = `${d}${fut ? " " + dF.replace(/^M/, "L") : ""} L${endX},${H - 22} L0,${H - 22} Z`;
   const perYear = {};
   evSorted.forEach(e => { const y = e.date.slice(0, 4); perYear[y] = (perYear[y] || 0) + 1; });
   let years = "";
-  for (let y = +evSorted[0].date.slice(0, 4); y <= +evSorted.at(-1).date.slice(0, 4); y++) {
-    const x = X(y + "-01-01");
-    const n = perYear[y] || 0, x2 = y === +evSorted.at(-1).date.slice(0, 4) ? W : X((y + 1) + "-01-01");
-    years += `${y % 2 ? `<rect class="yr-band" x="${x}" y="0" width="${x2 - x}" height="${H - 22}"/>` : ""}<line class="yr-line" x1="${x}" x2="${x}" y1="0" y2="${H - 22}"/><text class="yr" x="${x + 6}" y="${H - 4}">${y}${n && W >= 700 ? `<tspan class="yr-n" dx="6">${n} ${EN ? pl(n, "event", "events") : plural(n, "подія", "події", "подій")}</tspan>` : ""}</text>`;
+  const y1 = +lastDate.slice(0, 4);
+  for (let y = +evSorted[0].date.slice(0, 4); y <= y1; y++) {
+    const x = X(y + "-01-01"), c = perYear[y] || 0, x2 = y === y1 ? W : X((y + 1) + "-01-01");
+    years += `${y % 2 ? `<rect class="yr-band" x="${x}" y="0" width="${x2 - x}" height="${H - 22}"/>` : ""}<line class="yr-line" x1="${x}" x2="${x}" y1="0" y2="${H - 22}"/><text class="yr" x="${x + 6}" y="${H - 4}">${y}${c ? `<tspan class="yr-n" dx="6">${c} ${EN ? pl(c, "event", "events") : plural(c, "подія", "події", "подій")}</tspan>` : ""}</text>`;
   }
+  /* номери конференцій пам’яті Кнорозова над їхніми точками */
+  const romanAt = {}; DATA.knorozov.forEach(k => { if (k.ev) romanAt[k.ev] = k.n; });
+  const star = (x, y, r) => `M${x},${y - r}Q${x + r * .16},${y - r * .16} ${x + r},${y}Q${x + r * .16},${y + r * .16} ${x},${y + r}Q${x - r * .16},${y + r * .16} ${x - r},${y}Q${x - r * .16},${y - r * .16} ${x},${y - r}Z`;
+  svg.style.width = W + "px";
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-  svg.innerHTML = `<defs><linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#8E7A4A"/><stop offset=".55" stop-color="#E2B44F"/><stop offset="1" stop-color="#F7E2A6"/></linearGradient><linearGradient id="pathArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2B44F" stop-opacity=".22"/><stop offset="1" stop-color="#E2B44F" stop-opacity="0"/></linearGradient></defs>${years}
-    <path class="area" d="${area}"/><path class="glow" d="${d}"/><path class="trail" d="${d}"/>` +
-    pts.map((p, i) => `<a class="node ${p.e.kind}" href="${evHref(p.e)}" data-i="${i}" style="--t:${(p.x / W).toFixed(3)}" aria-label="${esc(D(p.e.show) + ": " + L(p.e, "title"))}">
-      ${i === pts.length - 1 ? `<circle class="now" cx="${p.x}" cy="${p.y}" r="10"/>` : ""}<circle class="hit" cx="${p.x}" cy="${p.y}" r="${sm ? 11 : 16}"/><circle class="dot" cx="${p.x}" cy="${p.y}" r="${(p.e.kind === "conf" ? 7.5 : 6) * (sm ? .7 : 1)}"/></a>`).join("");
+  svg.innerHTML = `<defs><linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#8E7A4A"/><stop offset=".55" stop-color="#E2B44F"/><stop offset="1" stop-color="#F7E2A6"/></linearGradient><linearGradient id="pathArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2B44F" stop-opacity=".22"/><stop offset="1" stop-color="#E2B44F" stop-opacity="0"/></linearGradient><radialGradient id="starGlow"><stop offset="0" stop-color="#F4D88F" stop-opacity=".55"/><stop offset="1" stop-color="#F4D88F" stop-opacity="0"/></radialGradient></defs>${years}
+    <path class="area" d="${area}"/><path class="glow" d="${d}"/><path class="trail" d="${d}"/>${fut ? `<path class="future" d="${dF}"/>` : ""}` +
+    pts.map((p, i) => `${romanAt[p.e.date] ? `<text class="roman-l" aria-hidden="true" x="${p.x}" y="${p.y - 16}">${romanAt[p.e.date]}</text>` : ""}<a class="node ${p.e.kind}" href="${evHref(p.e)}" data-i="${i}" style="--t:${(p.x / W).toFixed(3)}" aria-label="${esc(D(p.e.show) + ": " + L(p.e, "title"))}">
+      <circle class="hit" cx="${p.x}" cy="${p.y}" r="${sm ? 18 : 15}"/><circle class="dot" cx="${p.x}" cy="${p.y}" r="${p.e.kind === "conf" ? 7.5 : 6}"/></a>`).join("") +
+    (fut ? `<a class="node star-node" href="#next" data-i="${pts.length}" style="--t:${(fut.x / W).toFixed(3)}" aria-label="${esc(D(fut.e.show) + ": " + L(fut.e, "title"))}"><circle class="now" cx="${fut.x}" cy="${fut.y}" r="16"/><circle cx="${fut.x}" cy="${fut.y}" r="26" fill="url(#starGlow)"/><circle class="hit" cx="${fut.x}" cy="${fut.y}" r="22"/><path class="star" d="${star(fut.x, fut.y, 13)}"/></a><text class="roman-l" aria-hidden="true" x="${fut.x}" y="${fut.y - 22}">${DATA.knorozov[0].n}</text>` : "");
   const len = Math.ceil(svg.querySelector(".trail").getTotalLength());
   $$(".trail,.glow", svg).forEach(p => { p.style.strokeDasharray = len; p.style.setProperty("--len", len); if (!animate) p.style.strokeDashoffset = 0; });
   if (animate && !reduce) { $$(".trail,.glow", svg).forEach(p => p.style.strokeDashoffset = len); document.body.classList.add("drawing"); }
-  pathPts = pts;
+  pathPts = fut ? [...pts, fut] : pts;
+  scroller.classList.toggle("scrolls", W > W0);
+  if (W > W0 && !scroller.dataset.done) { scroller.scrollLeft = W; scroller.dataset.done = 1; }
 }
 let pathPts = [];
 const tip = $("#tip");
@@ -1192,7 +1213,7 @@ function showTip(node) {
   const p = pathPts[+node.dataset.i], wrap = $("#pathWrap");
   $$("#pathSvg .node.on").forEach(n => n.classList.remove("on")); node.classList.add("on");
   tip.innerHTML = `<time>${D(p.e.show)}</time><b>${esc(L(p.e, "title"))}</b><span class="k-${p.e.kind}">${KIND(p.e)}</span>`;
-  const w = tip.offsetWidth, x = Math.max(w / 2 + 4, Math.min(wrap.clientWidth - w / 2 - 4, p.x));
+  const w = tip.offsetWidth, x = Math.max(w / 2 + 4, Math.min(wrap.clientWidth - w / 2 - 4, p.x - $("#pathScroll").scrollLeft));
   tip.style.left = x + "px"; tip.style.top = p.y + "px"; tip.classList.add("show");
 }
 function hideTip() { tip.classList.remove("show"); $$("#pathSvg .node.on").forEach(n => n.classList.remove("on")); }
@@ -1200,6 +1221,7 @@ $("#pathSvg").addEventListener("pointerover", e => { const n = e.target.closest(
 $("#pathSvg").addEventListener("pointerout", e => { if (!e.relatedTarget || !e.relatedTarget.closest?.(".node")) hideTip(); });
 $("#pathSvg").addEventListener("focusin", e => { const n = e.target.closest(".node"); if (n) showTip(n); });
 $("#pathSvg").addEventListener("focusout", hideTip);
+$("#pathScroll").addEventListener("scroll", hideTip, { passive: true });
 /* на сенсорному екрані перший дотик показує підказку, другий відкриває допис */
 $("#pathSvg").addEventListener("click", e => { const n = e.target.closest(".node"); if (n && matchMedia("(hover: none)").matches && !n.classList.contains("on")) { e.preventDefault(); showTip(n); } });
 $("#pathKey").innerHTML = Object.entries(EN ? DATA.kindsPluralEn : DATA.kindsPlural).map(([k, t]) => `<li class="${k} h-${KHUE[k]}">${t}</li>`).join("");
@@ -1246,7 +1268,6 @@ $("#whoList").innerHTML = DATA.audiences.map(a => {
   const toNext = a.goNext && REG_OPEN;
   return `<li class="who-row h-${a.hue}" id="who-${a.id}"><h3>${esc(L(a, "title"))}</h3><p>${esc(L(a, "text"))}</p><a href="${toNext ? "#next" : a.href}"${!toNext && a.filter ? ` data-filter="${a.filter}"` : ""}${a.mode ? ` data-mode="${a.mode}"` : ""}>${esc(L(a, toNext ? "goNext" : "go"))}${CHEV}</a></li>`;
 }).join("");
-$("#heroWho").innerHTML = `<span class="lbl">${T("Запрошуємо", "Open to")}</span> ` + DATA.audiences.filter(a => a.chip).map(a => `<a class="h-${a.hue}" href="#who-${a.id}">${esc(L(a, "chip"))}</a>`).join(" ");
 
 /* галерея: події з фото, спершу позначені feature, далі найсвіжіші */
 (() => {
