@@ -48,6 +48,8 @@
   --jade:#0C7260; --mint:#6BE0BF; --jade-soft:#DFF4EE;
   --fd:'Literata',Georgia,serif; --ft:'Onest',system-ui,sans-serif;
   --max:1240px; --r:20px;
+  /* поле секції росте плавно, без стрибка на межі телефона */
+  --sec:clamp(64px,5.6vw + 40px,120px);
   /* стрічка з усіх акцентів: стоїть там, де йдеться про всіх одразу */
   --ribbon:linear-gradient(90deg,var(--gold),var(--red) 34%,var(--ultra) 68%,#12957C);
 }
@@ -60,7 +62,8 @@
 .h-jade{--h:#12957C;--ht:#0C7260;--hl:#6BE0BF;--hs:#DFF4EE}
 .h-night{--h:#0E1A3A;--ht:#111C3D;--hl:#FFFFFF;--hs:#EEF0F6}
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:88px}
+/* за краями прокрутки темно, як угорі й унизу сторінки */
+html{scroll-behavior:smooth;scroll-padding-top:88px;background:var(--night)}
 body{background:var(--white);color:var(--ink);font-family:var(--ft);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -98,6 +101,7 @@ p{text-wrap:pretty}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 26px;border-radius:999px;border:1.5px solid transparent;font-weight:600;font-size:16px;text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .2s,box-shadow .2s;white-space:nowrap;text-wrap:balance}
 .btn:hover{transform:translateY(-1px)}
 .btn:active{transform:scale(.98)}
+.btn:disabled{cursor:progress;opacity:.7;transform:none;box-shadow:none}
 .btn-gold{background:linear-gradient(180deg,#F1CB6C,var(--gold));color:var(--night);box-shadow:0 14px 30px -14px rgba(226,180,79,.8),inset 0 1px 0 rgba(255,255,255,.45)}
 .btn-gold:hover{background:linear-gradient(180deg,#F8DD98,#EBC162);box-shadow:0 18px 36px -14px rgba(226,180,79,.95),inset 0 1px 0 rgba(255,255,255,.5)}
 .btn-ultra{background:linear-gradient(180deg,#3F5BEA,#2A45CF);color:#fff;box-shadow:0 14px 30px -14px rgba(47,75,218,.85),inset 0 1px 0 rgba(255,255,255,.22)}
@@ -302,14 +306,19 @@ p{text-wrap:pretty}
 .next-meta dt{color:#5E4408;font-weight:600}
 .next-meta .btn{width:100%}
 .next-meta small{color:#4A4630;font-size:13.5px;text-align:center}
+@media(max-width:420px){
+  .next-meta dl{grid-template-columns:minmax(0,1fr);gap:0}
+  .next-meta dd+dt{margin-top:10px}
+  .next-meta dt{font-size:13.5px}
+}
 
 /* ---------- секції ---------- */
 /* у кожної секції своє світло: --lamp задає колір і місце. Центр світла стоїть далі від верхнього й нижнього краю, ніж його радіус,
    тому на межі двох світлих секцій немає шва */
-.sec{position:relative;padding:120px 0;isolation:isolate;overflow:clip}
+.sec{position:relative;padding:var(--sec) 0;isolation:isolate;overflow:clip}
 .sec::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--lamp,none)}
 .sec.tint{background:var(--paper)}
-.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:48px;align-items:end;margin-bottom:56px}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:48px;align-items:end;margin-bottom:clamp(32px,2.6vw + 22px,56px)}
 .head p{color:var(--muted);font-size:18.5px}
 .dark .head p{color:#C9CFE6}
 .head.solo{grid-template-columns:minmax(0,1fr);max-width:820px}
@@ -337,22 +346,28 @@ p{text-wrap:pretty}
 #formats{--lamp:radial-gradient(640px 350px at 100% 380px,rgba(47,75,218,.13),rgba(47,75,218,0)),radial-gradient(560px 320px at 0% calc(100% - 340px),rgba(216,64,47,.08),rgba(216,64,47,0))}
 .fmt-grid{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-top:3px}
 .fmt-grid::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:3px;background:var(--ribbon)}
-.fmt{padding:38px 34px 40px 0;border-bottom:1px solid var(--line)}
+/* крапка кольору виду події, як на лінії й у фільтрах. Приклад унизу клітинки, тож у ряду приклади на одній висоті */
+.fmt{display:flex;flex-direction:column;padding:40px 34px 34px 0;border-bottom:1px solid var(--line)}
 .fmt:not(:nth-child(3n)){border-right:1px solid var(--line)}
 .fmt:not(:nth-child(3n+1)){padding-left:34px}
-.fmt .ico{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:var(--hs);color:var(--ht);margin-bottom:26px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--h) 22%,transparent)}
-.fmt .ico svg{width:27px;height:27px}
-.fmt p{color:var(--muted);margin-top:10px;font-size:16px}
-.fmt .ex{margin-top:16px;font-size:15px;color:var(--ink)}
-.fmt .ex b{color:var(--ht)}
+.fmt h3{display:flex;align-items:baseline;gap:12px;font-size:clamp(20px,1.65vw,23px)}
+.fmt h3::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--h);box-shadow:0 0 0 4px var(--hs)}
+.fmt p{color:var(--muted);margin-top:12px;font-size:16px;padding-left:22px}
+.fmt .ex{margin-top:auto;padding-top:22px;font-size:15px;color:var(--ink)}
+.fmt .ex b{display:block;color:var(--ht);font-size:13.5px;font-weight:600}
+.fmt .ex a{text-decoration:underline 1.5px;text-decoration-color:color-mix(in srgb,var(--h) 45%,transparent);text-underline-offset:4px;transition:text-decoration-color .2s,color .2s}
+.fmt .ex a:hover{color:var(--ht);text-decoration-color:var(--h)}
+/* відступ дає рядковому посиланню поле дотику 44 px, а рядок не росте. Під фокусом відступу немає, і рамка обводить сам текст */
+:is(.fmt .ex,.faq-ask,.form-note,.faq details) a{padding:12px 0}
+:is(.fmt .ex,.faq-ask,.form-note,.faq details) a:focus-visible{padding:0}
 
-/* кнорозов: нефрит і золото, номери конференцій записано ще й цифрами мая */
-#knorozov{--lamp:radial-gradient(620px 340px at 100% calc(100% - 360px),rgba(18,149,124,.2),rgba(18,149,124,0)),radial-gradient(560px 330px at 0% 360px,rgba(226,180,79,.16),rgba(226,180,79,0))}
-.knor{position:relative;color:#fff;border-radius:32px;padding:72px 64px;overflow:hidden;overflow:clip;
-  background:radial-gradient(900px 620px at 100% 0%,rgba(18,149,124,.5),rgba(18,149,124,0) 68%),radial-gradient(700px 520px at 0% 100%,rgba(226,180,79,.14),rgba(226,180,79,0) 70%),linear-gradient(160deg,#0B2B3D,#0B1B36 58%,#0E1A3A);
-  box-shadow:0 0 0 1px rgba(107,224,191,.18),0 50px 80px -56px rgba(7,42,52,.9)}
+/* кнорозов продовжує темну смугу з фото. Світло своє, нефритове й золоте, і далеко від верхнього краю, тож шва немає.
+   Номери конференцій записано ще й цифрами мая */
+#knorozov{background:var(--night);color:#fff;
+  --lamp:radial-gradient(1000px 640px at 100% 58%,rgba(18,149,124,.42),rgba(18,149,124,0) 70%),radial-gradient(760px 520px at 0% 100%,rgba(226,180,79,.15),rgba(226,180,79,0) 70%),linear-gradient(180deg,rgba(11,43,61,0) 30%,#0B2B3D)}
+#gallery:not([hidden])+#knorozov{padding-top:0}
 /* квадрати один в одному: блок ієрогліфа мая, якщо дивитися здалеку */
-.knor::after{content:"";position:absolute;left:-90px;bottom:-90px;width:440px;height:440px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 440' fill='none'%3E%3Crect x='1' y='1' width='438' height='438' rx='104' stroke='%236BE0BF' stroke-opacity='.34'/%3E%3Crect x='52' y='52' width='336' height='336' rx='78' stroke='%23E2B44F' stroke-opacity='.34'/%3E%3Crect x='104' y='104' width='232' height='232' rx='52' stroke='%236BE0BF' stroke-opacity='.26'/%3E%3Crect x='156' y='156' width='128' height='128' rx='28' stroke='%23E2B44F' stroke-opacity='.22'/%3E%3C/svg%3E") no-repeat center/contain}
+#knorozov::after{content:"";position:absolute;z-index:-1;left:-90px;bottom:-90px;width:440px;height:440px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 440' fill='none'%3E%3Crect x='1' y='1' width='438' height='438' rx='104' stroke='%236BE0BF' stroke-opacity='.34'/%3E%3Crect x='52' y='52' width='336' height='336' rx='78' stroke='%23E2B44F' stroke-opacity='.34'/%3E%3Crect x='104' y='104' width='232' height='232' rx='52' stroke='%236BE0BF' stroke-opacity='.26'/%3E%3Crect x='156' y='156' width='128' height='128' rx='28' stroke='%23E2B44F' stroke-opacity='.22'/%3E%3C/svg%3E") no-repeat center/contain}
 .knor-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}
 .knor h2{font-size:clamp(32px,3.8vw,50px)}
 .knor-grid>div:first-child{position:sticky;top:110px}
@@ -373,7 +388,8 @@ p{text-wrap:pretty}
 .editions .soon{display:inline-block;margin-left:6px;padding:1px 9px;border-radius:999px;background:rgba(107,224,191,.16);color:var(--mint);font-size:12.5px;font-weight:600;white-space:nowrap}
 .editions b{display:block;font-family:var(--fd);font-weight:600;font-size:18.5px;line-height:1.3;margin-top:2px}
 .editions li>div>span{display:block;color:#B4C0D6;font-size:15px;margin-top:4px}
-.editions a{color:var(--gold2);font-size:14.5px;font-weight:600;text-decoration:none}
+/* поле дотику 44 px, а рядок не росте */
+.editions a{display:inline-block;padding:11px 0;margin:-11px 0;color:var(--gold2);font-size:14.5px;font-weight:600;text-decoration:none}
 .editions a:hover{text-decoration:underline}
 /* цифри мая загоряються по черзі, коли список з'являється на екрані; текст видно завжди */
 .io .editions .maya i,.io .editions .maya .mb{opacity:.18;transform:scale(.6);transition:opacity .45s ease,transform .45s cubic-bezier(.2,1.4,.4,1);transition-delay:calc(var(--i)*130ms + 150ms)}
@@ -415,7 +431,8 @@ p{text-wrap:pretty}
 .ev-more{margin-top:30px}
 
 /* галерея: темна смуга, щоб фото світилися */
-#gallery{background:var(--night);color:#fff;--lamp:radial-gradient(760px 520px at 0% 0%,rgba(216,64,47,.36),rgba(216,64,47,0) 70%),radial-gradient(860px 600px at 100% 100%,rgba(47,75,218,.42),rgba(47,75,218,0) 70%)}
+/* синє світло вище краю: у блок Кнорозова смуга переходить без шва */
+#gallery{background:var(--night);color:#fff;--lamp:radial-gradient(760px 520px at 0% 0%,rgba(216,64,47,.36),rgba(216,64,47,0) 70%),radial-gradient(860px 600px at 100% 42%,rgba(47,75,218,.42),rgba(47,75,218,0) 70%)}
 .gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:230px;gap:14px}
 .gal a{position:relative;display:block;border-radius:22px;overflow:hidden;background:var(--night2);text-decoration:none;color:#fff;isolation:isolate;box-shadow:0 0 0 1px rgba(255,255,255,.1);transition:box-shadow .3s}
 .gal a:first-child{grid-column:span 2;grid-row:span 2}
@@ -593,7 +610,7 @@ body.evp-open{overflow:hidden}
 .f input:focus,.f select:focus,.f textarea:focus{border-color:var(--ultra);box-shadow:0 0 0 4px rgba(47,75,218,.14)}
 .f textarea{min-height:110px;resize:vertical}
 .f .hint{font-size:14px;color:var(--muted);margin-top:6px}
-.f.bad input,.f.bad select,.f.bad textarea{border-color:var(--wine)}
+.f.bad input,.f.bad textarea{border-color:var(--wine)}
 .f .err{display:none;color:var(--wine);font-size:14px;margin-top:6px}
 .f.bad .err{display:block}
 .f-agree{margin-top:-14px}
@@ -617,12 +634,20 @@ body.evp-open{overflow:hidden}
 .result .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
 .form.sent form{display:none}.form.sent .result{display:block}
 .side{display:grid;gap:14px}
-.side-card{border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:24px;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03));box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+.side-card{border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:24px;background:rgba(255,255,255,.05)}
 .side-card h3{color:var(--gold2);margin-bottom:10px;font-size:19px}
 .side-card ol{padding-left:20px;color:#CDD3EA;font-size:15.5px;display:grid;gap:6px}
 .side-card ol li::marker{color:var(--gold2);font-weight:600}
-.side-card p{color:#CDD3EA;font-size:15.5px}
 .side-card a{color:#fff;font-weight:600}
+/* кожен рядок цілий є посиланням */
+.side-links{list-style:none;margin:0 -10px -10px}
+.side-links li+li{border-top:1px solid rgba(255,255,255,.1)}
+.side-links a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;min-height:56px;padding:9px 10px;border-radius:14px;text-decoration:none;transition:background .2s}
+.side-links a:hover{background:rgba(255,255,255,.07)}
+.side-links a::after{content:"";grid-column:2;grid-row:1/3;width:8px;height:8px;margin-right:6px;border-top:2px solid var(--gold2);border-right:2px solid var(--gold2);transform:rotate(45deg);transition:transform .2s}
+.side-links a:hover::after{transform:translateX(3px) rotate(45deg)}
+.side-links b{font-size:15.5px;line-height:1.3}
+.side-links small{color:#AEB7D4;font-size:14px;font-weight:400;line-height:1.35}
 
 /* FAQ */
 #faq{--lamp:radial-gradient(620px 360px at 0% calc(100% - 300px),rgba(226,180,79,.22),rgba(226,180,79,0)),radial-gradient(560px 320px at 100% 340px,rgba(47,75,218,.1),rgba(47,75,218,0))}
@@ -637,6 +662,10 @@ body.evp-open{overflow:hidden}
 .faq details[open] summary::after{transform:rotate(-135deg);top:33px;border-color:#fff}
 .faq details p{color:var(--muted);padding:0 56px 24px 0}
 .faq details a{color:var(--ultra);font-weight:600}
+/* заголовок і підказка, куди писати, лишаються поруч із відповідями */
+.faq-side{position:sticky;top:110px}
+.faq-ask{margin-top:22px;color:var(--muted);font-size:16.5px}
+.faq-ask a{color:var(--ultra);font-weight:600;text-underline-offset:3px;white-space:nowrap}
 
 /* футер */
 .foot{position:relative;background:var(--night);color:#AEB7D4;padding:72px 0 34px;isolation:isolate;overflow:hidden;overflow:clip}
@@ -654,6 +683,14 @@ body.evp-open{overflow:hidden}
 .foot .foot-lang{color:#fff;white-space:nowrap;text-decoration:underline;text-decoration-color:rgba(255,255,255,.4);text-underline-offset:3px}
 .foot .foot-lang:hover{text-decoration-color:#fff}
 .foot-bottom{margin-top:48px;font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+/* поле дотику 44 px; розділи у дві колонки, щоб футер не був довжелезним */
+@media(max-width:640px){
+  .foot ul{gap:0}
+  .foot li a{display:flex;align-items:center;min-height:44px}
+  .foot-nav{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
+  .foot-bottom{flex-direction:column;align-items:flex-start;gap:2px;margin-top:36px}
+  .foot .foot-lang{display:inline-flex;align-items:center;min-height:44px}
+}
 .mobile-cta{display:none}
 
 @media(max-width:1240px){
@@ -693,11 +730,10 @@ body.evp-open{overflow:hidden}
   .next-main{padding:36px 32px 30px}
   .next-meta{padding:30px 32px 34px;border-left:0;border-top:2px dashed rgba(14,26,58,.26)}
   .evp-in{gap:40px}
-  .knor{padding:56px 40px}
 }
 @media(max-width:960px){
   .head,.knor-grid,.about,.apply-grid,.faq{grid-template-columns:minmax(0,1fr)}
-  .knor-grid>div:first-child{position:static}
+  .knor-grid>div:first-child,.faq-side{position:static}
   .hero-copy{grid-template-columns:minmax(0,.7fr) minmax(0,1fr);grid-template-areas:"photo head" "side side";column-gap:44px;row-gap:36px;padding-top:44px}
   .hero-head{align-self:center}
   .hero-photo figcaption{padding:0 20px 18px}
@@ -705,7 +741,7 @@ body.evp-open{overflow:hidden}
   .hero-side .lead{max-width:none}
   .head{gap:16px}
   .fmt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .fmt,.fmt:not(:nth-child(3n+1)){padding:32px 28px 34px 0;border-right:0}
+  .fmt,.fmt:not(:nth-child(3n)),.fmt:not(:nth-child(3n+1)){padding:32px 28px 34px 0;border-right:0}
   .fmt:nth-child(odd){border-right:1px solid var(--line)}
   .fmt:nth-child(even){padding-left:28px}
   .top .btn-sm{display:none}
@@ -716,7 +752,7 @@ body.evp-open{overflow:hidden}
   .evp-photo+div{position:relative}
 }
 @media(max-width:640px){
-  body{font-size:16px;padding-bottom:76px}
+  body{font-size:16px}
   .wrap{padding:0 20px}
   .top-in{gap:12px}
   .top-act{gap:6px}
@@ -735,8 +771,6 @@ body.evp-open{overflow:hidden}
   .evp-bar .lang-sw a{position:relative;min-width:44px}
   .evp-bar .lang-sw a::after{content:"";position:absolute;inset:-6px 0}
   .evp-more{min-height:44px;right:12px;bottom:12px}
-  .sec{padding:64px 0}
-  .head{margin-bottom:32px}
   .head p{font-size:16.5px}
 
   .hero-copy{grid-template-columns:minmax(0,1fr);grid-template-areas:"photo" "head" "side";row-gap:22px;padding-top:26px}
@@ -766,8 +800,7 @@ body.evp-open{overflow:hidden}
   .who-row h3{gap:14px}
   .fmt-grid,.row,.foot-grid,.modes{grid-template-columns:minmax(0,1fr)}
   .fmt,.fmt:nth-child(even),.fmt:nth-child(odd){padding:28px 0;border-right:0}
-  .knor{padding:44px 24px;border-radius:24px}
-  .knor::after{width:300px;height:300px;left:-110px;bottom:-110px}
+  #knorozov::after{width:300px;height:300px;left:-110px;bottom:-110px}
   .next{padding-top:40px}
   .next-card{border-radius:24px}
   .next-main{padding:28px 22px 24px}
@@ -816,8 +849,9 @@ body.evp-open{overflow:hidden}
   .lb-tt{max-width:none;padding:14px 0;font-size:13.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .faq summary{padding-right:50px}
   .faq details p{padding-right:0}
-  .mobile-cta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:90;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(14,26,58,.96);border-top:1px solid rgba(255,255,255,.12)}
-  .mobile-cta .btn{width:100%}
+  .mobile-cta{display:block;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:90;transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .3s}
+  .mobile-cta .btn{width:100%;box-shadow:0 18px 34px -14px rgba(7,13,34,.7),0 0 0 1px rgba(123,90,16,.16),inset 0 1px 0 rgba(255,255,255,.45)}
+  .mobile-cta.off,.menu-open .mobile-cta{transform:translateY(calc(100% + 24px));opacity:0;visibility:hidden;transition:transform .3s ease-in,opacity .2s,visibility 0s .3s}
   /* напис на два рядки переноситься звичайно: з вирівняними рядками англійською «the» відривалось від «conference» */
   .hero-act .btn{white-space:normal;text-align:center;flex:1 1 auto;line-height:1.35;text-wrap:wrap}
 }
@@ -929,7 +963,7 @@ body.evp-open{overflow:hidden}
   </div>
 </section>
 
-<section class="sec" id="formats">
+<section class="sec tint" id="formats">
   <div class="wrap">
     <div class="head">
       <h2 data-en="What we do">Що ми робимо</h2>
@@ -949,14 +983,14 @@ body.evp-open{overflow:hidden}
   </div>
 </section>
 
-<section class="sec tint" id="knorozov">
+<section class="sec dark" id="knorozov">
   <div class="wrap">
-    <div class="knor dark">
+    <div class="knor">
       <div class="knor-grid">
         <div>
           <h2 data-en="Conference in Memory of Yuri Knorozov">Конференція пам’яті Юрія Кнорозова</h2>
           <p class="lead" data-en="We have held it every year since 2022. It brings together researchers, lecturers and students from Ukraine, Europe and Latin America to discuss Ukraine’s relations with the region, history and public diplomacy.">Проводимо її щороку з 2022-го. Збираємо дослідників, викладачів і студентів з України, Європи та Латинської Америки, щоб говорити про відносини України з країнами регіону, історію та публічну дипломатію.</p>
-          <p class="quote" data-en="Yuri Knorozov was a Ukrainian-born scholar who deciphered the Maya script. We launched the conference to mark the centenary of his birth.">Юрій Кнорозов — український учений, який дешифрував писемність мая. Конференцію ми започаткували до 100-річчя від дня його народження.</p>
+          <p class="quote" data-en="Yuri Knorozov was a Ukrainian-born scholar who deciphered the Maya script. We launched the conference to mark the centenary of his birth.">Юрій Кнорозов, український учений, дешифрував писемність мая. Конференцію ми започаткували до 100-річчя від дня його народження.</p>
           <p class="maya-note"><span class="maya" aria-hidden="true"><span class="md"><i></i></span><span class="mb"></span></span><span data-en="Each conference number is also written in Maya numerals: a dot stands for one, a bar for five.">Номер кожної конференції записано ще й цифрами мая: крапка означає одиницю, риска п’ять.</span></p>
         </div>
         <ol class="editions" id="editions"></ol>
@@ -982,7 +1016,7 @@ body.evp-open{overflow:hidden}
   <div class="wrap about">
     <div>
       <h2 data-en="Who we are">Хто ми</h2>
-      <p class="big" data-en="Path of Science is a project of the NGO ‘Wind of Change’ Initiative Group. We first came together at the Faculty of History of Taras Shevchenko National University of Kyiv; today students, PhD students, lecturers and researchers from many universities and cities take part in our events.">Path of Science — проєкт громадської організації «Ініціативна група „Вітер змін“». Нас об’єднав історичний факультет КНУ імені Тараса Шевченка, а сьогодні до подій долучаються студенти, аспіранти, викладачі й науковці з різних університетів і міст.</p>
+      <p class="big" data-en="Path of Science is a project of the NGO ‘Wind of Change’ Initiative Group. We first came together at the Faculty of History of Taras Shevchenko National University of Kyiv; today students, PhD students, lecturers and researchers from many universities and cities take part in our events.">Ми проєкт громадської організації «Ініціативна група „Вітер змін“». Нас об’єднав історичний факультет КНУ імені Тараса Шевченка, а сьогодні до подій долучаються студенти, аспіранти, викладачі й науковці з різних університетів і міст.</p>
       <p class="sub" data-en="We believe research should not stay in the lecture hall. So we introduce anyone who is curious to the people who study the world and make decisions in it: academics, analysts, civil servants and diplomats.">Ми вважаємо, що наука не має лишатися в аудиторії. Тому знайомимо кожного, хто хоче знати більше, з тими, хто досліджує світ і ухвалює рішення: науковцями, аналітиками, державними службовцями, дипломатами.</p>
     </div>
     <ol class="road" id="road"></ol>
@@ -1055,7 +1089,11 @@ body.evp-open{overflow:hidden}
         </div>
         <div class="side-card">
           <h3 data-en="Prefer to message us?">Простіше написати?</h3>
-          <p><span data-en="Message us on Instagram:">Пишіть у Direct</span> <a href="https://ig.me/m/path_of_science" target="_blank" rel="noopener">@path_of_science</a>. <span data-en="Registration links for individual events are also on our">Реєстрації на окремі події також є в нашому</span> <a href="https://linktr.ee/science_woc" target="_blank" rel="noopener">Linktree</a>. <span data-en="We also post announcements in our">Анонси також публікуємо в нашому</span> <a href="https://t.me/science_woc" target="_blank" rel="noopener" data-en="Telegram channel">Telegram-каналі</a>.</p>
+          <ul class="side-links">
+            <li><a href="https://ig.me/m/path_of_science" target="_blank" rel="noopener"><b data-en="Message us on Instagram">Написати в Direct</b><small>@path_of_science</small></a></li>
+            <li><a href="https://t.me/science_woc" target="_blank" rel="noopener"><b data-en="Telegram channel">Telegram-канал</b><small data-en="announcements of new events">анонси нових подій</small></a></li>
+            <li><a href="https://linktr.ee/science_woc" target="_blank" rel="noopener"><b>Linktree</b><small data-en="registration for individual events">реєстрації на окремі події</small></a></li>
+          </ul>
         </div>
       </aside>
     </div>
@@ -1064,7 +1102,10 @@ body.evp-open{overflow:hidden}
 
 <section class="sec" id="faq">
   <div class="wrap faq">
-    <h2 data-en="Frequently asked questions">Часті запитання</h2>
+    <div class="faq-side">
+      <h2 data-en="Frequently asked questions">Часті запитання</h2>
+      <p class="faq-ask"><span data-en="Didn’t find your answer?">Не знайшли відповіді?</span> <a href="https://ig.me/m/path_of_science" target="_blank" rel="noopener" data-en="Message us on Instagram">Напишіть нам у Direct</a></p>
+    </div>
     <div id="faqList"></div>
   </div>
 </section>
@@ -1078,14 +1119,14 @@ body.evp-open{overflow:hidden}
     <div class="foot-word" aria-hidden="true">Path of Science</div>
     <div class="foot-grid">
       <div><p class="foot-about" data-en="A research community open to everyone, from school pupils to established researchers. A project of the NGO ‘Wind of Change’ Initiative Group. Kyiv, Ukraine.">Наукова спільнота, відкрита для всіх: від школярів до науковців. Проєкт ГО «Ініціативна група „Вітер змін“». Київ, Україна.</p></div>
-      <div><h3 data-en="On this site">На сайті</h3><ul><li><a href="#who" data-en="Who it’s for">Для кого</a></li><li><a href="#formats" data-en="What we do">Що ми робимо</a></li><li><a href="#knorozov" data-en="Conferences">Конференції</a></li><li><a href="#events" data-en="Events">Події</a></li><li><a href="#about" data-en="About us">Про нас</a></li><li><a href="#partners" data-en="Partners">Партнери</a></li><li><a href="#faq" data-en="FAQ">Запитання</a></li><li><a href="#apply" data-en="Get involved">Подати заявку</a></li></ul></div>
+      <div><h3 data-en="On this site">На сайті</h3><ul class="foot-nav"><li><a href="#who" data-en="Who it’s for">Для кого</a></li><li><a href="#formats" data-en="What we do">Що ми робимо</a></li><li><a href="#knorozov" data-en="Conferences">Конференції</a></li><li><a href="#events" data-en="Events">Події</a></li><li><a href="#about" data-en="About us">Про нас</a></li><li><a href="#partners" data-en="Partners">Партнери</a></li><li><a href="#faq" data-en="FAQ">Запитання</a></li><li><a href="#apply" data-en="Get involved">Подати заявку</a></li></ul></div>
       <div><h3 data-en="Contact">Контакти</h3><ul><li><a href="https://www.instagram.com/path_of_science/" target="_blank" rel="noopener">Instagram: @path_of_science</a></li><li><a href="https://t.me/science_woc" target="_blank" rel="noopener" data-en="Telegram channel">Telegram-канал</a></li><li><a href="https://linktr.ee/science_woc" target="_blank" rel="noopener" data-en="Linktree with registration links">Linktree з реєстраціями</a></li><li><a href="https://ig.me/m/path_of_science" target="_blank" rel="noopener" data-en="Message us on Instagram">Написати в Direct</a></li></ul></div>
     </div>
     <div class="foot-bottom"><span>© <span id="yr"></span> Path of Science</span><span data-en="Research, conferences, publications">Дослідження, конференції, публікації</span><a class="foot-lang" href="/en" hreflang="en" lang="en" data-en-href="/" data-en-hreflang="uk" data-en-lang="uk" data-en="Українська версія">English version</a></div>
   </div>
 </footer>
 
-<div class="mobile-cta"><a class="btn btn-gold" href="#apply" data-en="Get involved">Подати заявку</a></div>
+<div class="mobile-cta off"><a class="btn btn-gold" href="#apply" data-en="Get involved">Подати заявку</a></div>
 
 <script>
 /* =====================================================================
@@ -1174,7 +1215,7 @@ const DATA = {
       en:{ title:"Ukrainian Studies and Knowledge Diplomacy", note:"Our fifth edition. Co-organisers: Taras Shevchenko National University of Kyiv (KNU), Ukrainian Prism, the Embassies of Ukraine in Peru, Brazil and Uruguay, and the Fund of the President of Ukraine for the Support of Education, Science and Sports." } },
     { n:"IV", ev:"2025-12-19", date:"19–20 грудня 2025", title:"Геополітичні трансформації та нові форми взаємодії", note:"Найбільша за програмою: секції, панельна дискусія, круглий стіл.", post:"reel/DShNUWQjKM-",
       en:{ title:"Geopolitical Transformations and New Forms of Interaction", note:"Our biggest programme so far: academic sessions, a panel discussion and a round table." } },
-    { n:"III", ev:"2024-12-13", date:"13–14 грудня 2024", title:"Публічна дипломатія на шляху до взаєморозуміння", note:"На відкритті — ректор КНУ та Посол Мексики в Україні. Чотири академічні секції.", post:"p/DDohbpqt_s8",
+    { n:"III", ev:"2024-12-13", date:"13–14 грудня 2024", title:"Публічна дипломатія на шляху до взаєморозуміння", note:"На відкритті виступили ректор КНУ та Посол Мексики в Україні. Чотири академічні секції.", post:"p/DDohbpqt_s8",
       en:{ title:"Public Diplomacy on the Path to Mutual Understanding", note:"Speakers at the opening included the Rector of KNU and the Ambassador of Mexico to Ukraine. Four academic sessions." } },
     { n:"II", ev:"2023-11-24", date:"24–25 листопада 2023", title:"Виклики та перспективи глобального партнерства", note:"Понад 100 учасників з університетів України, ЄС і Латинської Америки.", post:"reel/C0G2GrXNM6K",
       en:{ title:"Challenges and Prospects for a Global Partnership", note:"More than 100 participants from universities in Ukraine, the EU and Latin America." } },
@@ -1202,19 +1243,19 @@ const DATA = {
       en:{ title:"Experts and organisations", chip:"experts and organisations", text:"Think tanks, foundations, universities, embassies and media. We run conferences, lectures and courses together: suggest a topic, a format or a speaker.", go:"Propose a partnership" } }
   ],
 
-  /* Формати. hue — колір значка, ті самі назви, що й в audiences. */
+  /* Формати. hue: колір крапки, ті самі назви, що й в audiences. go: куди веде приклад, подія #/podiia/РРРР-ММ-ДД або розділ. */
   formats: [
-    { hue:"gold", icon:"M4 20h16M6 20V9l6-5 6 5v11M10 20v-6h4v6", title:"Міжнародні наукові конференції", text:"Подайте тези, виступіть перед дослідниками з України та з-за кордону, обговоріть свою роботу у фаховій секції. Можна прийти й слухачем.", ex:"Щорічна конференція пам’яті Юрія Кнорозова: у грудні 2026 року відбудеться вп’яте.",
+    { hue:"gold", go:"#knorozov", title:"Міжнародні наукові конференції", text:"Подайте тези, виступіть перед дослідниками з України та з-за кордону, обговоріть свою роботу у фаховій секції. Можна прийти й слухачем.", ex:"Щорічна конференція пам’яті Юрія Кнорозова: у грудні 2026 року відбудеться вп’яте.",
       en:{ title:"International academic conferences", text:"Submit an abstract, present your research to scholars from Ukraine and abroad, and discuss your work in a thematic session. You are also welcome simply to attend.", ex:"the annual conference in memory of Yuri Knorozov, held for the fifth time in December 2026." } },
-    { hue:"violet", icon:"M5 4h11l3 3v13H5zM9 9h6M9 13h6M9 17h4", title:"Збірники та публікації", text:"За підсумками конференцій видаємо збірники тез. Для багатьох учасників це перша наукова публікація.", ex:"Збірник тез конференції «Україна – Латинська Америка: 30 років співпраці» із ISBN.",
+    { hue:"violet", go:"#/podiia/2022-11-25", title:"Збірники та публікації", text:"За підсумками конференцій видаємо збірники тез. Для багатьох учасників це перша наукова публікація.", ex:"Збірник тез конференції «Україна – Латинська Америка: 30 років співпраці» із ISBN.",
       en:{ title:"Books of abstracts and publications", text:"We publish books of abstracts from our conferences. For many participants, this is their first academic publication.", ex:"the book of abstracts from ‘Ukraine – Latin America: 30 Years of Cooperation’, with an ISBN." } },
-    { hue:"red", icon:"M4 5h16v11H4zM8 20h8M12 16v4", title:"Відкриті лекції та дискусії", text:"Запрошуємо до університету дослідників, аналітиків і журналістів. Послухати їх може кожен: вхід вільний за реєстрацією.", ex:"«Чи ефективна ООН сьогодні?», травень 2026.",
+    { hue:"red", go:"#/podiia/2026-05-13", title:"Відкриті лекції та дискусії", text:"Запрошуємо до університету дослідників, аналітиків і журналістів. Послухати їх може кожен: вхід вільний за реєстрацією.", ex:"«Чи ефективна ООН сьогодні?», травень 2026.",
       en:{ title:"Open lectures and discussions", text:"We invite researchers, analysts and journalists to the university. Anyone can come and listen: admission is free, just register in advance.", ex:"‘Is the UN Effective Today?’, May 2026." } },
-    { hue:"jade", icon:"M12 3l9 5-9 5-9-5 9-5zM6 11v5c2 2 10 2 12 0v-5", title:"Курси та інтенсиви", text:"Один-два дні практики про те, як працюють держава, адвокація та зовнішня політика.", ex:"«Курс молодого політика», два дні в Києві.",
+    { hue:"jade", go:"#/podiia/2026-02-07", title:"Курси та інтенсиви", text:"Один-два дні практики про те, як працюють держава, адвокація та зовнішня політика.", ex:"«Курс молодого політика», два дні в Києві.",
       en:{ title:"Short courses", text:"One or two days of practical learning about how the state, advocacy and foreign policy work.", ex:"the Young Politician’s Course, two days in Kyiv." } },
-    { hue:"ultra", icon:"M12 21a9 9 0 100-18 9 9 0 000 18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18", title:"Міжнародні діалоги", text:"Телемости та спільні проєкти зі студентами й науковцями інших країн, передусім Латинської Америки. Іноді проводимо камерні зустрічі з дипломатами для найактивніших учасників.", ex:"Телеміст Україна – Еквадор.",
+    { hue:"ultra", go:"#/podiia/2025-12-01", title:"Міжнародні діалоги", text:"Телемости та спільні проєкти зі студентами й науковцями інших країн, передусім Латинської Америки. Іноді проводимо камерні зустрічі з дипломатами для найактивніших учасників.", ex:"Телеміст Україна – Еквадор.",
       en:{ title:"International dialogues", text:"Video link-ups and joint projects with students and researchers from other countries, especially in Latin America. Occasionally, small meetings with diplomats for our most active participants.", ex:"the Ukraine–Ecuador video link-up." } },
-    { hue:"teal", icon:"M12 20l-7-4V8l7-4 7 4v8l-7 4zM12 12l7-4M12 12v8M12 12L5 8", title:"Перша доповідь", text:"Допомагаємо підготувати перший науковий виступ: пояснюємо вимоги до тез, радимо щодо структури, коментуємо текст до конференції.",
+    { hue:"teal", title:"Перша доповідь", text:"Допомагаємо підготувати перший науковий виступ: пояснюємо вимоги до тез, радимо щодо структури, коментуємо текст до конференції.",
       en:{ title:"Your first paper", text:"We help you prepare your first academic talk: we explain the requirements for abstracts, advise on structure and comment on your text before the conference." } }
   ],
 
@@ -1273,7 +1314,7 @@ const DATA = {
       en:{ q:"Will I get a certificate and a publication?", a:"Conference and course participants receive certificates, and conference abstracts are published in a book of abstracts." } },
     { q:"Я не з Києва. Чи варто подавати заявку?", a:"Так. Частина конференцій і лекцій відбувається онлайн або в змішаному форматі, а деякі події ми проводимо в інших містах, наприклад в Ужгороді.",
       en:{ q:"I’m not based in Kyiv. Is it worth applying?", a:"Yes. Some of our conferences and lectures are held online or in a hybrid format, and some events take place in other cities, such as Uzhhorod." } },
-    { q:"Як відбирають учасників, коли місць мало?", a:"На закриті зустрічі, зокрема з дипломатами, запрошуємо тих, хто вже активно долучався до наших конференцій і лекцій. Тому найкращий старт — подати тези або прийти на відкриту подію.",
+    { q:"Як відбирають учасників, коли місць мало?", a:"На закриті зустрічі, зокрема з дипломатами, запрошуємо тих, хто вже активно долучався до наших конференцій і лекцій. Тому почати найкраще з тез або з відкритої події.",
       en:{ q:"How do you choose participants when places are limited?", a:"For invitation-only meetings, including those with diplomats, we invite people who have already been actively involved in our conferences and lectures. So the best way to start is to submit an abstract or come to an open event." } },
     { q:"Чи можна приєднатися до команди організаторів?", a:"Зараз команду не розширюємо. Але долучитися до подій як учасник чи доповідач можна завжди: залиште заявку, і ми напишемо, коли відкриється реєстрація.",
       en:{ q:"Can I join the organising team?", a:"We are not expanding the team at the moment. But you can always take part in our events as a participant or a speaker: fill in the form and we will let you know when registration opens." } },
@@ -1494,7 +1535,7 @@ let rT; const pathRO = new ResizeObserver(() => { if (!pathSize) return drawPath
 pathRO.observe($("#pathWrap")); pathRO.observe($(".path-top"));
 
 /* формати */
-$("#fmtGrid").innerHTML = DATA.formats.map(f => `<article class="fmt h-${f.hue || "ultra"}"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${f.icon}"/></svg></div><h3>${L(f, "title")}</h3><p>${L(f, "text")}</p>${f.ex ? `<p class="ex"><b>${T("Приклад:", "Example:")}</b> ${L(f, "ex")}</p>` : ""}</article>`).join("");
+$("#fmtGrid").innerHTML = DATA.formats.map(f => `<article class="fmt h-${f.hue || "ultra"}"><h3>${L(f, "title")}</h3><p>${L(f, "text")}</p>${f.ex ? `<p class="ex"><b>${T("Приклад:", "Example:")}</b> ${f.go ? `<a href="${f.go}">${L(f, "ex")}</a>` : L(f, "ex")}</p>` : ""}</article>`).join("");
 
 /* анонс */
 const NEXT = (DATA.upcoming || []).find(x => new Date(x.until).getTime() > Date.now());
@@ -1592,9 +1633,9 @@ $("#faqList").innerHTML = DATA.faq.map(f => `<details><summary>${L(f, "q")}</sum
 $("#yr").textContent = new Date().getFullYear();
 nbsp(document.body);
 
-/* мобільна кнопка ховається, поки видно верх героя (фото, заголовок, кнопки), форму або анонс: перший екран лишається чистим */
+/* мобільна кнопка ховається, поки видно верх героя (фото, заголовок, кнопки), анонс, форму або футер: перший екран лишається чистим */
 (() => { const bar = $(".mobile-cta"), seen = new Set();
-  const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); bar.style.display = seen.size ? "none" : ""; });
+  const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); bar.classList.toggle("off", seen.size > 0); });
   [".hero-copy", "#apply", "#next", ".foot"].forEach(q => { const el = $(q); el && io.observe(el); }); })();
 
 /* шапка: прозора над героєм, біла далі */
