@@ -74,7 +74,8 @@ p{text-wrap:pretty}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
 :focus-visible{outline:3px solid var(--ultra);outline-offset:3px;border-radius:6px}
 .dark :focus-visible{outline-color:var(--gold2)}
-.top.solid :focus-visible,.menu-open .top :focus-visible{outline-color:var(--ultra)}
+.top.solid :focus-visible{outline-color:var(--ultra)}
+body.menu-open .top :focus-visible{outline-color:var(--gold2)}
 .dark .form :focus-visible{outline-color:var(--ultra)}
 .skip{position:absolute;left:-999px;top:8px;background:#fff;padding:10px 16px;border-radius:10px;z-index:300}
 .skip:focus{left:8px}
@@ -82,6 +83,8 @@ p{text-wrap:pretty}
 
 /* ---------- шапка ---------- */
 .top{position:fixed;top:0;left:0;right:0;z-index:100;transition:background .3s,box-shadow .3s,color .3s;color:#fff}
+/* над героєм шапка прозора. Щойно сторінку зрушили, вона темніє склом, щоб не лягати прозорою на заголовок */
+body:not(.menu-open) .top.dark.lift{background:rgba(14,26,58,.72);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);box-shadow:0 1px 0 rgba(255,255,255,.08)}
 .top.solid{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
 /* стрічка під білою шапкою; де браузер уміє, вона росте разом із прокруткою сторінки */
 .top::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--ribbon);opacity:0;transform-origin:0 50%;transition:opacity .3s;pointer-events:none}
@@ -97,7 +100,7 @@ p{text-wrap:pretty}
 .nav{display:flex;gap:4px}
 .nav a{padding:9px 15px;border-radius:999px;font-size:15.5px;font-weight:500;text-decoration:none;opacity:.82;transition:opacity .2s,background .2s;white-space:nowrap}
 .nav a:hover,.nav a[aria-current="true"]{opacity:1;background:rgba(127,140,180,.16)}
-.nav .nav-cta,.nav .nav-more{display:none}
+.nav .nav-more,.nav-foot{display:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 26px;border-radius:999px;border:1.5px solid transparent;font-weight:600;font-size:16px;text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .2s,box-shadow .2s;white-space:nowrap;text-wrap:balance}
 .btn:hover{transform:translateY(-1px)}
 .btn:active{transform:scale(.98)}
@@ -112,19 +115,28 @@ p{text-wrap:pretty}
 .btn-line:hover{border-color:var(--ink)}
 .btn-sm{padding:10px 18px;font-size:15px}
 .top .btn-sm{background:linear-gradient(180deg,#F1CB6C,var(--gold));color:var(--night);box-shadow:0 10px 24px -12px rgba(226,180,79,.8),inset 0 1px 0 rgba(255,255,255,.45)}
+/* над героєм золота кнопка одна, реєстрація в самому герої. Кнопка шапки тут тиха і стає золотою, коли шапка біла */
+.top.dark .btn-sm{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.34);color:#fff;box-shadow:none}
+.top.dark .btn-sm:hover{background:rgba(255,255,255,.12);border-color:#fff}
 .burger{display:none;width:46px;height:46px;border:0;background:transparent;cursor:pointer;border-radius:999px}
 .burger span{display:block;width:22px;height:2px;background:currentColor;margin:5px auto;transition:.2s}
 .menu-open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
 .menu-open .burger span:nth-child(2){opacity:0}
 .menu-open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+/* поки меню відкрите, сторінка за ним стоїть; місце смуги прокрутки лишається, тож нічого не зсувається */
+.menu-lock{overflow:hidden;scrollbar-gutter:stable}
+.scrim{display:none}
 .top-act{display:flex;align-items:center;gap:14px}
 /* перемикач мови: обидві мови в одній капсулі, поточна залита */
 .lang-sw{display:inline-flex;align-items:center;height:38px;padding:3px;gap:2px;border-radius:999px;border:1.5px solid rgba(127,140,180,.42);font-size:13px;font-weight:600;letter-spacing:.06em;line-height:1;flex:none}
 .lang-sw a{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:100%;padding:0 10px;border-radius:999px;text-decoration:none;color:inherit;opacity:.7;transition:background .2s,color .2s,opacity .2s}
 .lang-sw a:hover{opacity:1;background:rgba(127,140,180,.16)}
 .lang-sw a[aria-current="true"]{opacity:1;background:#fff;color:var(--night);cursor:default}
-.top.solid .lang-sw a[aria-current="true"],.menu-open .top .lang-sw a[aria-current="true"],.evp-bar .lang-sw a[aria-current="true"]{background:var(--night);color:#fff}
-.top.solid .lang-sw,.menu-open .top .lang-sw,.evp-bar .lang-sw{border-color:rgba(127,140,180,.6)}
+.top.solid .lang-sw a[aria-current="true"],.evp-bar .lang-sw a[aria-current="true"]{background:var(--night);color:#fff}
+.top.solid .lang-sw,.evp-bar .lang-sw{border-color:rgba(127,140,180,.6)}
+/* відкрите меню темне, тож капсула мови в ньому така, як над героєм */
+body.menu-open .top .lang-sw a[aria-current="true"]{background:#fff;color:var(--night)}
+body.menu-open .top .lang-sw{border-color:rgba(127,140,180,.42)}
 .lang-sw a:focus-visible{outline-offset:-2px}
 .lang-sw a{position:relative}
 /* поле дотику ширше за видиму половинку капсули: угору й униз до 44 px, назовні капсули теж */
@@ -700,13 +712,33 @@ body.evp-open{overflow:hidden}
 }
 /* меню ховається в бургер, коли поруч із ним уже не вміщаються мова й кнопка заявки */
 @media(max-width:1180px){
-  .nav{position:fixed;inset:76px 0 auto 0;background:#fff;color:var(--ink);flex-direction:column;padding:12px 20px 22px;box-shadow:0 20px 40px -20px rgba(0,0,0,.3);display:none}
-  .menu-open .nav{display:flex}
-  .menu-open .top{background:#fff;color:var(--ink)}
-  .nav a{padding:14px 12px;font-size:18px}
-  .nav .nav-more{display:block}
-  .nav .nav-cta{display:flex;justify-content:center;margin-top:12px;padding:15px 20px;background:var(--gold);color:var(--night);opacity:1;font-weight:600}
-  .nav .nav-cta:hover,.nav .nav-cta[aria-current="true"]{background:var(--gold2)}
+  /* меню: темна шухляда справа, на телефоні на весь екран. Сторінка за нею затемнена, не гортається і недоступна клавіатурі,
+     а саме меню на низькому екрані гортається */
+  .nav{position:fixed;top:76px;right:0;bottom:0;width:min(440px,100%);flex-direction:column;gap:0;padding:8px 32px 0;overflow-y:auto;overscroll-behavior:contain;color:#fff;
+    background:radial-gradient(520px 360px at 100% 0%,rgba(47,75,218,.42),rgba(47,75,218,0) 70%),var(--night);
+    box-shadow:inset 1px 0 0 rgba(255,255,255,.09);visibility:hidden;opacity:0;transform:translateX(32px);transition:opacity .25s,transform .4s cubic-bezier(.2,.8,.2,1),visibility 0s .4s}
+  .menu-open .nav{visibility:visible;opacity:1;transform:none;transition:opacity .25s,transform .4s cubic-bezier(.2,.8,.2,1)}
+  /* скло шапки тут вимкнене: з ним шапка стала б рамкою для шухляди, і та не дістала б до низу екрана */
+  body.menu-open .top{background:var(--night);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.09);-webkit-backdrop-filter:none;backdrop-filter:none}
+  body.menu-open .top::after{opacity:0}
+  .scrim{display:block;position:fixed;inset:0;z-index:99;background:rgba(7,13,34,.6);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+  .menu-open .scrim{opacity:1;visibility:visible;transition:opacity .3s}
+  .nav>a{display:flex;align-items:center;gap:12px;min-height:60px;padding:6px 0;border-radius:0;border-bottom:1px solid rgba(255,255,255,.1);font-family:var(--fd);font-size:24px;font-weight:600;line-height:1.2;letter-spacing:-.01em;white-space:normal;opacity:1;color:rgba(255,255,255,.86)}
+  .nav>a:hover{background:none;color:#fff}
+  .nav>a[aria-current="true"]{background:none;color:var(--gold2)}
+  /* золота цятка біля розділу, який зараз на екрані */
+  .nav>a[aria-current="true"]::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(226,180,79,.2)}
+  .nav .nav-more{display:flex}
+  .nav>a:focus-visible{outline-offset:2px;border-radius:8px}
+  /* кнопка й соцмережі внизу шухляди, під великим пальцем. На низькому екрані вони не ховаються за край: пункти гортаються під ними */
+  .nav-foot{position:sticky;bottom:0;display:grid;gap:12px;margin:auto -32px 0;padding:28px 32px calc(28px + env(safe-area-inset-bottom));
+    background:radial-gradient(120% 100% at 0% 100%,rgba(226,180,79,.15),rgba(226,180,79,0) 72%),linear-gradient(rgba(14,26,58,0),var(--night) 28px)}
+  .nav .nav-cta{display:flex;align-items:center;justify-content:center;min-height:58px;padding:15px 24px;border-radius:999px;font-size:17px;font-weight:600;opacity:1;color:var(--night);background:linear-gradient(180deg,#F1CB6C,var(--gold));box-shadow:0 14px 30px -14px rgba(226,180,79,.8),inset 0 1px 0 rgba(255,255,255,.45);transition:background .2s,box-shadow .2s}
+  .nav .nav-cta:hover{background:linear-gradient(180deg,#F8DD98,#EBC162);box-shadow:0 18px 36px -14px rgba(226,180,79,.95),inset 0 1px 0 rgba(255,255,255,.5)}
+  .nav-soc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .nav-soc a{display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 12px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(255,255,255,.04);font-size:15.5px;font-weight:600;opacity:1;transition:border-color .2s,background .2s}
+  .nav-soc a:hover{border-color:rgba(255,255,255,.46);background:rgba(255,255,255,.09)}
+  .nav-soc svg{width:20px;height:20px;flex:none;color:var(--gold2)}
   .burger{display:block}
   .top-act{margin-left:auto}
   .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -756,6 +788,9 @@ body.evp-open{overflow:hidden}
   .wrap{padding:0 20px}
   .top-in{gap:12px}
   .top-act{gap:6px}
+  .nav{width:100%;padding:4px 20px 0;box-shadow:none;transform:translateY(-8px)}
+  .nav>a{min-height:56px;font-size:23px}
+  .nav-foot{margin:auto -20px 0;padding:24px 20px calc(20px + env(safe-area-inset-bottom))}
   .lang-sw{height:40px}
   .lang-sw a{min-width:40px}
   .chip{min-height:44px;padding:8px 14px;font-size:14.5px}
@@ -855,6 +890,27 @@ body.evp-open{overflow:hidden}
   /* напис на два рядки переноситься звичайно: з вирівняними рядками англійською «the» відривалось від «conference» */
   .hero-act .btn{white-space:normal;text-align:center;flex:1 1 auto;line-height:1.35;text-wrap:wrap}
 }
+/* на телефоні шапка нижча, і стоячи, і лежачи: 64 px замість 76 */
+@media(max-width:640px),(max-height:500px) and (orientation:landscape){
+  .top-in{height:64px}
+  .hero{padding-top:64px}
+  .nav{top:64px}
+}
+/* низький екран у застосунку (Instagram, Telegram): пункти меню щільніші, і кнопка вміщається без гортання */
+@media(max-width:640px) and (max-height:620px){
+  .nav>a{min-height:48px;font-size:21px}
+  .nav-foot{gap:10px;padding-top:20px}
+  .nav .nav-cta{min-height:52px;padding-block:12px}
+  .nav-soc a{min-height:48px}
+}
+/* телефон лежачи: пункти у дві колонки, кнопка й соцмережі одним рядком, тож усе меню на одному екрані */
+@media(max-height:500px) and (orientation:landscape){
+  .nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;align-content:start;width:min(540px,100%)}
+  .nav>a{min-height:50px;font-size:20px}
+  .nav-foot{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:10px;margin-top:0;padding-top:18px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+  .nav .nav-cta{min-height:50px;padding-block:10px}
+  .nav-soc a{min-height:50px}
+}
 @media(max-width:414px){
   .logo{font-size:18px;gap:10px}
   .logo img{width:28px;height:36px}
@@ -906,15 +962,22 @@ body.evp-open{overflow:hidden}
       <a href="#about" data-en="About us">Про нас</a>
       <a href="#partners" data-en="Partners">Партнери</a>
       <a class="nav-more" href="#faq" data-en="FAQ">Запитання</a>
-      <a class="nav-cta" href="#apply" data-en="Get involved">Подати заявку</a>
+      <div class="nav-foot">
+        <a class="nav-cta" href="#apply" data-en="Get involved">Долучитися</a>
+        <div class="nav-soc">
+          <a href="https://t.me/science_woc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 4.5 3.5 11.2l5.6 2.2 1.9 5.9 3-3.6 4.6 3.4zM9.1 13.4l7.3-5.3"/></svg>Telegram</a>
+          <a href="https://www.instagram.com/path_of_science/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.1" cy="6.9" r="1.1" fill="currentColor" stroke="none"/></svg>Instagram</a>
+        </div>
+      </div>
     </nav>
     <div class="top-act">
       <div class="lang-sw" role="group" aria-label="Мова сайту" data-en-aria-label="Site language"><a href="/" hreflang="uk" lang="uk" aria-current="true" data-en-aria-current="false">UA<span class="vh"> українська</span></a><a href="/en" hreflang="en" lang="en" aria-current="false" data-en-aria-current="true">EN<span class="vh"> English</span></a></div>
-      <a class="btn btn-sm" href="#apply" data-en="Get involved">Подати заявку</a>
+      <a class="btn btn-sm" href="#apply" data-en="Get involved">Долучитися</a>
       <button type="button" class="burger" id="burger" aria-label="Меню" data-en-aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
     </div>
   </div>
 </header>
+<div class="scrim" aria-hidden="true"></div>
 
 <main id="main">
 
@@ -1638,15 +1701,31 @@ nbsp(document.body);
   const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); bar.classList.toggle("off", seen.size > 0); });
   [".hero-copy", "#apply", "#next", ".foot"].forEach(q => { const el = $(q); el && io.observe(el); }); })();
 
-/* шапка: прозора над героєм, біла далі */
-const topEl = $("#top");
-const heroIO = new IntersectionObserver(([e]) => { topEl.classList.toggle("solid", !e.isIntersecting); topEl.classList.toggle("dark", e.isIntersecting); }, { rootMargin: "-76px 0px 0px 0px" });
+/* шапка: прозора над героєм, біла далі. На телефоні вона нижча (як у CSS), і межа рахується від її низу */
+const topEl = $("#top"), topH = matchMedia("(max-width: 640px), (max-height: 500px) and (orientation: landscape)").matches ? 64 : 76;
+const heroIO = new IntersectionObserver(([e]) => { topEl.classList.toggle("solid", !e.isIntersecting); topEl.classList.toggle("dark", e.isIntersecting); }, { rootMargin: `-${topH}px 0px 0px 0px` });
 heroIO.observe($("#hero .hero-copy"));
-/* меню */
-const burger = $("#burger");
-burger.addEventListener("click", () => burger.setAttribute("aria-expanded", document.body.classList.toggle("menu-open")));
-$("#nav").addEventListener("click", e => { if (e.target.tagName === "A") { document.body.classList.remove("menu-open"); burger.setAttribute("aria-expanded", "false"); } });
-const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $$("#nav a").forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + e.target.id)); }), { rootMargin: "-45% 0px -50% 0px" });
+/* щойно сторінку зрушили, прозора шапка темніє склом */
+let lifted = false;
+const lift = () => { if (lifted !== scrollY > 8) topEl.classList.toggle("lift", lifted = !lifted); };
+addEventListener("scroll", lift, { passive: true }); requestAnimationFrame(lift);
+/* меню: поки шухляда відкрита, решта сторінки недоступна клавіатурі й читачу екрана.
+   Escape або дотик повз шухляду закривають її, і фокус вертається на кнопку меню */
+const burger = $("#burger"), menuOn = () => document.body.classList.contains("menu-open");
+function setMenu(open, back) {
+  document.body.classList.toggle("menu-open", open);
+  document.documentElement.classList.toggle("menu-lock", open);
+  burger.setAttribute("aria-expanded", open);
+  $$("body > :not(#top):not(.scrim):not(dialog):not(script)").forEach(el => { el.inert = open; });
+  if (open) $("#nav a").focus({ preventScroll: true }); else if (back) burger.focus();
+}
+burger.addEventListener("click", () => setMenu(!menuOn()));
+topEl.addEventListener("click", e => { if (menuOn() && e.target.closest("a")) setMenu(false); });
+document.addEventListener("click", e => { if (menuOn() && !e.target.closest(".top")) setMenu(false, true); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && menuOn()) setMenu(false, true); });
+/* планшет повернули, і бургера вже немає: меню закривається, щоб сторінка не лишилась замкненою */
+matchMedia("(max-width: 1180px)").addEventListener("change", e => { if (!e.matches && menuOn()) setMenu(false); });
+const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $$("#nav > a").forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + e.target.id)); }), { rootMargin: "-45% 0px -50% 0px" });
 $$("main section[id]").forEach(s => spy.observe(s));
 /* рядки «Кому тут буде цікаво» ведуть одразу куди треба: в архів із потрібним фільтром або у форму з потрібним типом заявки */
 document.addEventListener("click", e => {
