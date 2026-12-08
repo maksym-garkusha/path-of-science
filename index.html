@@ -184,7 +184,16 @@ body.menu-open .top .lang-sw{border-color:rgba(127,140,180,.42)}
 @media(forced-colors:active){.h1-a,.h1-b{background:none;color:CanvasText;filter:none}}
 .hero-side .lead{color:#CDD3EA;font-size:19px;max-width:640px}
 .hero-act{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.hero-act .btn{max-width:100%;white-space:normal;text-align:center}
+.hero-act .btn{max-width:100%;min-height:58px;white-space:normal;text-align:center}
+/* у кнопці реєстрації дата йде другим, дрібнішим рядком: кнопка завжди на два рядки й однакова з сусідньою */
+.btn-2l{flex-direction:column;gap:0;padding-block:7px;line-height:1.25}
+.btn-2l small{font-size:13px;font-weight:500;opacity:.78}
+/* соцмережі під кнопками: тихий рядок, який не сперечається з реєстрацією */
+.hero-social{display:flex;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:15px;color:#9CA6C9}
+.hero-social span{margin-right:2px}
+.hero-social a{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 8px;border-radius:10px;color:#E4E8F6;font-weight:600;text-decoration:underline 1px rgba(255,255,255,.3);text-underline-offset:5px;transition:color .2s,text-decoration-color .2s}
+.hero-social a:hover{color:#fff;text-decoration-color:var(--gold2)}
+.hero-social svg{width:18px;height:18px;flex:none;color:var(--gold2)}
 /* кого запрошуємо: кожна мітка веде до свого рядка в розділі «Кому тут буде цікаво» */
 /* цифри: одна скляна стрічка, у кожної цифри свій колір */
 .facts{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,auto)) minmax(min-content,1fr);margin-top:64px;border:1px solid rgba(255,255,255,.14);border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.035));box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 30px 60px -44px rgba(0,0,0,.8)}
@@ -771,6 +780,8 @@ body.evp-open{overflow:hidden}
   .hero-photo figcaption{padding:0 20px 18px}
   .hero-photo b{font-size:21px}
   .hero-side .lead{max-width:none}
+  /* поруч із високим фото заголовок у два рядки губився: тут він більший і стоїть у три */
+  .hero h1{font-size:clamp(44px,8.6vw,76px)}
   .head{gap:16px}
   .fmt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .fmt,.fmt:not(:nth-child(3n)),.fmt:not(:nth-child(3n+1)){padding:32px 28px 34px 0;border-right:0}
@@ -808,12 +819,19 @@ body.evp-open{overflow:hidden}
   .evp-more{min-height:44px;right:12px;bottom:12px}
   .head p{font-size:16.5px}
 
-  .hero-copy{grid-template-columns:minmax(0,1fr);grid-template-areas:"photo" "head" "side";row-gap:22px;padding-top:26px}
-  .hero-photo{width:min(78%,300px);justify-self:center;margin-bottom:8px}
-  .hero-photo figcaption{padding:0 20px 18px;text-align:center;align-items:center}
-  .hero-photo b{font-size:22px}
-  .hero h1{font-size:clamp(32px,10.8vw,50px)}
-  .hero-side .lead{font-size:17px}
+  /* фото в арці стоїть поруч із заголовком: засновник і кнопка реєстрації вміщаються в перший екран навіть на 375×667 */
+  .hero-copy{grid-template-columns:minmax(0,.84fr) minmax(0,1fr);grid-template-areas:"photo head" "side side";column-gap:18px;row-gap:20px;padding-top:16px}
+  .hero-photo{align-self:start}
+  .hero-photo::after{inset:-7px;border-radius:50% 50% 21px 21px/calc(40% + 3px) calc(40% + 3px) 21px 21px}
+  .hero-photo picture{border-radius:50% 50% 14px 14px/40% 40% 14px 14px}
+  /* підпис на маленькому фото лягає на піджак і мікрофон, тож тінь знизу вища й густіша */
+  .hero-photo picture::after{height:58%;background:linear-gradient(180deg,rgba(9,16,38,0),rgba(9,16,38,.8) 50%,rgba(9,16,38,.96))}
+  .hero-photo figcaption{gap:1px;padding:0 6px 11px;text-align:center;align-items:center;text-shadow:0 1px 10px rgba(9,16,38,.9)}
+  .hp-role{font-size:12px;line-height:1.3}
+  .hero-photo b{font-size:15px;line-height:1.2}
+  .hero-head{align-self:center}
+  .hero h1{font-size:min(calc(11.4vw - 6px),56px)}
+  .hero-side .lead{font-size:16px;line-height:1.5}
   /* тепле світло під лінією: на вузькому екрані його центр опинявся за правим краєм і лишав там сіру пляму. Тут воно менше й посередині */
   .sky .a-gold{left:calc(50% - 450px);width:900px;height:560px;bottom:-320px;opacity:.75}
       .facts{margin-top:36px;border-radius:20px}
@@ -887,8 +905,10 @@ body.evp-open{overflow:hidden}
   .mobile-cta{display:block;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:90;transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .3s}
   .mobile-cta .btn{width:100%;box-shadow:0 18px 34px -14px rgba(7,13,34,.7),0 0 0 1px rgba(123,90,16,.16),inset 0 1px 0 rgba(255,255,255,.45)}
   .mobile-cta.off,.menu-open .mobile-cta{transform:translateY(calc(100% + 24px));opacity:0;visibility:hidden;transition:transform .3s ease-in,opacity .2s,visibility 0s .3s}
-  /* напис на два рядки переноситься звичайно: з вирівняними рядками англійською «the» відривалось від «conference» */
-  .hero-act .btn{white-space:normal;text-align:center;flex:1 1 auto;line-height:1.35;text-wrap:wrap}
+  /* кнопки однакової ширини; реєстрація з датою займає весь рядок, «Усі події» стає під нею */
+  .hero-act{gap:10px;margin-top:18px}
+  .hero-act .btn{flex:1 1 0;min-width:0;padding-inline:18px}
+  .hero-act .btn-2l{flex-basis:100%}
 }
 /* на телефоні шапка нижча, і стоячи, і лежачи: 64 px замість 76 */
 @media(max-width:640px),(max-height:500px) and (orientation:landscape){
@@ -911,6 +931,18 @@ body.evp-open{overflow:hidden}
   .nav .nav-cta{min-height:50px;padding-block:10px}
   .nav-soc a{min-height:50px}
 }
+/* телефон лежачи: фото зліва на висоту екрана, праворуч заголовок, текст і кнопки. Підпис і реєстрацію видно одразу */
+@media(max-height:500px) and (orientation:landscape){
+  .hero-copy{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"photo head" "photo side";column-gap:36px;row-gap:14px;padding-top:16px}
+  .hero-photo{align-self:start;height:min(calc(100vh - 100px),340px);height:min(calc(100svh - 100px),340px)}
+  .hero-photo::after{inset:-8px}
+  .hero-photo figcaption{padding:0 14px 14px}
+  .hero-photo b{font-size:18px}
+  .hero-head{align-self:end}
+  .hero h1{font-size:clamp(30px,5.2vw,50px)}
+  .hero-side .lead{font-size:15.5px;line-height:1.5}
+  .hero-act{margin-top:16px}
+}
 @media(max-width:414px){
   .logo{font-size:18px;gap:10px}
   .logo img{width:28px;height:36px}
@@ -926,6 +958,8 @@ body.evp-open{overflow:hidden}
   .lang-sw a{min-width:36px;padding:0 6px}
   .burger{width:44px;height:44px}
   .facts>*{padding:14px 14px}
+  .hp-role{font-size:11px}
+  .hero-photo b{font-size:14px}
   /* підказка про гортання тут уже не вміщається поруч із заголовком і стає під ним */
   .path-wrap.scrolls .path-swipe{margin-left:0}
 }
@@ -987,20 +1021,21 @@ body.evp-open{overflow:hidden}
     <div class="hero-copy">
       <figure class="hero-photo">
         <picture>
-          <source type="image/webp" srcset="img/team/eduard-kuzmenko-640.webp 640w, img/team/eduard-kuzmenko-1000.webp 1000w" sizes="(max-width:640px) calc(100vw - 40px), (max-width:960px) 40vw, 460px">
-          <img src="img/team/eduard-kuzmenko-1000.jpg" srcset="img/team/eduard-kuzmenko-640.jpg 640w, img/team/eduard-kuzmenko-1000.jpg 1000w" sizes="(max-width:640px) calc(100vw - 40px), (max-width:960px) 40vw, 460px" width="1000" height="1250" alt="Едуард Кузьменко в сірому піджаку сидить за столом біля студійного мікрофона" data-en-alt="Eduard Kuzmenko in a grey blazer sits at a table next to a studio microphone" loading="eager" fetchpriority="high">
+          <source type="image/webp" srcset="img/team/eduard-kuzmenko-640.webp 640w, img/team/eduard-kuzmenko-1000.webp 1000w" sizes="(max-height:500px) and (orientation:landscape) 30vw, (max-width:640px) 46vw, (max-width:960px) 40vw, 460px">
+          <img src="img/team/eduard-kuzmenko-1000.jpg" srcset="img/team/eduard-kuzmenko-640.jpg 640w, img/team/eduard-kuzmenko-1000.jpg 1000w" sizes="(max-height:500px) and (orientation:landscape) 30vw, (max-width:640px) 46vw, (max-width:960px) 40vw, 460px" width="1000" height="1250" alt="Едуард Кузьменко у студії за мікрофоном" data-en-alt="Eduard Kuzmenko at a microphone in a studio" loading="eager" fetchpriority="high">
         </picture>
         <figcaption><span class="hp-role" data-en="Project founder">Засновник проєкту</span> <b data-en="Eduard Kuzmenko">Едуард Кузьменко</b></figcaption>
       </figure>
       <div class="hero-head">
-      <h1><span class="h1-a" data-en="Science is open.">Наука відкрита.</span> <span class="h1-b" data-en="Come in.">Заходьте.</span></h1>
+      <h1><span class="vh">Path of Science. </span><span class="h1-a" data-en="Science is open.">Наука відкрита.</span> <span class="h1-b" data-en="Come in.">Заходьте.</span></h1>
       </div>
       <div class="hero-side">
-        <p class="lead" data-en="Path of Science runs international conferences, open lectures and short courses where researchers, analysts and diplomats talk about history, politics and international relations. We meet in Kyiv and other cities, and you can also join online. Taking part is free.">Path of Science проводить міжнародні конференції, відкриті лекції та курси, де дослідники, аналітики й дипломати говорять про історію, політику та міжнародні відносини. Зустрічаємося в Києві та інших містах, а долучитися можна й онлайн. Участь безкоштовна.</p>
+        <p class="lead" data-en="Path of Science runs international conferences, open lectures and short courses where researchers, analysts and diplomats talk about history, politics and international relations. We meet in Kyiv and other cities, and you can also join online. Taking part is free for everyone, from school pupils to established researchers.">Path of Science проводить міжнародні конференції, відкриті лекції та курси, де дослідники, аналітики й дипломати говорять про історію, політику та міжнародні відносини. Зустрічаємося в Києві та інших містах, а долучитися можна й онлайн. Участь безкоштовна для всіх, від школярів до науковців.</p>
         <div class="hero-act">
-          <a class="btn btn-gold" href="#apply" id="heroCta" data-en="Get involved">Подати заявку</a>
+          <a class="btn btn-gold" href="#apply" id="heroCta" data-en="Get involved">Долучитися</a>
           <a class="btn btn-ghost" href="#events" data-en="All events">Усі події</a>
         </div>
+        <p class="hero-social"><span data-en="News on">Анонси в</span> <a href="https://t.me/science_woc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 4.5 3.5 11.2l5.6 2.2 1.9 5.9 3-3.6 4.6 3.4zM9.1 13.4l7.3-5.3"/></svg>Telegram</a> <span data-en="and">та</span> <a href="https://www.instagram.com/path_of_science/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.1" cy="6.9" r="1.1" fill="currentColor" stroke="none"/></svg>Instagram</a></p>
       </div>
     </div>
     <div class="facts" id="facts"></div>
@@ -1705,6 +1740,9 @@ nbsp(document.body);
 const topEl = $("#top"), topH = matchMedia("(max-width: 640px), (max-height: 500px) and (orientation: landscape)").matches ? 64 : 76;
 const heroIO = new IntersectionObserver(([e]) => { topEl.classList.toggle("solid", !e.isIntersecting); topEl.classList.toggle("dark", e.isIntersecting); }, { rootMargin: `-${topH}px 0px 0px 0px` });
 heroIO.observe($("#hero .hero-copy"));
+/* у кнопці реєстрації дата переходить на другий, дрібніший рядок; текст і далі береться з DATA */
+{ const c = $("#heroCta"), m = c.getAttribute("href") === "#next" && c.textContent.match(/^(.+?)\s+(?:on\s+)?(\d{1,2}(?:[\s⁠]*[–-][\s⁠]*\d{1,2})?\s+\S+)$/);
+  if (m) { c.innerHTML = `<span>${esc(m[1])}</span> <small>${esc(m[2])}</small>`; c.classList.add("btn-2l"); } }
 /* щойно сторінку зрушили, прозора шапка темніє склом */
 let lifted = false;
 const lift = () => { if (lifted !== scrollY > 8) topEl.classList.toggle("lift", lifted = !lifted); };
