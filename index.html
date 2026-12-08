@@ -1854,6 +1854,11 @@ document.addEventListener("click", e => {
 
 /* ================= ФОРМА ЗАЯВКИ ================= */
 const form = $("#form"), box = $("#formBox"), statusEl = $("#formStatus"), DRAFT = "pos-application-draft";
+/* ті самі межі, що в apps-script/Code.gs: довшого людина не напише, а сервер однаково обріже */
+const MAX = { name: 100, contact: 150, uni: 150, org: 150, position: 100, message: 1500 };
+Object.entries(MAX).forEach(([k, n]) => { const el = form.elements[k]; if (el) el.maxLength = n; });
+/* за 3 секунди форму не заповнити, тож сервер відкидає заявки, надіслані швидше; людину ми просто трохи притримуємо */
+const FORM_START = performance.now(), MIN_FILL_MS = 3000, DRAFT_TTL_MS = 864e5;
 /* значення опцій лишаються українськими, щоб у таблиці організаторів заявки з обох версій виглядали однаково */
 $("#fEvent").innerHTML = `<option value="">${T("Оберіть", "Choose")}</option>` + [["Наукова конференція (виступ з доповіддю)", "Academic conference (presenting a paper)"], ["Наукова конференція (слухачем)", "Academic conference (attending)"], ["Відкрита лекція або дискусія", "Open lecture or discussion"], ["Курс чи інтенсив", "Short course"], ["Усе, надсилайте анонси", "Everything: send me all announcements"]].map(([uk, en]) => `<option value="${uk}">${T(uk, en)}</option>`).join("");
 const MODE = {
@@ -1873,8 +1878,9 @@ function setMode(m) {
 }
 form.addEventListener("change", e => { if (e.target.name === "mode") setMode(e.target.value); saveDraft(); });
 $("#fChannel").addEventListener("change", e => { const c = $("#fContact"), em = e.target.value === "Email"; c.placeholder = em ? "name@example.com" : T("@нікнейм", "@username"); c.type = em ? "email" : "text"; });
-function saveDraft() { try { const d = Object.fromEntries(new FormData(form)); delete d.website; d.mode = form.mode.value; localStorage.setItem(DRAFT, JSON.stringify(d)); } catch (e) {} }
-function loadDraft() { try { const d = JSON.parse(localStorage.getItem(DRAFT) || "null"); if (!d) return; setMode(d.mode); Object.entries(d).forEach(([k, v]) => { const el = form.elements[k]; if (el && k !== "mode" && k !== "agree" && el.type !== "radio") el.value = v; }); $("#fChannel").dispatchEvent(new Event("change")); } catch (e) {} }
+function saveDraft() { try { const d = Object.fromEntries(new FormData(form)); delete d.website; d.mode = form.mode.value; d.savedAt = Date.now(); localStorage.setItem(DRAFT, JSON.stringify(d)); } catch (e) {} }
+/* чернетка живе добу: на спільному комп’ютері в університеті чуже ім’я й контакт не мають чекати наступного відвідувача */
+function loadDraft() { try { const d = JSON.parse(localStorage.getItem(DRAFT) || "null"); if (!d) return; if (!(Date.now() - d.savedAt < DRAFT_TTL_MS)) return localStorage.removeItem(DRAFT); delete d.savedAt; setMode(d.mode); Object.entries(d).forEach(([k, v]) => { const el = form.elements[k]; if (el && k !== "mode" && k !== "agree" && el.type !== "radio") el.value = v; }); $("#fChannel").dispatchEvent(new Event("change")); } catch (e) {} }
 form.addEventListener("input", saveDraft);
 function validate() {
   let first = null;
@@ -1893,24 +1899,32 @@ function buildText(d) {
     : [["Заявка", d.id + ", " + MODE[d.mode].title], ["Ім’я", d.name], [d.channel, d.contact], ["Навчання або робота", d.uni], ["Курс або статус", d.year], ["Цікавить", d.event], ["Організація", d.org], ["Посада", d.position], ["Повідомлення", d.message]];
   return (d.mode === "partner" ? T("Привіт! Пропозиція співпраці з сайту Path of Science.\n", "Hello! A partnership proposal from the Path of Science website.\n") : T("Привіт! Заявка з сайту Path of Science.\n", "Hello! An application from the Path of Science website.\n")) + rows.filter(x => x[1]).map(x => x[0] + ": " + x[1]).join("\n");
 }
+let sending = false;
 form.addEventListener("submit", async e => {
   e.preventDefault();
+  if (sending) return;
   if (!validate()) { statusEl.textContent = T("Перевірте поля, позначені червоним.", "Please check the fields marked in red."); return; }
   const d = Object.fromEntries(new FormData(form));
-  if (d.website) return;
+  /* приховане поле заповнює бот, але інколи й автозаповнення браузера: такій людині лишаємо шлях через Instagram */
+  const trap = !!d.website;
   delete d.website; delete d.agree;
+  /* чернетка з попередньої версії сайту могла бути довшою за межі */
+  Object.keys(MAX).forEach(k => { if (d[k]) d[k] = d[k].slice(0, MAX[k]); });
   Object.assign(d, { id: "PoS-" + (EN ? "EN-" : "") + Date.now().toString(36).toUpperCase().slice(-6), page: location.href, sentAt: new Date().toISOString() });
   const btn = $("#submitBtn");
-  if (DATA.formEndpoint) {
-    btn.disabled = true; btn.textContent = T("Надсилаємо…", "Sending…"); statusEl.textContent = "";
+  if (DATA.formEndpoint && !trap) {
+    sending = true; btn.disabled = true; btn.textContent = T("Надсилаємо…", "Sending…"); statusEl.textContent = "";
     try {
+      const early = MIN_FILL_MS - (performance.now() - FORM_START);
+      if (early > 0) await new Promise(r => setTimeout(r, early + 50));  /* запас на неточність таймера: сервер рахує від 3000 */
+      d.t = Math.round(performance.now() - FORM_START);
       const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 20000);
       const r = await fetch(DATA.formEndpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(d), signal: ctl.signal });
       clearTimeout(timer);
       const j = await r.json(); if (!j.ok) throw new Error(j.error || "server");
       return done("sent", d);
     } catch (err) { /* сервер недоступний: заявка не губиться, показуємо запасний шлях */ }
-    finally { btn.disabled = false; btn.textContent = T("Надіслати заявку", "Send application"); }
+    finally { sending = false; btn.disabled = false; btn.textContent = T("Надіслати заявку", "Send application"); }
   }
   done("manual", d);
 });
