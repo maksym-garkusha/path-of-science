@@ -108,8 +108,15 @@ p{text-wrap:pretty}
   background:radial-gradient(900px 520px at 85% 8%,rgba(47,75,218,.34),transparent 65%),radial-gradient(700px 420px at 0% 100%,rgba(226,180,79,.12),transparent 70%)}
 .stars{position:absolute;inset:0;pointer-events:none;opacity:.7;
   background-image:radial-gradient(1px 1px at 12% 22%,#fff8 50%,transparent),radial-gradient(1px 1px at 32% 12%,#fff6 50%,transparent),radial-gradient(1.2px 1.2px at 58% 30%,#fff7 50%,transparent),radial-gradient(1px 1px at 74% 14%,#fff5 50%,transparent),radial-gradient(1.3px 1.3px at 88% 36%,#fff8 50%,transparent),radial-gradient(1px 1px at 44% 44%,#fff4 50%,transparent),radial-gradient(1px 1px at 6% 48%,#fff5 50%,transparent),radial-gradient(1.1px 1.1px at 66% 52%,#fff4 50%,transparent)}
-.hero-copy{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:56px;align-items:end;padding-top:84px}
-.hero h1{font-size:clamp(44px,6.4vw,92px);line-height:.98;font-weight:600;letter-spacing:-.025em}
+.hero-copy{position:relative;display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1fr);grid-template-areas:"photo head" "photo side";column-gap:64px;row-gap:26px;padding-top:56px}
+.hero-photo{grid-area:photo;position:relative;align-self:center;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:var(--night2);box-shadow:0 0 0 1px rgba(255,255,255,.12),0 40px 70px -36px rgba(0,0,0,.75)}
+.hero-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.hero-photo figcaption{position:absolute;inset:auto 0 0 0;display:flex;flex-direction:column;gap:6px;padding:76px 26px 22px;background:linear-gradient(180deg,rgba(9,16,38,0),rgba(9,16,38,.8) 52%,rgba(9,16,38,.94))}
+.hp-role{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2)}
+.hero-photo b{font-family:var(--fd);font-size:26px;font-weight:600;line-height:1.15;letter-spacing:-.01em;color:#fff}
+.hero-head{grid-area:head;align-self:end}
+.hero-side{grid-area:side;align-self:start}
+.hero h1{font-size:clamp(38px,4.7vw,64px);line-height:1.02;font-weight:600;letter-spacing:-.025em}
 .hero-side .lead{color:#C4CBE3;font-size:18.5px}
 .hero-act{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 .hero-act .btn{max-width:100%;white-space:normal;text-align:center}
@@ -153,7 +160,7 @@ p{text-wrap:pretty}
 
 .pill{display:inline-flex;align-items:center;gap:10px;margin-bottom:26px;padding:7px 16px 7px 8px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(226,180,79,.4);color:#fff;text-decoration:none;font-size:14.5px;font-weight:500;transition:background .2s}
 .pill:hover{background:rgba(255,255,255,.14)}
-.pill i{font-style:normal;font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;background:var(--gold);color:var(--night);padding:4px 10px;border-radius:999px}
+.pill i{flex:none;white-space:nowrap;font-style:normal;font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;background:var(--gold);color:var(--night);padding:4px 10px;border-radius:999px}
 
 /* ---------- анонс ---------- */
 .next{padding:56px 0 0}
@@ -390,9 +397,12 @@ body.evp-open{overflow:hidden}
   .knor{padding:56px 40px}
 }
 @media(max-width:960px){
-  .hero-copy,.head,.knor-grid,.about,.apply-grid,.faq{grid-template-columns:minmax(0,1fr)}
+  .head,.knor-grid,.about,.apply-grid,.faq{grid-template-columns:minmax(0,1fr)}
   .knor-grid>div:first-child{position:static}
-  .hero-copy{gap:28px;padding-top:56px}
+  .hero-copy{grid-template-columns:minmax(0,.72fr) minmax(0,1fr);grid-template-areas:"photo head" "side side";column-gap:36px;row-gap:32px;padding-top:40px}
+  .hero-head{align-self:center}
+  .hero-photo figcaption{padding:56px 18px 16px}
+  .hero-photo b{font-size:21px}
   .head{gap:16px}
   .fmt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .fmt,.fmt:not(:nth-child(3n+1)){padding:32px 28px 34px 0;border-right:0}
@@ -415,6 +425,10 @@ body.evp-open{overflow:hidden}
   .head{margin-bottom:32px}
   .head p{font-size:16.5px}
   .pill{display:none}
+  .hero-copy{grid-template-columns:minmax(0,1fr);grid-template-areas:"photo" "head" "side";row-gap:24px;padding-top:20px}
+  .hero-photo{aspect-ratio:1/1}
+  .hero-photo figcaption{padding:64px 20px 18px}
+  .hero-photo b{font-size:23px}
   .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:36px}
   .facts div{flex-direction:column;gap:6px}
   .facts b{font-size:34px}
@@ -507,7 +521,14 @@ body.evp-open{overflow:hidden}
   <div class="stars" aria-hidden="true"></div>
   <div class="wrap">
     <div class="hero-copy">
-      <div>
+      <figure class="hero-photo">
+        <picture>
+          <source type="image/webp" srcset="img/team/eduard-kuzmenko-640.webp 640w, img/team/eduard-kuzmenko-1000.webp 1000w" sizes="(max-width:640px) calc(100vw - 40px), (max-width:960px) 40vw, 460px">
+          <img src="img/team/eduard-kuzmenko-1000.jpg" srcset="img/team/eduard-kuzmenko-640.jpg 640w, img/team/eduard-kuzmenko-1000.jpg 1000w" sizes="(max-width:640px) calc(100vw - 40px), (max-width:960px) 40vw, 460px" width="1000" height="1250" alt="Едуард Кузьменко в сірому піджаку сидить за столом біля студійного мікрофона" data-en-alt="Eduard Kuzmenko in a grey blazer sits at a table next to a studio microphone" loading="eager" fetchpriority="high">
+        </picture>
+        <figcaption><span class="hp-role" data-en="Project founder">Засновник проєкту</span> <b data-en="Eduard Kuzmenko">Едуард Кузьменко</b></figcaption>
+      </figure>
+      <div class="hero-head">
       <a class="pill" id="heroPill" href="#next" hidden><i data-en="Coming up">Анонс</i><span id="heroPillText"></span></a>
       <h1 data-en="Student research that goes beyond the lecture hall">Студентська наука, яка виходить за стіни аудиторії</h1>
       </div>
