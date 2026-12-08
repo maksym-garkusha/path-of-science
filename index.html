@@ -390,21 +390,28 @@ p{text-wrap:pretty}
 .chip span{display:inline-block;min-width:22px;margin-left:8px;padding:1px 7px;border-radius:999px;background:var(--paper);color:var(--ink);font-size:12.5px;font-weight:600;text-align:center}
 .chip[aria-pressed="true"] span{background:rgba(255,255,255,.16);color:#fff}
 .year{font-family:var(--fd);font-weight:600;font-size:34px;padding:40px 0 10px;border-bottom:2px solid var(--ink)}
-.ev{position:relative;display:grid;grid-template-columns:170px minmax(0,1fr) 140px;gap:6px 28px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:background .2s}
+/* рядок події: ліворуч коли й що, посередині назва з описом, праворуч фото. Цятка виду та сама, що у фільтрах */
+.ev{position:relative;display:grid;grid-template-columns:172px minmax(0,1fr) 160px;grid-template-rows:auto 1fr;grid-template-areas:"m t p" "m d p";gap:7px 36px;padding:22px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:background .2s}
 /* під курсором рядок підсвічується кольором свого виду події */
 .ev::before{content:"";position:absolute;left:-18px;top:16px;bottom:16px;width:3px;border-radius:3px;background:var(--h);transform:scaleY(0);transition:transform .2s}
 .ev:hover{background:linear-gradient(90deg,rgba(255,255,255,0),var(--hs) 10%,var(--hs) 60%,rgba(255,255,255,0))}
 .ev:hover::before,.ev:focus-visible::before{transform:scaleY(1)}
-.ev time{font-size:14.5px;color:var(--muted)}
-.ev h3{font-size:19.5px;font-weight:600;text-decoration:underline 2px transparent;text-underline-offset:5px;transition:text-decoration-color .2s}
-.ev:hover h3{text-decoration-color:var(--h)}
-.ev p{color:var(--muted);font-size:15.5px;margin-top:5px;max-width:700px}
-.ev.has-img{grid-template-columns:170px 120px minmax(0,1fr) 140px;align-items:center}
-.ev .kind{justify-self:end;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;white-space:nowrap}
+.ev-meta{grid-area:m;display:flex;flex-direction:column;gap:5px;padding-top:4px;font-size:14.5px;line-height:1.4}
+.ev-meta time{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ev-k{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13.5px}
+.ev-k::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--h);flex:none}
+.ev h4{grid-area:t;font-family:var(--fd);font-size:20px;font-weight:600;line-height:1.3;letter-spacing:-.01em;text-wrap:balance;text-decoration:underline 2px transparent;text-underline-offset:5px;transition:text-decoration-color .2s}
+.ev:hover h4{text-decoration-color:var(--h)}
+.ev p{grid-area:d;color:var(--muted);font-size:15.5px;max-width:680px}
+.ev-pic{grid-area:p;position:relative;align-self:start;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--hs)}
+.ev-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.ev:hover .ev-pic img{transform:scale(1.05)}
+/* скільки кадрів у події: просто на прев’ю, бо вони продовжують цю картинку */
+.ev-n{position:absolute;left:8px;bottom:8px;display:flex;align-items:center;gap:5px;padding:3px 9px 3px 7px;border-radius:999px;background:rgba(14,26,58,.82);color:#fff;font-size:12.5px;font-weight:600;line-height:1.35;font-variant-numeric:tabular-nums}
+.ev-n svg{width:14px;height:14px;flex:none}
+.ev.no-pic h4,.ev.no-pic p{grid-column:2/-1}
 .k-conf{background:var(--gold-soft);color:#6E500C}.k-dip{background:var(--ultra-soft);color:#2238A8}.k-lec{background:var(--red-soft);color:#8A2A21}.k-course{background:var(--jade-soft);color:#0A5B4C}
 .ev-empty{padding:30px 0;color:var(--muted)}
-.ev-ph{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:13.5px;font-weight:600;color:var(--ht)}
-.ev-ph svg{width:16px;height:16px;flex:none}
 .ev-more{margin-top:30px}
 
 /* галерея: темна смуга, щоб фото світилися */
@@ -422,8 +429,6 @@ p{text-wrap:pretty}
 .gal time{display:block;font-size:13px;color:var(--gold2);font-weight:600;letter-spacing:.02em;white-space:nowrap}
 .gal b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-family:var(--fd);font-weight:600;font-size:17px;line-height:1.3;margin-top:3px}
 .gal a:first-child b{font-size:clamp(20px,2vw,26px)}
-.ev-img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 30%;border-radius:12px;display:block;background:var(--paper);transition:box-shadow .2s}
-.ev:hover .ev-img{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--h)}
 
 /* сторінка події */
 .evp:focus{outline:none}
@@ -433,35 +438,66 @@ p{text-wrap:pretty}
 @keyframes evIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .evp-bar{position:sticky;top:0;z-index:2;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .evp-bar::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--ribbon)}
-.evp-bar .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:12px}
-.evp-back{display:inline-flex;align-items:center;gap:8px;font-weight:600;text-decoration:none;padding:8px 14px 8px 8px;border-radius:999px}
+/* у смузі: назад до списку, знак сайту для тих, хто відкрив подію за посиланням, і мова.
+   Крайні колонки не стають вужчими за свій вміст: на 320 px знак трохи зсувається, зате «Усі події» не переноситься */
+.evp-bar .wrap{display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);align-items:center;height:68px;gap:12px}
+.evp-back{justify-self:start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 8px;font-weight:600;text-decoration:none;white-space:nowrap;border-radius:999px}
 .evp-back:hover{background:var(--paper)}
 .evp-back svg{width:22px;height:22px}
-.evp-in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start;padding-top:48px;padding-bottom:80px}
-.evp-photo{position:sticky;top:96px;border-radius:24px;overflow:hidden;background:var(--paper);box-shadow:0 0 0 1px var(--line),0 40px 70px -44px var(--h)}
-.evp-photo img{width:100%;max-height:78vh;object-fit:contain;display:block;background:var(--night)}
-.evp-photo.crop img{aspect-ratio:1/1;max-height:none;object-fit:cover}
+.evp-logo{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 6px;font-family:var(--fd);font-weight:700;font-size:18px;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+.evp-logo img{width:25px;height:32px;flex:none}
+.evp-bar .lang-sw{justify-self:end}
+.evp-in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+/* .wrap на телефоні скидає вертикальні відступи, тому тут вища специфічність */
+.evp .evp-in{padding-top:48px;padding-bottom:80px}
+/* рамка облягає обкладинку: високий кадр з reels стоїть без темних смуг по боках */
+.evp-photo{position:sticky;top:96px;justify-self:center;max-width:100%;border-radius:24px;overflow:hidden;background:var(--paper);box-shadow:0 0 0 1px var(--line),0 40px 70px -44px var(--h)}
+.evp-photo img{display:block;max-width:100%;max-height:78vh}
+.evp-photo.crop{justify-self:stretch}
+.evp-photo.crop img{width:100%;aspect-ratio:1/1;max-height:none;object-fit:cover}
 /* на обкладинці: скільки ще фото є нижче; кнопка прокручує до галереї */
 .evp-more{position:absolute;right:16px;bottom:16px;display:inline-flex;align-items:center;gap:8px;padding:10px 17px 10px 13px;border:0;border-radius:999px;background:rgba(255,255,255,.94);color:var(--ink);font-size:14.5px;font-weight:600;line-height:1.2;cursor:pointer;box-shadow:0 12px 26px -12px rgba(7,13,34,.6);transition:transform .2s,background .2s}
 .evp-more:hover{background:#fff;transform:translateY(-1px)}
 .evp-more svg{width:19px;height:19px;color:var(--ht);flex:none}
 .evp-solo{grid-column:1/-1;max-width:760px}
+.evp-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;color:var(--muted);font-size:15px}
 .evp-kind{display:inline-block;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px}
-.evp time{display:block;color:var(--muted);font-size:15px;margin-top:12px}
-.evp h1{font-size:clamp(30px,3.4vw,48px);line-height:1.08;margin-top:10px}
+.evp h1{font-size:clamp(30px,3.4vw,48px);line-height:1.08;margin-top:16px}
 .evp .lead{font-size:18.5px;color:var(--ink);margin-top:22px}
-.evp .sub{color:var(--muted);margin-top:14px}
-.evp-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.evp-acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
 .evp-acts .btn{max-width:100%;white-space:normal;text-align:center}
-.evp-nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}
-.evp-nav a{display:block;padding:16px 18px;border:1.5px solid var(--line);border-radius:16px;background:#fff;text-decoration:none;transition:border-color .2s,box-shadow .2s,transform .2s}
-.evp-nav a:hover{border-color:var(--h);box-shadow:0 18px 30px -22px var(--h);transform:translateY(-2px)}
-.evp-nav small{display:block;color:var(--muted);font-size:13px}
-.evp-nav b{display:block;font-weight:600;font-size:15.5px;line-height:1.35;margin-top:3px}
-.evp-nav .nx{text-align:right;grid-column:2}
+/* корінець квитка з першого екрана: веде до анонсу конференції, де й лежить єдина форма реєстрації */
+.evp-next{display:block;flex:1 1 100%;max-width:560px;border-radius:18px;color:var(--night);text-decoration:none}
+.evp-next>span{--stub:178px;display:grid;grid-template-columns:minmax(0,1fr) var(--stub);border-radius:18px;transition:transform .2s;
+  background:radial-gradient(420px 200px at 0% 0%,rgba(255,255,255,.7),rgba(255,255,255,0) 70%),linear-gradient(135deg,#FBEBC0,#F3D88C 62%,#EDC66E);box-shadow:inset 0 0 0 1px rgba(142,104,18,.2);
+  -webkit-mask:radial-gradient(circle 9px at calc(100% - var(--stub)) 0,#0000 8px,#000 9px) top/100% 51% no-repeat,radial-gradient(circle 9px at calc(100% - var(--stub)) 100%,#0000 8px,#000 9px) bottom/100% 51% no-repeat;
+  mask:radial-gradient(circle 9px at calc(100% - var(--stub)) 0,#0000 8px,#000 9px) top/100% 51% no-repeat,radial-gradient(circle 9px at calc(100% - var(--stub)) 100%,#0000 8px,#000 9px) bottom/100% 51% no-repeat}
+.evp-next:hover>span{transform:translateY(-2px)}
+.evp-next:focus-visible{border-radius:18px}
+.evp-tk{display:block;padding:18px 24px 20px}
+.evp-next small{display:block;font-size:13.5px;font-weight:700;color:#5E4408}
+.evp-next b{display:block;margin-top:2px;font-family:var(--fd);font-weight:600;font-size:19px;line-height:1.3;text-wrap:balance}
+.evp-go{display:flex;align-items:center;justify-content:center;gap:6px;padding:0 12px;border-left:2px dashed rgba(14,26,58,.28);font-weight:600;font-size:15.5px}
+.evp-go svg{width:17px;height:17px;flex:none;transition:transform .2s}
+.evp-next:hover .evp-go svg{transform:translateX(3px)}
+/* наприкінці сторінки сусідні події з прев’ю, щоб після фото було куди йти далі */
+.evp-nav{position:relative;border-top:1px solid var(--line)}
+.evp .evp-nav .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px;padding-top:40px;padding-bottom:64px}
+.evp-nav a{display:grid;grid-template-columns:128px minmax(0,1fr);align-items:center;gap:22px;text-decoration:none}
+.evp-nav .nx{grid-column:2;grid-template-columns:minmax(0,1fr) 128px;text-align:right}
+.evp-nav .pic{border-radius:12px;overflow:hidden;background:var(--hs)}
+.evp-nav img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 30%;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.evp-nav a:hover img{transform:scale(1.05)}
+.evp-nav small{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:14px}
+.evp-nav .nx small{justify-content:flex-end}
+.evp-nav small svg{width:16px;height:16px;flex:none}
+.evp-nav b{display:block;margin-top:4px;font-family:var(--fd);font-weight:600;font-size:19px;line-height:1.3;text-wrap:balance;text-decoration:underline 2px transparent;text-underline-offset:4px;transition:text-decoration-color .2s}
+.evp-nav a:hover b{text-decoration-color:var(--h)}
+/* без анімацій прев’ю й квиток не зсуваються при наведенні: підказкою лишаються підкреслення й тло */
+@media(prefers-reduced-motion:reduce){.ev:hover .ev-pic img,.evp-nav a:hover img,.evp-next:hover>span,.evp-next:hover .evp-go svg{transform:none}}
 body.evp-open{overflow:hidden}
 /* фото з події: ряди однакової висоти на всю ширину, кожне фото ціле, без обрізання. Ряди рахує galLayout() */
-.eg{background:var(--paper);padding:64px 0 96px;scroll-margin-top:24px}
+.eg{background:var(--paper);padding:64px 0 72px;scroll-margin-top:24px}
 .eg-in{display:grid;grid-template-columns:minmax(0,1fr);gap:26px 56px;align-items:start}
 .eg-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px}
 .eg-head h2{font-size:clamp(26px,2.6vw,36px);line-height:1.12}
@@ -475,6 +511,9 @@ body.evp-open{overflow:hidden}
 .eg-t:focus-visible{border-radius:14px}
 /* одне фото на широкому екрані не розтягується: заголовок стає ліворуч від нього */
 .eg-side .eg-in{grid-template-columns:minmax(0,1fr) auto}
+.eg-side .eg-grid{grid-row:span 2}
+/* після останнього ряду: решта кадрів лишилась у дописі */
+.eg-ig{justify-self:start;align-self:end}
 /* перегляд фото: темне вікно на весь екран поверх сторінки події */
 .lb{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;color:#fff;background:radial-gradient(1100px 760px at 50% 46%,#131D42,var(--deep) 72%);overflow:hidden;overscroll-behavior:contain}
 .lb[open]{display:grid;grid-template:76px minmax(0,1fr) auto/112px minmax(0,1fr) 112px;grid-template-areas:"n . x" "p s q" "c c c";align-items:center;animation:lbIn .2s ease}
@@ -646,15 +685,14 @@ body.evp-open{overflow:hidden}
   .gal{grid-template-columns:repeat(3,minmax(0,1fr))}
   .gal a:nth-child(4){grid-column:auto}
   .gal a:nth-child(n+7){display:none}
-  .ev.has-img{grid-template-columns:150px 100px minmax(0,1fr) 120px}
+  .ev{grid-template-columns:minmax(0,1fr) 152px;grid-template-rows:auto auto 1fr;grid-template-areas:"m p" "t p" "d p";gap:6px 28px}
+  .ev-meta{flex-direction:row;flex-wrap:wrap;gap:2px 20px;padding-top:0}
+  .ev.no-pic h4,.ev.no-pic p,.ev.no-pic .ev-meta{grid-column:1/-1}
   .seals{grid-template-columns:repeat(2,minmax(0,1fr))}
   .next-card{grid-template-columns:minmax(0,1fr);-webkit-mask:none;mask:none}
   .next-main{padding:36px 32px 30px}
   .next-meta{padding:30px 32px 34px;border-left:0;border-top:2px dashed rgba(14,26,58,.26)}
-  .evp-in{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:24px}
-  .evp-photo{position:static}
-  .evp-photo.has-gal{position:relative;top:0}
-  .evp-photo.has-gal+div{position:relative}
+  .evp-in{gap:40px}
   .knor{padding:56px 40px}
 }
 @media(max-width:960px){
@@ -672,6 +710,10 @@ body.evp-open{overflow:hidden}
   .fmt:nth-child(even){padding-left:28px}
   .top .btn-sm{display:none}
   .path-wrap{height:310px}
+  .evp-in{grid-template-columns:minmax(0,1fr);gap:28px}
+  .evp .evp-in{padding-top:28px;padding-bottom:64px}
+  .evp-photo{position:relative;top:0}
+  .evp-photo+div{position:relative}
 }
 @media(max-width:640px){
   body{font-size:16px;padding-bottom:76px}
@@ -680,9 +722,19 @@ body.evp-open{overflow:hidden}
   .top-act{gap:6px}
   .lang-sw{height:40px}
   .lang-sw a{min-width:40px}
-  .chip{padding:8px 14px;font-size:14.5px}
+  .chip{min-height:44px;padding:8px 14px;font-size:14.5px}
   .chip span{margin-left:6px}
-  .evp h1{font-size:26px;line-height:1.14}
+  .evp h1{font-size:26px;line-height:1.14;margin-top:14px}
+  .evp .lead{font-size:17px;margin-top:16px}
+  .evp .evp-in{padding-top:20px;padding-bottom:48px}
+  .evp-bar .wrap{gap:8px}
+  .evp-logo{min-width:44px;justify-content:center}
+  .evp-logo span{display:none}
+  .evp-bar .lang-sw{height:40px}
+  /* видима капсула мови лишається компактною, а влучати пальцем можна у 44 px */
+  .evp-bar .lang-sw a{position:relative;min-width:44px}
+  .evp-bar .lang-sw a::after{content:"";position:absolute;inset:-6px 0}
+  .evp-more{min-height:44px;right:12px;bottom:12px}
   .sec{padding:64px 0}
   .head{margin-bottom:32px}
   .head p{font-size:16.5px}
@@ -725,9 +777,14 @@ body.evp-open{overflow:hidden}
   .maya .mb{width:30px}
   .seals{grid-template-columns:minmax(0,1fr)}
   .seals li{padding:18px 0 20px;grid-template-columns:52px minmax(0,1fr);gap:0 14px}.seals .lg{width:52px;height:52px}
-  .ev,.ev.has-img{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+  /* на телефоні фото стоїть поруч із датою, а назва й опис ідуть на всю ширину */
+  .ev{grid-template-columns:minmax(0,1fr) 104px;grid-template-rows:auto;grid-template-areas:"m p" "t t" "d d";gap:6px 16px;padding:20px 0}
   .ev::before{display:none}
-  .ev .ev-img{display:none}
+  .ev-meta{flex-direction:column;align-self:end;gap:3px;font-size:14px}
+  .ev h4{font-size:18.5px;margin-top:6px}
+  .ev p{font-size:15px}
+  .ev-pic{border-radius:10px}
+  .ev-n{left:6px;bottom:6px;padding:2px 7px 2px 5px;font-size:12px}
   .gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:170px;gap:10px}
   .gal a:first-child{grid-column:span 2;grid-row:span 1}
   .gal a:nth-child(n+6){display:none}
@@ -735,15 +792,18 @@ body.evp-open{overflow:hidden}
   .gal figcaption{padding:12px 14px}
   .gal a::after{background:linear-gradient(180deg,rgba(9,16,38,0) 12%,rgba(9,16,38,.72) 46%,rgba(9,16,38,.95))}
   .gal b{font-size:15px;-webkit-line-clamp:3}
-  .ev .body{grid-column:1/-1}
-  .ev .kind{grid-column:2;grid-row:1}
   .form{padding:24px 18px;border-radius:22px}
   .contact{grid-template-columns:minmax(0,1fr)}
   .tip{width:min(320px,calc(100% - 8px));grid-template-columns:68px minmax(0,1fr);gap:12px;padding:10px 14px 10px 10px}
-  .evp-nav{grid-template-columns:minmax(0,1fr)}
   .evp-acts .btn{flex:1 1 100%}
-  .evp-nav .nx{grid-column:auto}
-  .eg{padding:40px 0 64px}
+  .evp-next>span{grid-template-columns:minmax(0,1fr);-webkit-mask:none;mask:none}
+  .evp-tk{padding:16px 20px 14px}
+  .evp-go{justify-content:flex-start;min-height:48px;padding:0 20px;border-left:0;border-top:2px dashed rgba(14,26,58,.28)}
+  .evp .evp-nav .wrap{grid-template-columns:minmax(0,1fr);gap:18px;padding-top:28px;padding-bottom:40px}
+  .evp-nav a{grid-template-columns:96px minmax(0,1fr);gap:16px}
+  .evp-nav .nx{grid-column:auto;grid-template-columns:minmax(0,1fr) 96px}
+  .evp-nav b{font-size:17px}
+  .eg{padding:40px 0 48px}
   .eg-in{gap:18px}
   .eg-head h2{font-size:24px}
   .eg-head span{font-size:14.5px}
@@ -1011,7 +1071,7 @@ body.evp-open{overflow:hidden}
 
 </main>
 
-<article class="evp" id="evp" hidden tabindex="-1" aria-labelledby="evpTitle"></article>
+<section class="evp" id="evp" hidden tabindex="-1" aria-labelledby="evpTitle"></section>
 
 <footer class="foot dark">
   <div class="wrap">
@@ -1506,11 +1566,13 @@ function drawEvents() {
   list.forEach(e => {
     const yy = e.date.slice(0, 4), ph = GAL[e.date] ? GAL[e.date].length : 0;
     if (yy !== y) { y = yy; html += `<h3 class="year">${y}</h3>`; }
-    html += `<a class="ev h-${KHUE[e.kind]}${e.img ? " has-img" : ""}" href="${evHref(e)}"><time datetime="${e.date}">${D(e.show)}</time>${e.img ? `<img class="ev-img" src="${THUMB(e.img)}" alt="" loading="lazy" decoding="async">` : ""}
-      <div class="body"><h3>${esc(L(e, "title"))}</h3>${e.text ? `<p>${esc(L(e, "text"))}</p>` : ""}${ph ? `<span class="ev-ph">${ICON_PHOTOS}${ph} ${EN ? pl(ph, "photo", "photos") : "фото"}</span>` : ""}</div><span class="kind k-${e.kind}">${KIND(e)}</span></a>`;
+    /* назва стоїть першою, щоб читач екрана називав посилання з неї; на екрані порядок задає сітка */
+    html += `<a class="ev h-${KHUE[e.kind]}${e.img ? "" : " no-pic"}" href="${evHref(e)}"><h4>${esc(L(e, "title"))}</h4><span class="ev-meta"><time datetime="${e.date}">${D(e.show)}</time><span class="ev-k">${KIND(e)}</span></span>${e.text ? `<p>${esc(L(e, "text"))}</p>` : ""}
+      ${e.img ? `<span class="ev-pic"><img src="${THUMB(e.img)}" alt="" width="360" height="270" loading="lazy" decoding="async">${ph ? `<span class="ev-n">${ICON_PHOTOS}${ph}<span class="vh"> ${EN ? pl(ph, "photo", "photos") : "фото"}</span></span>` : ""}</span>` : ""}</a>`;
   });
   $("#evList").innerHTML = html || `<p class="ev-empty">${T("У цій категорії подій ще не було. Стежте за анонсами в Instagram.", "No events in this category yet. Follow our announcements on Instagram.")}</p>`;
-  const btn = $("#evMore"); btn.hidden = !hidden; btn.textContent = evAll ? T("Згорнути", "Show fewer") : EN ? `Show ${hidden} more ${pl(hidden, "event", "events")}` : `Показати ще ${hidden} ${plural(hidden, "подію", "події", "подій")}`;
+  /* ховаємо обгортку: у самої кнопки display з .btn сильніший за атрибут hidden */
+  const btn = $("#evMore"); btn.parentNode.hidden = !hidden; btn.textContent = evAll ? T("Згорнути", "Show fewer") : EN ? `Show ${hidden} more ${pl(hidden, "event", "events")}` : `Показати ще ${hidden} ${plural(hidden, "подію", "події", "подій")}`;
   nbsp($("#evList"));
   return { shown: list.length, total };
 }
@@ -1572,9 +1634,15 @@ const langLink = h => `<div class="lang-sw" role="group" aria-label="${T("Мов
 const GSRC = (d, k, t) => `img/ev/g/${t ? "t/" : ""}${d}-${String(k + 1).padStart(2, "0")}.webp`;
 const ICON_X = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>`;
 let gal = null;
+const IG = (p, c = "") => `<a class="btn btn-line${c}" href="${postUrl(p)}" target="_blank" rel="noopener">${T("Більше фото в Instagram", "More photos on Instagram")}</a>`;
+/* сусідня подія внизу сторінки: прев’ю з боку, куди веде стрілка */
+const evNb = (x, nx) => { const pic = x.img ? `<span class="pic"><img src="${THUMB(x.img)}" alt="" width="360" height="270" loading="lazy" decoding="async"></span>` : "";
+  return `<a class="h-${KHUE[x.kind]}${nx ? " nx" : ""}" href="${evHref(x)}">${nx ? "" : pic}<span><small>${nx ? T("Пізніше", "Later") + CHEV : ICON_BACK + T("Раніше", "Earlier")}</small><b>${esc(L(x, "title"))}</b></span>${nx ? pic : ""}</a>`; };
+/* поки відкрита сторінка події, решта сайту під нею недоступна ні клавіатурі, ні читачу екрана */
+const behind = on => $$("body > :not(#evp):not(dialog):not(script)").forEach(el => { el.inert = on; });
 const galAlt = k => EN ? `${gal.short}: photo ${k + 1} of ${gal.n}` : `${gal.short}: фото ${k + 1} з ${gal.n}`;
 const galHTML = () => `<section class="eg" aria-labelledby="egTitle"><div class="wrap"><div class="eg-in"><div class="eg-head"><h2 id="egTitle">${T("Фото з події", "Photos from the event")}</h2><span>${gal.n} ${EN ? pl(gal.n, "photo", "photos") : plural(gal.n, "кадр", "кадри", "кадрів")}</span></div>
-    <div class="eg-grid">${gal.sizes.map(([w, h], k) => `<button class="eg-t" type="button" data-k="${k}" style="aspect-ratio:${w}/${h}"><img src="${GSRC(gal.date, k, 1)}" srcset="${GSRC(gal.date, k, 1)} ${Math.round(w * Math.min(1, 640 / Math.max(w, h)))}w, ${GSRC(gal.date, k)} ${w}w" sizes="(max-width:640px) 50vw, 400px" width="${w}" height="${h}" alt="${esc(galAlt(k))}" loading="lazy" decoding="async"></button>`).join("")}</div></div></div></section>`;
+    <div class="eg-grid">${gal.sizes.map(([w, h], k) => `<button class="eg-t" type="button" data-k="${k}" style="aspect-ratio:${w}/${h}"><img src="${GSRC(gal.date, k, 1)}" srcset="${GSRC(gal.date, k, 1)} ${Math.round(w * Math.min(1, 640 / Math.max(w, h)))}w, ${GSRC(gal.date, k)} ${w}w" sizes="(max-width:640px) 50vw, 400px" width="${w}" height="${h}" alt="${esc(galAlt(k))}" loading="lazy" decoding="async"></button>`).join("")}</div>${IG(gal.post, " eg-ig")}</div></div></section>`;
 /* розбиття на ряди: кожне фото має дістати площу, близьку до цільової (на телефоні фото 4:3 по два в ряд, на широкому екрані по три-чотири),
    перший ряд більший, бо перші фото найкращі. Фото в події небагато, тож перебираються всі розбиття */
 function galRows(R, W, gap) {
@@ -1693,36 +1761,37 @@ function route() {
   if (lb && lb.open) lb.close();
   const m = location.hash.match(/^#\/podiia\/(\d{4}-\d{2}-\d{2})$/);
   const i = m ? byDate.findIndex(e => e.date === m[1]) : -1;
-  if (i < 0) { if (!evp.hidden) { evp.hidden = true; document.body.classList.remove("evp-open"); document.title = TITLE; if (evpFrom) { const el = $(`[href="${evpFrom}"]`); el && el.focus({ preventScroll: false }); } } return; }
+  if (i < 0) { if (!evp.hidden) { evp.hidden = true; behind(false); document.body.classList.remove("evp-open"); document.title = TITLE; if (evpFrom) { const el = $(`[href="${evpFrom}"]`); el && el.focus({ preventScroll: false }); } } return; }
   const e = byDate[i], newer = byDate[i - 1], older = byDate[i + 1];
   evpFrom = evp.hidden ? location.hash : evpFrom;
   const about = L(e, "about") || L(e, "text"), g = GAL[e.date];
-  gal = g ? { date: e.date, show: D(e.show), sizes: g, n: g.length, title: L(e, "title"), short: L(e, "short") || L(e, "title"), hue: KHUE[e.kind] } : null;
+  gal = g ? { date: e.date, show: D(e.show), sizes: g, n: g.length, title: L(e, "title"), short: L(e, "short") || L(e, "title"), hue: KHUE[e.kind], post: e.post } : null;
   evp.className = "evp h-" + KHUE[e.kind];
-  evp.innerHTML = `<div class="evp-bar"><div class="wrap"><a class="evp-back" href="#events">${ICON_BACK}${T("Усі події", "All events")}</a>${langLink(location.hash)}</div></div>
+  /* з минулої події читача ведемо на наступну: корінець квитка веде до анонсу, де єдина форма реєстрації */
+  const next = REG_OPEN ? `<a class="evp-next" href="#next"><span><span class="evp-tk"><small>${T("Наступна подія", "Next event")}</small><b>${esc(L(NEXT, "short") || L(NEXT, "tag"))}</b></span><span class="evp-go">${T("Реєстрація", "Registration")}${CHEV}</span></span></a>`
+    : `<a class="btn btn-ultra" href="#apply">${T("Хочу на наступну подію", "Tell me about the next event")}</a>`;
+  evp.innerHTML = `<div class="evp-bar"><div class="wrap"><a class="evp-back" href="#events">${ICON_BACK}${T("Усі події", "All events")}</a><a class="evp-logo" href="#hero" aria-label="${T("Path of Science, на головну", "Path of Science, home page")}"><img src="img/brand/mark.svg" width="25" height="32" alt=""><span>Path of Science</span></a>${langLink(location.hash)}</div></div>
     <div class="wrap evp-in">
-      ${e.img ? `<div class="evp-photo${e.fit ? " crop" : ""}${gal ? " has-gal" : ""}"><img src="${IMG(e.img)}" alt="${esc(L(e, "title"))}"${e.fit ? ` style="object-position:50% ${e.fit}"` : ""}>${gal ? `<button class="evp-more" type="button">${ICON_PHOTOS}${EN ? `${gal.n} more ${pl(gal.n, "photo", "photos")}` : `Ще ${gal.n} фото`}</button>` : ""}</div>` : ""}
+      ${e.img ? `<div class="evp-photo${e.fit ? " crop" : ""}"><img src="${IMG(e.img)}" alt="${esc(L(e, "title"))}"${e.fit ? ` style="object-position:50% ${e.fit}"` : ""}>${gal ? `<button class="evp-more" type="button">${ICON_PHOTOS}${EN ? `${gal.n} more ${pl(gal.n, "photo", "photos")}` : `Ще ${gal.n} фото`}</button>` : ""}</div>` : ""}
       <div${e.img ? "" : ' class="evp-solo"'}>
-        <span class="evp-kind k-${e.kind}">${KIND(e)}</span>
-        <time datetime="${e.date}">${D(e.show)}</time>
+        <p class="evp-meta"><span class="evp-kind k-${e.kind}">${KIND(e)}</span><time datetime="${e.date}">${D(e.show)}</time></p>
         <h1 id="evpTitle">${esc(L(e, "title"))}</h1>
         ${about ? `<p class="lead">${esc(about)}</p>` : ""}
-        <div class="evp-acts">${REG_OPEN ? `<a class="btn btn-ultra" href="#next">${esc(L(NEXT, "heroCta") || T("Зареєструватися на конференцію", "Register for the conference"))}</a>` : `<a class="btn btn-ultra" href="#apply">${T("Хочу на наступну подію", "Tell me about the next event")}</a>`}<a class="btn btn-line" href="${postUrl(e.post)}" target="_blank" rel="noopener">${T("Більше фото в Instagram", "More photos on Instagram")}</a></div>
-        <nav class="evp-nav" aria-label="${T("Інші події", "Other events")}">
-          ${older ? `<a href="${evHref(older)}"><small>${T("← Раніше", "← Earlier")}</small><b>${esc(L(older, "title"))}</b></a>` : ""}
-          ${newer ? `<a class="nx" href="${evHref(newer)}"><small>${T("Пізніше →", "Later →")}</small><b>${esc(L(newer, "title"))}</b></a>` : ""}
-        </nav>
+        <div class="evp-acts">${next}${gal ? "" : IG(e.post)}</div>
       </div>
-    </div>${gal ? galHTML() : ""}`;
+    </div>${gal ? galHTML() : ""}
+    ${older || newer ? `<nav class="evp-nav" aria-label="${T("Інші події", "Other events")}"><div class="wrap">${older ? evNb(older) : ""}${newer ? evNb(newer, 1) : ""}</div></nav>` : ""}`;
   nbsp(evp);
-  evp.hidden = false; evp.scrollTop = 0; document.body.classList.add("evp-open");
+  evp.hidden = false; behind(true); evp.scrollTop = 0; document.body.classList.add("evp-open");
   galRO.disconnect();
   if (gal) { galLayout(); galRO.observe($(".eg-in", evp)); }
   document.title = L(e, "title") + " · Path of Science";
   evp.focus({ preventScroll: true });
 }
 const TITLE = document.title;
-evp.addEventListener("click", e => { const a = e.target.closest("a[href='#events'],a[href='#apply'],a[href='#next']"); if (a) { e.preventDefault(); const t = a.getAttribute("href"); history.pushState(null, "", t); route(); $(t).scrollIntoView(); } });
+/* знак сайту веде на початок головної, тож фокус іде на логотип угорі, а не до події, з якої відкрили сторінку:
+   плавна прокрутка до тієї події інакше перебила б перехід */
+evp.addEventListener("click", e => { const a = e.target.closest("a[href='#events'],a[href='#apply'],a[href='#next'],a[href='#hero']"); if (a) { e.preventDefault(); const t = a.getAttribute("href"); if (t === "#hero") evpFrom = null; history.pushState(null, "", t); route(); $(t).scrollIntoView(); if (t === "#hero") { const g = $(".logo"); g && g.focus({ preventScroll: true }); } } });
 evp.addEventListener("click", e => {
   const t = e.target.closest(".eg-t");
   if (t) lbOpen(+t.dataset.k);
