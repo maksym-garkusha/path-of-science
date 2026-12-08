@@ -488,6 +488,44 @@ p{text-wrap:pretty}
 .evp-photo img{display:block;max-width:100%;max-height:78vh}
 .evp-photo.crop{justify-self:stretch}
 .evp-photo.crop img{width:100%;aspect-ratio:1/1;max-height:none;object-fit:cover}
+/* на широкому екрані сітку задає форма обкладинки; клас ставить скрипт, щойно прийдуть розміри файлу, а доти (до 0,4 с) вміст прозорий,
+   щоб не перескакував. Широкий кадр стає під заголовком на всю колонку, і під ним не лишається порожнечі.
+   Високий займає лише свою ширину і стоїть на лівій лінії разом з «Усі події» та галереєю */
+@media(min-width:961px){
+  .evp-in>*{transition:opacity .2s}
+  .evp-in.wait>*{opacity:0}
+  .evp-in.wide{grid-template-areas:"m m" "h h" "p l" "p a";grid-template-rows:auto auto auto 1fr;row-gap:0}
+  .evp-in.wide>.evp-tx{display:contents}
+  .evp-in.wide .evp-meta{grid-area:m}
+  .evp-in.wide h1{grid-area:h;max-width:20em}
+  .evp-in.wide .evp-photo{grid-area:p;justify-self:stretch;margin-top:36px}
+  .evp-in.wide .evp-photo img{width:100%;max-height:none}
+  .evp-in.wide .lead{grid-area:l;margin-top:30px}
+  .evp-in.wide .evp-acts{grid-area:a}
+  .evp-in.tall{grid-template-columns:fit-content(calc(50% - 28px)) minmax(0,1fr)}
+  .evp-in.tall .evp-photo{justify-self:start}
+  .evp-in.tall .evp-tx{max-width:680px}
+  /* довга назва в половині екрана інакше йде в п’ять рядків; над широким кадром їй вистачає місця і так */
+  .evp-in:not(.wide) h1.long{font-size:clamp(30px,2.6vw,38px)}
+}
+/* на планшеті й телефоні висока обкладинка не забирає весь перший екран: під нею видно вид, дату й заголовок */
+@media(max-width:960px){
+  .evp-photo img{max-height:min(54vh,560px)}
+  .evp-photo.crop{justify-self:center;width:min(100%,54vh,560px)}
+}
+@media(max-width:640px){
+  .evp-photo img{max-height:min(58vh,440px);max-height:min(58svh,440px)}
+  .evp-photo.crop{width:min(100%,58vh,440px);width:min(100%,58svh,440px)}
+}
+/* телефон лежачи: обкладинка ліворуч на висоту екрана, текст праворуч, інакше перший екран був би самим фото */
+@media(max-height:500px) and (orientation:landscape) and (min-width:600px){
+  .evp-bar .wrap{height:56px}
+  .evp .evp-in{grid-template-columns:fit-content(45%) minmax(0,1fr);gap:28px}
+  .evp .evp-photo{position:sticky;top:76px;justify-self:start}
+  .evp-photo img{max-height:calc(100vh - 104px);max-height:calc(100svh - 104px)}
+  .evp-photo.crop{width:calc(100vh - 104px);width:calc(100svh - 104px)}
+  .evp h1{font-size:26px;line-height:1.14}
+}
 /* на обкладинці: скільки ще фото є нижче; кнопка прокручує до галереї */
 .evp-more{position:absolute;right:16px;bottom:16px;display:inline-flex;align-items:center;gap:8px;padding:10px 17px 10px 13px;border:0;border-radius:999px;background:rgba(255,255,255,.94);color:var(--ink);font-size:14.5px;font-weight:600;line-height:1.2;cursor:pointer;box-shadow:0 12px 26px -12px rgba(7,13,34,.6);transition:transform .2s,background .2s}
 .evp-more:hover{background:#fff;transform:translateY(-1px)}
@@ -1847,17 +1885,26 @@ function route() {
   const next = REG_OPEN ? `<a class="evp-next" href="#next"><span><span class="evp-tk"><small>${T("Наступна подія", "Next event")}</small><b>${esc(L(NEXT, "short") || L(NEXT, "tag"))}</b></span><span class="evp-go">${T("Реєстрація", "Registration")}${CHEV}</span></span></a>`
     : `<a class="btn btn-ultra" href="#apply">${T("Хочу на наступну подію", "Tell me about the next event")}</a>`;
   evp.innerHTML = `<div class="evp-bar"><div class="wrap"><a class="evp-back" href="#events">${ICON_BACK}${T("Усі події", "All events")}</a><a class="evp-logo" href="#hero" aria-label="${T("Path of Science, на головну", "Path of Science, home page")}"><img src="img/brand/mark.svg" width="25" height="32" alt=""><span>Path of Science</span></a>${langLink(location.hash)}</div></div>
-    <div class="wrap evp-in">
+    <div class="wrap evp-in${e.img && !e.fit ? " wait" : ""}">
       ${e.img ? `<div class="evp-photo${e.fit ? " crop" : ""}"><img src="${IMG(e.img)}" alt="${esc(L(e, "title"))}"${e.fit ? ` style="object-position:50% ${e.fit}"` : ""}>${gal ? `<button class="evp-more" type="button">${ICON_PHOTOS}${EN ? `${gal.n} more ${pl(gal.n, "photo", "photos")}` : `Ще ${gal.n} фото`}</button>` : ""}</div>` : ""}
-      <div${e.img ? "" : ' class="evp-solo"'}>
+      <div class="${e.img ? "evp-tx" : "evp-solo"}">
         <p class="evp-meta"><span class="evp-kind k-${e.kind}">${KIND(e)}</span><time datetime="${e.date}">${D(e.show)}</time></p>
-        <h1 id="evpTitle">${esc(L(e, "title"))}</h1>
+        <h1 id="evpTitle"${L(e, "title").length > 60 ? ' class="long"' : ""}>${esc(L(e, "title"))}</h1>
         ${about ? `<p class="lead">${esc(about)}</p>` : ""}
         <div class="evp-acts">${next}${gal ? "" : IG(e.post)}</div>
       </div>
     </div>${gal ? galHTML() : ""}
     ${older || newer ? `<nav class="evp-nav" aria-label="${T("Інші події", "Other events")}"><div class="wrap">${older ? evNb(older) : ""}${newer ? evNb(newer, 1) : ""}</div></nav>` : ""}`;
   nbsp(evp);
+  /* розміри обкладинки відомі, щойно прийшли перші байти файлу: тоді сітка знає, широка вона чи висока */
+  const box = $(".evp-in", evp), im = box.classList.contains("wait") && $(".evp-photo img", box), t0 = performance.now();
+  const look = () => {
+    const w = im.naturalWidth, r = w / im.naturalHeight;
+    if (r >= 1.45 || r < .95) box.classList.add(r >= 1.45 ? "wide" : "tall");
+    if (w || im.complete || performance.now() - t0 > 400) box.classList.remove("wait");
+    if (!w && !im.complete && im.isConnected) requestAnimationFrame(look);
+  };
+  if (im) look();
   evp.hidden = false; behind(true); evp.scrollTop = 0; document.body.classList.add("evp-open");
   galRO.disconnect();
   if (gal) { galLayout(); galRO.observe($(".eg-in", evp)); }
@@ -1877,6 +1924,15 @@ evp.addEventListener("click", e => {
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !evp.hidden && !(lb && lb.open)) { history.pushState(null, "", "#events"); route(); $("#events").scrollIntoView(); } });
 addEventListener("hashchange", route);
 route();
+/* обкладинку вантажимо, щойно на посилання події навели мишу чи фокус: сторінка відкриється одразу з потрібною сіткою.
+   Дотики не рахуються, бо палець, що гортає список, зачіпає багато рядків, а на телефоні сітка від форми не залежить */
+const evWarmed = new Set(), evWarm = e => {
+  if (e.pointerType && e.pointerType !== "mouse") return;
+  const a = e.target.closest && e.target.closest('a[href^="#/podiia/"]'), x = a && byDate.find(v => evHref(v) === a.getAttribute("href"));
+  if (x && x.img && !evWarmed.has(x.img)) { evWarmed.add(x.img); new Image().src = IMG(x.img); }
+};
+document.addEventListener("pointerover", evWarm, { passive: true });
+document.addEventListener("focusin", evWarm);
 /* перемикач мови веде на ту саму подію або секцію в іншій версії */
 document.addEventListener("click", e => {
   const a = e.target.closest(".lang-sw a, a.foot-lang");
