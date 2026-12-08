@@ -931,7 +931,7 @@ function route() {
         <h1 id="evpTitle">${esc(e.title)}</h1>
         ${e.about ? `<p class="lead">${esc(e.about)}</p>` : ""}
         ${!e.about && e.text ? `<p class="lead">${esc(e.text)}</p>` : ""}
-        <div class="evp-acts"><a class="btn btn-ultra" href="#apply">Хочу на наступну подію</a><a class="btn btn-line" href="${postUrl(e.post)}" target="_blank" rel="noopener">Більше фото в Instagram</a></div>
+        <div class="evp-acts">${REG_OPEN ? `<a class="btn btn-ultra" href="#next">${esc(NEXT.heroCta || "Зареєструватися на конференцію")}</a>` : `<a class="btn btn-ultra" href="#apply">Хочу на наступну подію</a>`}<a class="btn btn-line" href="${postUrl(e.post)}" target="_blank" rel="noopener">Більше фото в Instagram</a></div>
         <nav class="evp-nav" aria-label="Інші події">
           ${older ? `<a href="${evHref(older)}"><small>← Раніше</small><b>${esc(older.title)}</b></a>` : ""}
           ${newer ? `<a class="nx" href="${evHref(newer)}"><small>Пізніше →</small><b>${esc(newer.title)}</b></a>` : ""}
@@ -944,7 +944,7 @@ function route() {
   evp.focus({ preventScroll: true });
 }
 const TITLE = document.title;
-evp.addEventListener("click", e => { const a = e.target.closest("a[href='#events'],a[href='#apply']"); if (a) { e.preventDefault(); const t = a.getAttribute("href"); history.pushState(null, "", t); route(); $(t).scrollIntoView(); } });
+evp.addEventListener("click", e => { const a = e.target.closest("a[href='#events'],a[href='#apply'],a[href='#next']"); if (a) { e.preventDefault(); const t = a.getAttribute("href"); history.pushState(null, "", t); route(); $(t).scrollIntoView(); } });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !evp.hidden) { history.pushState(null, "", "#events"); route(); $("#events").scrollIntoView(); } });
 addEventListener("hashchange", route);
 route();
