@@ -179,55 +179,87 @@ p{text-wrap:pretty}
 .fp-stack img{width:40px;height:40px;border-radius:50%;object-fit:cover;background:#fff;box-shadow:0 0 0 2.5px #1B2850}
 .fp-stack img+img{margin-left:-10px}
 
-.path-wrap{position:relative;margin-top:30px;height:300px}
+/* ---------- шлях подій: лінія світла від першої конференції до наступної ---------- */
+.path-wrap{position:relative;margin-top:30px;height:340px}
 .path-scroll{position:absolute;inset:-28px 0 0 0;overflow:visible}
-.path-scroll.scrolls{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent)}
+.path-scroll.scrolls{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 calc(100% - 18px),transparent)}
 .path-scroll.scrolls::-webkit-scrollbar{display:none}
 #pathSvg{position:absolute;left:0;top:28px;width:100%;height:calc(100% - 28px);overflow:visible}
-#pathSvg .future{fill:none;stroke:#F4D88F;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:2 8;opacity:.9}
-#pathSvg .star{fill:#F4D88F;filter:drop-shadow(0 0 6px rgba(244,216,143,.8))}
-#pathSvg .star-node:hover .star,#pathSvg .star-node:focus-visible .star,#pathSvg .star-node.on .star{fill:#fff}
+/* роки: велике бліде число внизу стовпця, під ним скільки того року було подій */
+#pathSvg .yr{font-family:var(--fd);font-weight:600;font-size:var(--yr,64px);letter-spacing:-.02em;fill:url(#pYr)}
+#pathSvg .yr.on{fill:url(#pYrOn)}
+#pathSvg .yr-n{font-size:12.5px;fill:#8D97BC;transition:fill .2s}
+#pathSvg .yr-n.on{fill:#fff}
+#pathSvg .yr-line{stroke:url(#pTick);stroke-width:1}
+/* лінія: від ультрамарину через фіолет до золота, з м’яким сяйвом довкола й розлитим світлом під нею */
+#pathSvg .under{fill:none;stroke:url(#pSpillG);stroke-width:46;stroke-linecap:round;opacity:.22}
+#pathSvg .glow{fill:none;stroke:url(#pLine);stroke-width:7;stroke-linecap:round;opacity:.7}
+#pathSvg .trail{fill:none;stroke:url(#pLine);stroke-width:2.6;stroke-linecap:round}
+#pathSvg .future{fill:none;stroke:var(--gold2);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:0 8;opacity:.85}
+#pathSvg .guide{stroke:rgba(255,255,255,.3);stroke-width:1;stroke-dasharray:2 4;opacity:0;transition:opacity .2s}
+#pathSvg .guide.on{opacity:1}
+/* точки: колір показує вид події; конференції більші й з кільцем; номер конференції Кнорозова над точкою */
+#pathSvg .node{cursor:pointer;outline:none;--k:var(--gold);transform-box:fill-box;transform-origin:center;transition:opacity .25s}
+#pathSvg .lec{--k:var(--rose)}#pathSvg .course{--k:var(--mint)}#pathSvg .dip{--k:var(--sky)}
+#pathSvg .node *{transform-box:fill-box;transform-origin:center;transition:transform .35s cubic-bezier(.2,1.5,.4,1),opacity .25s,fill .2s}
+#pathSvg .halo{opacity:.8}
+#pathSvg .ring{fill:none;stroke:var(--gold2);stroke-width:1.2;opacity:.5}
+#pathSvg .dot{fill:var(--k);stroke:#0B1430;stroke-width:3;paint-order:stroke}
+#pathSvg .hit{fill:transparent}
+#pathSvg .node:is(:hover,:focus-visible,.on) .dot{transform:scale(1.45)}
+#pathSvg .node:is(:hover,:focus-visible,.on) .halo{opacity:1;transform:scale(1.5)}
+#pathSvg .node:is(:hover,:focus-visible,.on) .ring{opacity:.95;transform:scale(1.3)}
+#pathSvg .node:focus-visible .hit{stroke:#fff;stroke-width:2;transform:scale(1.3)}
+#pathSvg .roman-l{font-family:var(--fd);font-weight:600;font-size:14px;fill:var(--gold2);text-anchor:middle;pointer-events:none;transform-box:fill-box;transform-origin:center}
+/* наступна конференція: зірка в кінці пунктиру */
+#pathSvg .star{fill:var(--gold2);transition:transform .6s cubic-bezier(.2,1.2,.3,1),fill .2s}
+#pathSvg .star-node:is(:hover,:focus-visible,.on) .star{fill:#fff;transform:scale(1.2) rotate(90deg)}
+#pathSvg .now{fill:none;stroke:var(--gold2);stroke-width:1.3;opacity:0;animation:pPulse 2.8s ease-out infinite}
+@keyframes pPulse{from{transform:scale(.55);opacity:.8}to{transform:scale(2.3);opacity:0}}
+/* наведення на вид у легенді підсвічує точки цього виду */
+.path-wrap:has(.path-key li:hover) .node{opacity:.22}
+.path-wrap:has(.path-key .conf:hover) :is(.node.conf,.star-node),.path-wrap:has(.path-key .lec:hover) .node.lec,.path-wrap:has(.path-key .course:hover) .node.course,.path-wrap:has(.path-key .dip:hover) .node.dip{opacity:1}
+/* поява: коли лінія вперше на екрані, вона прокреслюється зліва направо, а точки спалахують, щойно лінія до них доходить */
+.pre #pathSvg :is(.trail,.glow){stroke-dashoffset:var(--len)}
+.pre #pathSvg :is(.node,.roman-l,.yr,.yr-n,.yr-line,.under,.future){opacity:0}
+.drawing #pathSvg :is(.trail,.glow){animation:pDraw 2.4s linear backwards}
+@keyframes pDraw{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
+.drawing #pathSvg :is(.node,.roman-l){animation:pPop .7s cubic-bezier(.2,1.5,.4,1) backwards;animation-delay:calc(var(--t) * 2.4s)}
+@keyframes pPop{from{opacity:0;transform:scale(.2)}}
+.drawing #pathSvg :is(.yr,.yr-n,.yr-line){animation:pRise 1.1s cubic-bezier(.2,.7,.3,1) backwards;animation-delay:calc(var(--t) * 1.6s)}
+@keyframes pRise{from{opacity:0;transform:translateY(14px)}}
+.drawing #pathSvg .under{animation:pFade 1.4s 1.7s ease backwards}
+.drawing #pathSvg .future{animation:pFade .8s 2.2s ease backwards}
+@keyframes pFade{from{opacity:0}}
+/* над лінією: що це за лінія й легенда з кількістю подій кожного виду */
+.path-top{position:absolute;z-index:1;left:0;right:0;top:-10px;display:flex;justify-content:space-between;align-items:center;gap:10px 24px;flex-wrap:wrap;font-size:13.5px;color:#9BA5C6}
+.path-hint b{margin-right:10px;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2)}
+.path-key{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+.path-key li{display:flex;align-items:center;gap:7px;padding:4px 11px 4px 9px;border:1px solid rgba(255,255,255,.1);border-radius:999px;background:rgba(255,255,255,.045);color:#C3CAE4;font-size:13px;line-height:1.35;white-space:nowrap;transition:border-color .2s,background .2s}
+.path-key li:hover{border-color:rgba(255,255,255,.26);background:rgba(255,255,255,.08)}
+.path-key li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--hl);flex:none}
+.path-key .conf::before{width:9px;height:9px;background:var(--gold);box-shadow:0 0 0 2px #17245A,0 0 0 3px rgba(244,216,143,.7)}
+.path-key b{font-weight:600;color:#fff;font-variant-numeric:tabular-nums}
 .path-swipe{display:none}
-#pathSvg .roman-l{font-family:var(--fd);font-weight:600;font-size:13px;fill:var(--gold2);text-anchor:middle;pointer-events:none}
-.drawing #pathSvg .future{opacity:0;animation:areaIn .6s 2.3s ease forwards}
-#pathSvg .yr{font-family:var(--ft);font-size:13px;fill:#8791B5;letter-spacing:.04em}
-#pathSvg .yr-line{stroke:rgba(255,255,255,.08);stroke-width:1}
-#pathSvg .yr-band{fill:rgba(255,255,255,.025)}
-#pathSvg .yr-n{fill:#8D97BC;font-size:12px;letter-spacing:0}
-#pathSvg .area{fill:url(#pathArea)}
-.drawing #pathSvg .area{opacity:0;animation:areaIn 1.4s 1.2s ease forwards}
-@keyframes areaIn{to{opacity:1}}
-#pathSvg .trail{fill:none;stroke:url(#gold);stroke-width:3;stroke-linecap:round}
-#pathSvg .glow{fill:none;stroke:rgba(226,180,79,.3);stroke-width:12;stroke-linecap:round;filter:blur(6px)}
-#pathSvg .node{cursor:pointer;outline:none;transition:opacity .2s}
-#pathSvg .node circle.dot{fill:var(--night);stroke:var(--gold);stroke-width:2.5;transition:r .2s,fill .2s}
-#pathSvg .node.conf circle.dot{fill:var(--gold)}
-#pathSvg .node.dip circle.dot{stroke:var(--sky)}
-#pathSvg .node.lec circle.dot{stroke:var(--rose)}
-#pathSvg .node.course circle.dot{stroke:var(--mint)}
-#pathSvg .node:hover circle.dot,#pathSvg .node:focus-visible circle.dot,#pathSvg .node.on circle.dot{r:11;fill:var(--gold2)}
-#pathSvg .node.dip:hover circle.dot,#pathSvg .node.dip:focus-visible circle.dot,#pathSvg .node.dip.on circle.dot{fill:var(--sky)}
-#pathSvg .node.lec:hover circle.dot,#pathSvg .node.lec:focus-visible circle.dot,#pathSvg .node.lec.on circle.dot{fill:var(--rose)}
-#pathSvg .node.course:hover circle.dot,#pathSvg .node.course:focus-visible circle.dot,#pathSvg .node.course.on circle.dot{fill:var(--mint)}
-#pathSvg .node circle.hit{fill:transparent}
-#pathSvg .node:focus-visible circle.hit{stroke:var(--gold2);stroke-width:2}
-#pathSvg .now{fill:var(--gold);opacity:.35;transform-box:fill-box;transform-origin:center;animation:pulse 2.6s ease-out infinite}
-@keyframes pulse{0%{transform:scale(.6);opacity:.55}100%{transform:scale(2.4);opacity:0}}
-.drawing #pathSvg .trail,.drawing #pathSvg .glow{animation:draw 2.4s cubic-bezier(.6,.05,.25,1) forwards}
-@keyframes draw{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
-.drawing #pathSvg .node{opacity:0;animation:pop .45s ease forwards;animation-delay:calc(var(--t) * 2.2s + .15s)}
-@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.path-top{position:absolute;left:0;right:0;top:-8px;display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;flex-wrap:wrap;font-size:13.5px;color:#9BA5C6}
-/* легенда: колір точки на шляху показує вид події */
-.path-key{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none}
-.path-key li{display:flex;align-items:center;gap:8px}
-.path-key li::before{content:"";width:10px;height:10px;border-radius:50%;border:2.5px solid var(--hl);flex:none}
-.path-key .conf::before{background:var(--hl)}
-.tip{position:absolute;z-index:5;width:280px;padding:14px 16px;border-radius:14px;background:#fff;color:var(--ink);box-shadow:0 20px 50px -12px rgba(0,0,0,.5);pointer-events:none;opacity:0;transform:translate(-50%,calc(-100% - 18px)) scale(.97);transition:opacity .15s,transform .15s}
-.tip.show{opacity:1;transform:translate(-50%,calc(-100% - 18px))}
-.tip time{display:block;font-size:13px;color:var(--muted)}
-.tip b{display:block;font-family:var(--fd);font-weight:600;font-size:16.5px;line-height:1.3;margin-top:3px}
-.tip span{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:999px}
+/* на вузькому екрані лінія гортається: підказка про це зникає після першого гортання */
+.path-scroll.scrolls~.path-swipe{display:flex;align-items:center;gap:7px;position:absolute;left:0;bottom:100px;padding:5px 12px 5px 10px;border:1px solid rgba(255,255,255,.1);border-radius:999px;background:rgba(14,26,58,.72);pointer-events:none;font-size:12px;color:#B3BBDA;transition:opacity .4s}
+.path-swipe::before{content:"\2190"}
+.drawing .path-swipe::before{animation:pNudge 1.4s ease-in-out 2.4s 3}
+@keyframes pNudge{50%{transform:translateX(-5px)}}
+.pre .path-swipe,.swiped .path-swipe{opacity:0}
+.off #pathSvg .now{animation-play-state:paused}
+/* підказка над точкою: мініатюра, дата, назва, вид. Стрілка показує на точку */
+.tip{position:absolute;z-index:5;display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;align-items:center;width:344px;padding:12px 16px 12px 12px;border:1px solid rgba(255,255,255,.14);border-radius:18px;background:linear-gradient(180deg,#1D2C61,#141F4C);color:#fff;box-shadow:0 26px 60px -18px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.08);pointer-events:none;opacity:0;transform:translate(-50%,calc(-100% - 24px)) scale(.96);transform-origin:var(--ax,50%) calc(100% + 24px);transition:opacity .16s,transform .2s}
+.tip.show{opacity:1;transform:translate(-50%,calc(-100% - 24px))}
+.tip::after{content:"";position:absolute;left:var(--ax,50%);bottom:-7px;width:12px;height:12px;margin-left:-6px;background:#141F4C;border:solid rgba(255,255,255,.14);border-width:0 1px 1px 0;transform:rotate(45deg)}
+.tip img,.tip i{display:grid;place-items:center;width:100%;height:auto;aspect-ratio:4/3;border-radius:10px;object-fit:cover;background:rgba(255,255,255,.06)}
+.tip i{background:radial-gradient(closest-side,rgba(244,216,143,.32),rgba(244,216,143,0)),#18234F}
+.tip i svg{width:44%;fill:var(--gold2)}
+.tip time{display:block;font-size:12.5px;color:#A9B3D6}
+.tip b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin-top:2px;font-family:var(--fd);font-weight:600;font-size:15.5px;line-height:1.3}
+.tip span{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:12px;font-weight:600;color:var(--hl)}
+.tip span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--hl)}
+.tip small{display:block;margin-top:3px;font-size:12px;color:#A9B3D6}
 
 
 /* ---------- анонс: квиток на конференцію ---------- */
@@ -620,7 +652,7 @@ body.evp-open{overflow:hidden}
   .fmt:nth-child(odd){border-right:1px solid var(--line)}
   .fmt:nth-child(even){padding-left:28px}
   .top .btn-sm{display:none}
-  .path-wrap{height:240px}
+  .path-wrap{height:310px}
 }
 @media(max-width:640px){
   body{font-size:16px;padding-bottom:76px}
@@ -649,12 +681,10 @@ body.evp-open{overflow:hidden}
   .facts .fp{border-radius:0 0 20px 0}
   .fp-stack{margin-left:0;margin-top:4px}
   .fp-stack img{width:30px;height:30px}
-  .path-wrap{height:260px;margin-top:34px}
-  .path-swipe{display:block;position:absolute;left:0;right:0;bottom:40px;pointer-events:none;font-size:12.5px;color:#9BA5C6;text-align:center}
-  .path-swipe::before{content:"\2190  "}
+  .path-wrap{height:290px;margin-top:34px}
   .path-hint{display:none}
-  .path-top{font-size:12.5px}
-  .path-key{gap:4px 14px}
+  .path-key{gap:6px}
+  .path-key li{gap:6px;padding:3px 9px 3px 8px;font-size:12px}
   .who-row{grid-template-columns:minmax(0,1fr);gap:8px;padding:22px 6px 22px 4px}
   .who-row a{grid-column:auto;margin-top:4px}
   .who-row h3{gap:14px}
@@ -685,7 +715,7 @@ body.evp-open{overflow:hidden}
   .ev .kind{grid-column:2;grid-row:1}
   .form{padding:24px 18px;border-radius:22px}
   .contact{grid-template-columns:minmax(0,1fr)}
-  .tip{width:240px}
+  .tip{width:min(320px,calc(100% - 8px));grid-template-columns:68px minmax(0,1fr);gap:12px;padding:10px 14px 10px 10px}
   .evp-nav{grid-template-columns:minmax(0,1fr)}
   .evp-acts .btn{flex:1 1 100%}
   .evp-nav .nx{grid-column:auto}
@@ -791,9 +821,9 @@ body.evp-open{overflow:hidden}
     </div>
     <div class="facts" id="facts"></div>
     <div class="path-wrap" id="pathWrap">
-      <div class="path-top"><ul class="path-key" id="pathKey" aria-label="Що означають кольори точок" data-en-aria-label="What the dot colours mean"></ul><p class="path-hint" data-en="Events by year. Each dot opens an event.">Події за роками. Кожна точка відкриває подію.</p></div>
+      <div class="path-top"><p class="path-hint"><b data-en="Events by year">Події за роками</b> <span data-en="Each dot opens an event">Кожна точка відкриває подію</span></p><ul class="path-key" id="pathKey" aria-label="Що означають кольори точок" data-en-aria-label="What the dot colours mean"></ul></div>
       <div class="path-scroll" id="pathScroll"><svg id="pathSvg" role="group" aria-label="Шлях спільноти: події з 2021 року" data-en-aria-label="Our journey: events since 2021"></svg></div>
-      <div class="tip" id="tip" aria-hidden="true"></div><p class="path-swipe" aria-hidden="true" data-en="Swipe to see earlier years">Гортайте вбік, щоб побачити попередні роки</p>
+      <div class="tip" id="tip" aria-hidden="true"></div><p class="path-swipe" aria-hidden="true" data-en="Swipe for earlier years">Гортайте до попередніх років</p>
     </div>
   </div>
 </section>
@@ -1227,8 +1257,16 @@ const KHUE = { conf:"gold", lec:"red", course:"jade", dip:"ultra" };
 
 /* ===== шлях науки ===== */
 const evSorted = [...DATA.events].sort((a, b) => a.date.localeCompare(b.date));
-function drawPath(animate) {
-  const wrap = $("#pathWrap"), scroller = $("#pathScroll"), svg = $("#pathSvg"), H = wrap.clientHeight, W0 = wrap.clientWidth;
+/* колір точки кожного виду, як у легенді */
+const KDOT = { conf:"#E2B44F", lec:"#FFA896", course:"#6BE0BF", dip:"#A3B4FF" };
+/* чотирипроменева зірка: наступна конференція на лінії й у підказці */
+const STAR = (x, y, r) => `M${x},${y - r}Q${x + r * .16},${y - r * .16} ${x + r},${y}Q${x + r * .16},${y + r * .16} ${x},${y + r}Q${x - r * .16},${y + r * .16} ${x - r},${y}Q${x - r * .16},${y - r * .16} ${x},${y - r}Z`;
+/* комета біжить лінією лише на великому екрані з мишею і коли людина не просила менше руху */
+const cometMQ = matchMedia("(hover: hover) and (pointer: fine) and (min-width: 961px)");
+let pathPts = [], pathSize = "";
+function drawPath() {
+  const wrap = $("#pathWrap"), scroller = $("#pathScroll"), svg = $("#pathSvg"), H = wrap.clientHeight, W0 = wrap.clientWidth, head = $(".path-top", wrap).offsetHeight;
+  pathSize = W0 + "x" + H + "x" + head;
   /* найближча подія з анонсу: крива тягнеться до неї пунктиром і закінчується зіркою */
   const up = (DATA.upcoming || []).find(x => new Date(x.until).getTime() > Date.now());
   const upDate = up && up.until.slice(0, 10);
@@ -1236,76 +1274,119 @@ function drawPath(animate) {
   const sm = W0 < 700, n = evSorted.length + (up ? 1 : 0);
   /* на телефоні між точками щонайменше 38 px, щоб у кожну можна було влучити пальцем: лінія стає ширшою за екран і гортається */
   const gap = sm ? 38 : 18, W = sm ? Math.max(W0, n * gap + 70) : W0;
-  const t0 = new Date(evSorted[0].date.slice(0, 4) + "-01-01").getTime(), t1 = new Date((+lastDate.slice(0, 4) + 1) + "-01-01").getTime();
-  const padL = 6, padR = 26, top = 40, bottom = H - 40;
+  const y0 = +evSorted[0].date.slice(0, 4), y1 = +lastDate.slice(0, 4);
+  const t0 = new Date(y0 + "-01-01").getTime(), t1 = new Date((y1 + 1) + "-01-01").getTime();
+  /* по висоті: угорі легенда, унизу великі числа років, між ними лінія */
+  const padL = 6, padR = sm ? 40 : 26, fs = Math.round(Math.min(60, Math.max(40, (W - padL - padR) / (y1 - y0 + 1) * .32)));
+  const top = head + (sm ? 32 : 36), base = H - 44, yt = base - fs * .74, bottom = yt - 30;
   const X = d => padL + (new Date(d).getTime() - t0) / (t1 - t0) * (W - padL - padR);
   /* плавний шлях угору: точки лежать на кривій, близькі за датою розсунуті */
-  const Y = x => { const p = x / W; return bottom - Math.pow(p, 1.15) * (bottom - top) * .9 + Math.sin(p * Math.PI * 2.4) * (H * .045); };
+  const Y = x => { const p = x / W; return bottom - Math.pow(p, 1.15) * (bottom - top) * .92 + Math.sin(p * Math.PI * 2.4) * (bottom - top) * .05; };
   const dates = evSorted.map(e => e.date); if (up) dates.push(upDate);
   const xs = dates.map(X);
   for (let i = 1; i < xs.length; i++) xs[i] = Math.max(xs[i], xs[i - 1] + gap);
   const maxX = W - padR - 6;
   for (let i = xs.length - 1; i >= 0; i--) xs[i] = Math.min(xs[i], i === xs.length - 1 ? maxX : xs[i + 1] - gap);
-  const pts = evSorted.map((e, i) => ({ x: xs[i], y: Y(xs[i]), e }));
-  const fut = up ? { x: xs.at(-1), y: Y(xs.at(-1)), e: { show: up.meta[0][1].split(",")[0], title: up.tag, kind: "conf", badge: T("Незабаром", "Coming up"), en: { title: up.en.tag } }, future: true } : null;
-  const lastX = pts.at(-1).x;
-  let d = "";
-  for (let x = 0; x <= lastX; x += 6) d += (x ? " L" : "M") + x.toFixed(1) + "," + Y(x).toFixed(1);
-  d += ` L${lastX.toFixed(1)},${Y(lastX).toFixed(1)}`;
-  let dF = "";
-  if (fut) { for (let x = lastX; x <= fut.x; x += 6) dF += (dF ? " L" : "M") + x.toFixed(1) + "," + Y(x).toFixed(1); dF += ` L${fut.x.toFixed(1)},${fut.y.toFixed(1)}`; }
-  const endX = fut ? fut.x : lastX, area = `${d}${fut ? " " + dF.replace(/^M/, "L") : ""} L${endX},${H - 22} L0,${H - 22} Z`;
+  const pts = evSorted.map((e, i) => ({ x: xs[i], y: Y(xs[i]), yr: e.date.slice(0, 4), e }));
+  const fut = up ? { x: xs.at(-1), y: Y(xs.at(-1)), yr: upDate.slice(0, 4), e: { show: up.meta[0][1].split(",")[0], title: up.tag, kind: "conf", badge: T("Незабаром", "Coming up"), en: { title: up.en.tag } } } : null;
+  /* лінія з відрізків по 6 px; її довжину для появи рахуємо тут же, щоб не питати браузер */
+  const seg = (a, b) => { const p = []; for (let x = a; x < b; x += 6) p.push([x, Y(x)]); p.push([b, Y(b)]); return p; };
+  const dOf = p => "M" + p.map(q => q[0].toFixed(1) + "," + q[1].toFixed(1)).join(" L");
+  const lastX = pts.at(-1).x, P = seg(0, lastX), endX = fut ? fut.x : lastX;
+  const d = dOf(P), dF = fut ? dOf(seg(lastX, fut.x)) : "", run = d + (fut ? " L" + dF.slice(1) : "");
+  const len = Math.ceil(P.reduce((s, q, i) => i ? s + Math.hypot(q[0] - P[i - 1][0], q[1] - P[i - 1][1]) : 0, 0)) + 2;
+  /* роки: велике бліде число й під ним скільки того року було подій */
   const perYear = {};
   evSorted.forEach(e => { const y = e.date.slice(0, 4); perYear[y] = (perYear[y] || 0) + 1; });
   let years = "";
-  const y1 = +lastDate.slice(0, 4);
-  for (let y = +evSorted[0].date.slice(0, 4); y <= y1; y++) {
-    const x = X(y + "-01-01"), c = perYear[y] || 0, x2 = y === y1 ? W : X((y + 1) + "-01-01");
-    years += `${y % 2 ? `<rect class="yr-band" x="${x}" y="0" width="${x2 - x}" height="${H - 22}"/>` : ""}<line class="yr-line" x1="${x}" x2="${x}" y1="0" y2="${H - 22}"/><text class="yr" x="${x + 6}" y="${H - 4}">${y}${c ? `<tspan class="yr-n" dx="6">${c} ${EN ? pl(c, "event", "events") : plural(c, "подія", "події", "подій")}</tspan>` : ""}</text>`;
+  for (let y = y0; y <= y1; y++) {
+    const x = X(y + "-01-01"), c = perYear[y] || 0, t = ` style="--t:${(x / W).toFixed(3)}"`;
+    years += (y > y0 ? `<line class="yr-line" x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${(Y(x) + 8).toFixed(1)}" y2="${H - 18}"${t}/>` : "") +
+      `<text class="yr" data-y="${y}" x="${(x + 8).toFixed(1)}" y="${base}"${t}>${y}</text>` +
+      (c ? `<text class="yr-n" data-y="${y}" x="${(x + 11).toFixed(1)}" y="${H - 22}"${t}>${c} ${EN ? pl(c, "event", "events") : plural(c, "подія", "події", "подій")}</text>` : "");
   }
+  /* градієнти: лінія, нитки років, числа років, ореоли точок, хвіст комети */
+  const stops = a => a.map(([o, c, op = 1]) => `<stop offset="${o}" stop-color="${c}" stop-opacity="${op}"/>`).join("");
+  const lg = (id, x1, y1, x2, y2, a) => `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">${stops(a)}</linearGradient>`;
+  const rg = (id, a) => `<radialGradient id="${id}">${stops(a)}</radialGradient>`;
+  const comet = cometMQ.matches && !reduce;
+  const defs = "<defs>" + lg("pLine", 0, 0, endX.toFixed(1), 0, [[0, "#4A64F2", 0], [.07, "#5570F6"], [.42, "#9271F0"], [.74, "#E2B44F"], [1, "#F7E2A6"]]) +
+    lg("pSpillG", 0, 0, endX.toFixed(1), 0, [[0, "#4A64F2", 0], [.15, "#5068F4"], [.5, "#8C6CF0"], [.78, "#C77FCB"], [.92, "#EBA772", .7], [1, "#F2B36A", 0]]) + lg("pTick", 0, top, 0, H - 18, [[0, "#fff", .2], [1, "#fff", .03]]) +
+    lg("pYr", 0, yt.toFixed(1), 0, base, [[0, "#B8C5FF", .17], [1, "#B8C5FF", .03]]) + lg("pYrOn", 0, yt.toFixed(1), 0, base, [[0, "#F4D88F", .7], [1, "#F4D88F", .15]]) +
+    Object.entries(KDOT).map(([k, c]) => rg("pH" + k, [[0, c, .6], [1, c, 0]])).join("") + rg("pHstar", [[0, "#F4D88F", .7], [.45, "#F4D88F", .2], [1, "#F4D88F", 0]]) +
+    `<filter id="pBlur" filterUnits="userSpaceOnUse" x="-20" y="0" width="${W + 40}" height="${H}"><feGaussianBlur stdDeviation="5"/></filter>` +
+    `<filter id="pSpill" filterUnits="userSpaceOnUse" x="-60" y="0" width="${W + 120}" height="${H}"><feGaussianBlur stdDeviation="16"/></filter>` +
+    (comet ? lg("pTail", -64, 0, 0, 0, [[0, "#F4D88F", 0], [1, "#FFF4D6", .95]]) + rg("pHead", [[0, "#FFF4D6", .9], [1, "#FFF4D6", 0]]) + `<path id="pRun" d="${run}"/>` : "") + "</defs>";
+  /* комета раз на 12 секунд пролітає від першої події до зірки, і зірка спалахує */
+  const cometG = comet ? `<g pointer-events="none" opacity="0"><path d="M-64,0H0" stroke="url(#pTail)" stroke-width="2.2" stroke-linecap="round"/><circle r="10" fill="url(#pHead)"/><circle r="2" fill="#FFF8E6"/><animateMotion dur="12s" begin="3.6s" repeatCount="indefinite" rotate="auto" calcMode="spline" keyTimes="0;.55;1" keyPoints="0;1;1" keySplines=".45 0 .35 1;0 0 1 1"><mpath href="#pRun"/></animateMotion><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.05;.5;.56;1" dur="12s" begin="3.6s" repeatCount="indefinite"/></g>` : "";
+  const flare = comet ? `<animate attributeName="r" values="34;34;46;34;34" keyTimes="0;.53;.57;.68;1" dur="12s" begin="3.6s" repeatCount="indefinite"/>` : "";
   /* номери конференцій пам’яті Кнорозова над їхніми точками */
   const romanAt = {}; DATA.knorozov.forEach(k => { if (k.ev) romanAt[k.ev] = k.n; });
-  const star = (x, y, r) => `M${x},${y - r}Q${x + r * .16},${y - r * .16} ${x + r},${y}Q${x + r * .16},${y + r * .16} ${x},${y + r}Q${x - r * .16},${y + r * .16} ${x - r},${y}Q${x - r * .16},${y - r * .16} ${x},${y - r}Z`;
+  const at = p => `cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}"`, tt = p => ` style="--t:${(p.x / W).toFixed(3)}"`;
+  const roman = (p, r, dy) => `<text class="roman-l" aria-hidden="true" x="${p.x.toFixed(1)}" y="${(p.y - dy).toFixed(1)}"${tt(p)}>${r}</text>`;
   svg.style.width = W + "px";
+  svg.style.setProperty("--yr", fs + "px");
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-  svg.innerHTML = `<defs><linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#8E7A4A"/><stop offset=".55" stop-color="#E2B44F"/><stop offset="1" stop-color="#F7E2A6"/></linearGradient><linearGradient id="pathArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2B44F" stop-opacity=".22"/><stop offset="1" stop-color="#E2B44F" stop-opacity="0"/></linearGradient><radialGradient id="starGlow"><stop offset="0" stop-color="#F4D88F" stop-opacity=".55"/><stop offset="1" stop-color="#F4D88F" stop-opacity="0"/></radialGradient></defs>${years}
-    <path class="area" d="${area}"/><path class="glow" d="${d}"/><path class="trail" d="${d}"/>${fut ? `<path class="future" d="${dF}"/>` : ""}` +
-    pts.map((p, i) => `${romanAt[p.e.date] ? `<text class="roman-l" aria-hidden="true" x="${p.x}" y="${p.y - 16}">${romanAt[p.e.date]}</text>` : ""}<a class="node ${p.e.kind}" href="${evHref(p.e)}" data-i="${i}" style="--t:${(p.x / W).toFixed(3)}" aria-label="${esc(D(p.e.show) + ": " + L(p.e, "title"))}">
-      <circle class="hit" cx="${p.x}" cy="${p.y}" r="${sm ? 18 : 15}"/><circle class="dot" cx="${p.x}" cy="${p.y}" r="${p.e.kind === "conf" ? 7.5 : 6}"/></a>`).join("") +
-    (fut ? `<a class="node star-node" href="#next" data-i="${pts.length}" style="--t:${(fut.x / W).toFixed(3)}" aria-label="${esc(D(fut.e.show) + ": " + L(fut.e, "title"))}"><circle class="now" cx="${fut.x}" cy="${fut.y}" r="16"/><circle cx="${fut.x}" cy="${fut.y}" r="26" fill="url(#starGlow)"/><circle class="hit" cx="${fut.x}" cy="${fut.y}" r="22"/><path class="star" d="${star(fut.x, fut.y, 13)}"/></a><text class="roman-l" aria-hidden="true" x="${fut.x}" y="${fut.y - 22}">${DATA.knorozov[0].n}</text>` : "");
-  const len = Math.ceil(svg.querySelector(".trail").getTotalLength());
-  $$(".trail,.glow", svg).forEach(p => { p.style.strokeDasharray = len; p.style.setProperty("--len", len); if (!animate) p.style.strokeDashoffset = 0; });
-  if (animate && !reduce) { $$(".trail,.glow", svg).forEach(p => p.style.strokeDashoffset = len); document.body.classList.add("drawing"); }
+  svg.innerHTML = defs + years + `<path class="under" d="${run}" filter="url(#pSpill)" transform="translate(0 26)"/><path class="glow" d="${d}" filter="url(#pBlur)"/><path class="trail" d="${d}"/>${fut ? `<path class="future" d="${dF}"/>` : ""}${cometG}<line class="guide" x1="0" x2="0" y1="0" y2="${(yt - 8).toFixed(1)}"/>` +
+    pts.map((p, i) => { const k = p.e.kind, c = k === "conf";
+      return (romanAt[p.e.date] ? roman(p, romanAt[p.e.date], 18) : "") + `<a class="node ${k}" href="${evHref(p.e)}" data-i="${i}"${tt(p)} aria-label="${esc(D(p.e.show) + ": " + L(p.e, "title"))}">` +
+        `<circle class="halo" ${at(p)} r="${c ? 22 : 15}" fill="url(#pH${k})"/>${c ? `<circle class="ring" ${at(p)} r="11"/>` : ""}<circle class="hit" ${at(p)} r="${sm ? 18 : 15}"/><circle class="dot" ${at(p)} r="${c ? 6.5 : 5}"/></a>`; }).join("") +
+    (fut ? `<a class="node star-node" href="#next" data-i="${pts.length}"${tt(fut)} aria-label="${esc(D(fut.e.show) + ": " + L(fut.e, "title"))}"><circle class="halo" ${at(fut)} r="34" fill="url(#pHstar)">${flare}</circle><circle class="now" ${at(fut)} r="15"/><circle class="hit" ${at(fut)} r="22"/><path class="star" d="${STAR(+fut.x.toFixed(1), +fut.y.toFixed(1), 13)}"/></a>` + roman(fut, DATA.knorozov[0].n, 24) : "");
+  $$(".trail,.glow", svg).forEach(p => { p.style.strokeDasharray = len; p.style.setProperty("--len", len); });
   pathPts = fut ? [...pts, fut] : pts;
   scroller.classList.toggle("scrolls", W > W0);
   if (W > W0 && !scroller.dataset.done) { scroller.scrollLeft = W; scroller.dataset.done = 1; }
 }
-let pathPts = [];
-const tip = $("#tip");
+const tip = $("#tip"), pSvg = $("#pathSvg");
+let tipTouch = false, armed = null, warm = 0;
+const pathOff = () => $$(".on", pSvg).forEach(n => n.classList.remove("on"));
+/* підказка: мініатюра, дата, назва й вид події. Від точки до її року падає тонка нитка, а число року світлішає */
 function showTip(node) {
-  const p = pathPts[+node.dataset.i], wrap = $("#pathWrap");
-  $$("#pathSvg .node.on").forEach(n => n.classList.remove("on")); node.classList.add("on");
-  tip.innerHTML = `<time>${D(p.e.show)}</time><b>${esc(L(p.e, "title"))}</b><span class="k-${p.e.kind}">${KIND(p.e)}</span>`;
-  const w = tip.offsetWidth, x = Math.max(w / 2 + 4, Math.min(wrap.clientWidth - w / 2 - 4, p.x - $("#pathScroll").scrollLeft));
-  tip.style.left = x + "px"; tip.style.top = p.y + "px"; tip.classList.add("show");
+  const p = pathPts[+node.dataset.i], e = p.e, wrap = $("#pathWrap"), sx = $("#pathScroll").scrollLeft, g = $(".guide", pSvg);
+  pathOff(); node.classList.add("on");
+  $$(`[data-y="${p.yr}"]`, pSvg).forEach(n => n.classList.add("on"));
+  g.setAttribute("x1", p.x); g.setAttribute("x2", p.x); g.setAttribute("y1", p.y + 12); g.classList.add("on");
+  tip.innerHTML = (e.img ? `<img src="${THUMB(e.img)}" alt="" width="360" height="270">` : `<i><svg viewBox="-12 -12 24 24"><path d="${STAR(0, 0, 11)}"/></svg></i>`) +
+    `<div><time>${D(e.show)}</time><b>${esc(L(e, "title"))}</b><span class="h-${KHUE[e.kind]}">${esc(KIND(e))}</span>${tipTouch ? `<small>${T("Торкніться ще раз, щоб відкрити", "Tap again to open")}</small>` : ""}</div>`;
+  const w = tip.offsetWidth, x = Math.max(w / 2 + 4, Math.min(wrap.clientWidth - w / 2 - 4, p.x - sx));
+  tip.style.left = x + "px"; tip.style.top = p.y + "px";
+  tip.style.setProperty("--ax", Math.round(Math.max(22, Math.min(w - 22, p.x - sx - x + w / 2))) + "px");
+  tip.classList.add("show");
 }
-function hideTip() { tip.classList.remove("show"); $$("#pathSvg .node.on").forEach(n => n.classList.remove("on")); }
-$("#pathSvg").addEventListener("pointerover", e => { const n = e.target.closest(".node"); if (n) showTip(n); });
-$("#pathSvg").addEventListener("pointerout", e => { if (!e.relatedTarget || !e.relatedTarget.closest?.(".node")) hideTip(); });
-$("#pathSvg").addEventListener("focusin", e => { const n = e.target.closest(".node"); if (n) showTip(n); });
-$("#pathSvg").addEventListener("focusout", hideTip);
-$("#pathScroll").addEventListener("scroll", hideTip, { passive: true });
-/* на сенсорному екрані перший дотик показує підказку, другий відкриває допис */
-$("#pathSvg").addEventListener("click", e => { const n = e.target.closest(".node"); if (n && matchMedia("(hover: none)").matches && !n.classList.contains("on")) { e.preventDefault(); showTip(n); } });
-$("#pathKey").innerHTML = Object.entries(EN ? DATA.kindsPluralEn : DATA.kindsPlural).map(([k, t]) => `<li class="${k} h-${KHUE[k]}">${t}</li>`).join("");
-drawPath(true);
+function hideTip() { tip.classList.remove("show"); pathOff(); }
+pSvg.addEventListener("pointerover", e => { const n = e.pointerType !== "touch" && e.target.closest(".node"); if (n && !n.classList.contains("on")) showTip(n); });
+pSvg.addEventListener("pointerout", e => { if (e.pointerType !== "touch" && !e.relatedTarget?.closest?.(".node")) hideTip(); });
+pSvg.addEventListener("focusin", e => { const n = e.target.closest(".node"); if (n) showTip(n); });
+pSvg.addEventListener("focusout", hideTip);
+/* на сенсорному екрані перший дотик показує підказку, другий відкриває подію; дотик повз лінію ховає підказку */
+pSvg.addEventListener("pointerdown", e => { tipTouch = e.pointerType === "touch"; armed = tipTouch && $(".node.on", pSvg); });
+pSvg.addEventListener("click", e => { const n = e.target.closest(".node"); if (n && tipTouch && e.detail && n !== armed) { e.preventDefault(); showTip(n); } });
+document.addEventListener("pointerdown", e => { if (e.pointerType === "touch" && !e.target.closest?.("#pathSvg")) hideTip(); }, { passive: true });
+/* коли лінію гортають, підказка ховається, а напис «гортайте» зникає після першого гортання */
+$("#pathScroll").addEventListener("scroll", e => { hideTip(); const s = e.currentTarget; if (s.scrollWidth - s.clientWidth - s.scrollLeft > 40) $("#pathWrap").classList.add("swiped"); }, { passive: true });
+/* мініатюри для підказок підтягуються, щойно миша підходить до лінії */
+$("#pathWrap").addEventListener("pointerenter", e => { if (e.pointerType === "mouse" && !warm++) evSorted.forEach(x => { if (x.img) new Image().src = THUMB(x.img); }); });
+/* легенда: вид події й скільки таких подій */
+const kindN = {}; DATA.events.forEach(e => kindN[e.kind] = (kindN[e.kind] || 0) + 1);
+$("#pathKey").innerHTML = Object.entries(EN ? DATA.kindsPluralEn : DATA.kindsPlural).filter(([k]) => kindN[k]).map(([k, t]) => `<li class="${k} h-${KHUE[k]}">${t} <b>${kindN[k]}</b></li>`).join("");
+/* лінія малюється, коли вперше з’являється на екрані; поки її не видно, комета стоїть */
+if (!reduce && "IntersectionObserver" in window) $("#pathWrap").classList.add("pre");
+if ("IntersectionObserver" in window) new IntersectionObserver(([en]) => {
+  const w = $("#pathWrap");
+  if (en.isIntersecting && w.classList.contains("pre")) { w.classList.replace("pre", "drawing"); setTimeout(() => w.classList.remove("drawing"), 7000); }
+  w.classList.toggle("off", !en.isIntersecting);
+  if (pSvg.pauseAnimations) en.isIntersecting ? pSvg.unpauseAnimations() : pSvg.pauseAnimations();
+}, { threshold: .3 }).observe($("#pathWrap"));
 /* ліхтар у першому екрані ходить за курсором; на сенсорних екранах і без анімацій його немає */
 if (!reduce && matchMedia("(hover: hover) and (pointer: fine)").matches) {
   const hero = $("#hero"), lantern = $(".sky .lantern"); let raf = 0, x = 0, y = 0;
   hero.addEventListener("pointermove", e => { x = e.clientX; y = e.clientY; if (!raf) raf = requestAnimationFrame(() => { raf = 0; const r = hero.getBoundingClientRect(); lantern.style.transform = `translate3d(${x - r.left}px,${y - r.top}px,0)`; lantern.style.opacity = 1; }); });
   hero.addEventListener("pointerleave", () => { lantern.style.opacity = 0; });
 }
-let rT; new ResizeObserver(() => { clearTimeout(rT); rT = setTimeout(() => { document.body.classList.remove("drawing"); drawPath(false); }, 120); }).observe($("#pathWrap"));
+/* уперше лінія малюється тут, коли розміри вже пораховані: так браузерові не треба рахувати сторінку посеред скрипту.
+   Далі перемальовуємо, лише коли справді змінився розмір лінії чи легенди */
+let rT; const pathRO = new ResizeObserver(() => { if (!pathSize) return drawPath(); clearTimeout(rT); rT = setTimeout(() => { const w = $("#pathWrap"); if (w.clientWidth + "x" + w.clientHeight + "x" + $(".path-top", w).offsetHeight === pathSize) return; hideTip(); drawPath(); }, 120); });
+pathRO.observe($("#pathWrap")); pathRO.observe($(".path-top"));
 
 /* формати */
 $("#fmtGrid").innerHTML = DATA.formats.map(f => `<article class="fmt h-${f.hue || "ultra"}"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${f.icon}"/></svg></div><h3>${L(f, "title")}</h3><p>${L(f, "text")}</p>${f.ex ? `<p class="ex"><b>${T("Приклад:", "Example:")}</b> ${L(f, "ex")}</p>` : ""}</article>`).join("");
