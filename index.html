@@ -72,7 +72,8 @@ p{text-wrap:pretty}
 .nav{display:flex;gap:4px}
 .nav a{padding:9px 15px;border-radius:999px;font-size:15.5px;font-weight:500;text-decoration:none;opacity:.82;transition:opacity .2s,background .2s;white-space:nowrap}
 .nav a:hover,.nav a[aria-current="true"]{opacity:1;background:rgba(127,140,180,.16)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 26px;border-radius:999px;border:1.5px solid transparent;font-weight:600;font-size:16px;text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .2s;white-space:nowrap}
+.nav .nav-cta{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 26px;border-radius:999px;border:1.5px solid transparent;font-weight:600;font-size:16px;text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .2s;white-space:nowrap;text-wrap:balance}
 .btn:active{transform:scale(.98)}
 .btn-gold{background:var(--gold);color:var(--night)}
 .btn-gold:hover{background:var(--gold2)}
@@ -151,6 +152,8 @@ p{text-wrap:pretty}
 /* ---------- анонс ---------- */
 .next{padding:56px 0 0}
 .next-card{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:40px;align-items:center;padding:44px 48px;border-radius:32px;background:linear-gradient(135deg,#FBF1D9,#F6E3B4);color:var(--night);position:relative;overflow:hidden}
+.nw{white-space:nowrap}
+.next-card small a{white-space:nowrap}
 .next-card::after{content:"";position:absolute;right:-80px;bottom:-140px;width:360px;height:360px;border-radius:50%;border:1px solid rgba(14,26,58,.12);box-shadow:0 0 0 40px rgba(14,26,58,.03)}
 .next-tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7B5A10}
 .next h2{font-size:clamp(26px,3vw,40px);line-height:1.12;margin-top:10px}
@@ -226,7 +229,7 @@ p{text-wrap:pretty}
 .gal a:hover img{transform:scale(1.045)}
 .gal a::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,16,38,0) 36%,rgba(9,16,38,.5) 62%,rgba(9,16,38,.92));z-index:1}
 .gal figcaption{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:18px 20px;text-shadow:0 1px 10px rgba(9,16,38,.55)}
-.gal time{display:block;font-size:13px;color:var(--gold2);font-weight:600;letter-spacing:.02em}
+.gal time{display:block;font-size:13px;color:var(--gold2);font-weight:600;letter-spacing:.02em;white-space:nowrap}
 .gal b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-family:var(--fd);font-weight:600;font-size:17px;line-height:1.3;margin-top:3px}
 .gal a:first-child b{font-size:clamp(20px,2vw,26px)}
 .ev-img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 30%;border-radius:12px;display:block;background:var(--paper)}
@@ -241,7 +244,7 @@ p{text-wrap:pretty}
 .evp-back:hover{background:var(--paper)}
 .evp-back svg{width:22px;height:22px}
 .evp-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start;padding-top:48px;padding-bottom:80px}
-.evp-photo{position:sticky;top:96px;border-radius:24px;overflow:hidden;background:var(--paper)}
+.evp-photo{position:sticky;top:96px;border-radius:24px;overflow:hidden;background:var(--paper);box-shadow:0 0 0 1px var(--line)}
 .evp-photo img{width:100%;max-height:78vh;object-fit:contain;display:block;background:var(--night)}
 .evp-photo.crop img{aspect-ratio:1/1;max-height:none;object-fit:cover}
 .evp-kind{display:inline-block;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px}
@@ -279,7 +282,7 @@ body.evp-open{overflow:hidden}
 .seals .lg img{width:100%;height:100%;object-fit:cover;display:block}
 .seals .lg i{font-style:normal;font-family:var(--fd);font-weight:600;font-size:17px;letter-spacing:.02em;color:#fff}
 .seals .lg.t-navy{background:var(--night)}.seals .lg.t-ultra{background:var(--ultra)}.seals .lg.t-wine{background:var(--wine)}.seals .lg.t-gold{background:var(--gold)}.seals .lg.t-gold i{color:var(--night)}
-.seals b{display:block;font-family:var(--fd);font-weight:600;font-size:19px;line-height:1.3}
+.seals b{display:block;font-family:var(--fd);font-weight:600;font-size:19px;line-height:1.3;text-wrap:balance}
 .seals span{display:block;color:var(--muted);font-size:15px;margin-top:6px;line-height:1.45}
 
 /* заявка */
@@ -300,6 +303,8 @@ body.evp-open{overflow:hidden}
 .f label{display:block;font-weight:600;font-size:15px;margin-bottom:7px}
 .f .opt{font-weight:400;color:var(--muted)}
 .f input,.f select,.f textarea{width:100%;padding:14px 16px;border-radius:14px;border:1.5px solid #C9CFE0;background:#fff;outline:none;transition:.15s}
+.f input:not([type=checkbox]):not([type=radio]),.f select{height:56px}
+.f select{appearance:none;-webkit-appearance:none;padding-right:46px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235A6484' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center/16px 16px}
 .f input:focus,.f select:focus,.f textarea:focus{border-color:var(--ultra);box-shadow:0 0 0 4px rgba(47,75,218,.14)}
 .f textarea{min-height:110px;resize:vertical}
 .f .hint{font-size:14px;color:var(--muted);margin-top:6px}
@@ -347,6 +352,8 @@ body.evp-open{overflow:hidden}
 .foot h3{color:#fff;font-family:var(--ft);font-size:15px;font-weight:600;margin-bottom:12px}
 .foot ul{list-style:none;display:grid;gap:8px;font-size:15.5px}
 .foot a{text-decoration:none}.foot a:hover{color:#fff}
+.foot .foot-lang{color:#fff;white-space:nowrap;text-decoration:underline;text-decoration-color:rgba(255,255,255,.4);text-underline-offset:3px}
+.foot .foot-lang:hover{text-decoration-color:#fff}
 .foot-bottom{margin-top:48px;font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .mobile-cta{display:none}
 
@@ -360,6 +367,8 @@ body.evp-open{overflow:hidden}
   .menu-open .nav{display:flex}
   .menu-open .top{background:#fff;color:var(--ink)}
   .nav a{padding:14px 12px;font-size:18px}
+  .nav .nav-cta{display:flex;justify-content:center;margin-top:12px;padding:15px 20px;background:var(--gold);color:var(--night);opacity:1;font-weight:600}
+  .nav .nav-cta:hover,.nav .nav-cta[aria-current="true"]{background:var(--gold2)}
   .burger{display:block}
   .top-act{margin-left:auto}
 }
@@ -391,7 +400,11 @@ body.evp-open{overflow:hidden}
   .wrap{padding:0 20px}
   .top-in{gap:12px}
   .top-act{gap:6px}
-  .lang{height:40px;padding:0 12px}
+  .lang{height:40px;padding:0 12px;position:relative}
+  .lang::after{content:"";position:absolute;inset:-4px -3px}
+  .chip{padding:8px 14px;font-size:14.5px}
+  .chip span{margin-left:6px}
+  .evp h1{font-size:26px;line-height:1.14}
   .sec{padding:64px 0}
   .head{margin-bottom:32px}
   .head p{font-size:16.5px}
@@ -421,7 +434,7 @@ body.evp-open{overflow:hidden}
   .gal a:nth-child(n+6){display:none}
   .gal a{border-radius:16px}
   .gal figcaption{padding:12px 14px}
-  .gal a::after{background:linear-gradient(180deg,rgba(9,16,38,0) 18%,rgba(9,16,38,.62) 50%,rgba(9,16,38,.94))}
+  .gal a::after{background:linear-gradient(180deg,rgba(9,16,38,0) 12%,rgba(9,16,38,.72) 46%,rgba(9,16,38,.95))}
   .gal b{font-size:15px;-webkit-line-clamp:3}
   .ev .body{grid-column:1/-1}
   .ev .kind{grid-column:2;grid-row:1}
@@ -462,6 +475,7 @@ body.evp-open{overflow:hidden}
       <a href="#about" data-en="About us">Про нас</a>
       <a href="#partners" data-en="Partners">Партнери</a>
       <a href="#faq" data-en="FAQ">Запитання</a>
+      <a class="nav-cta" href="#apply" data-en="Get involved">Подати заявку</a>
     </nav>
     <div class="top-act">
       <a class="lang" href="/en" hreflang="en" lang="en" data-en-href="/" data-en-hreflang="uk" data-en-lang="uk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 2.7 15.4 0 18M12 3c-2.7 2.6-2.7 15.4 0 18"/></svg><span data-en="UA">EN</span><span class="vh" data-en=", українська версія">, English version</span></a>
@@ -506,7 +520,7 @@ body.evp-open{overflow:hidden}
   <div class="wrap">
     <div class="head">
       <h2 data-en="What we do">Що ми робимо</h2>
-      <p data-en="Research is at the heart of what we do: studies, abstracts, talks and publications. You can come to a single lecture as a listener, or work your way up to chairing a session at an international conference.">У центрі — наука: дослідження, тези, виступи й публікації. Можна прийти слухачем на одну лекцію, а можна вирости до модератора секції на міжнародній конференції.</p>
+      <p data-en="Research is at the heart of what we do: studies, abstracts, talks and publications. You can simply attend a single lecture, or work your way up to chairing a session at an international conference.">У центрі — наука: дослідження, тези, виступи й публікації. Можна прийти слухачем на одну лекцію, а можна вирости до модератора секції на міжнародній конференції.</p>
     </div>
     <div class="fmt-grid" id="fmtGrid"></div>
   </div>
@@ -527,7 +541,7 @@ body.evp-open{overflow:hidden}
     <div class="knor dark">
       <div class="knor-grid">
         <div>
-          <h2 data-en="The Yuri Knorozov Memorial Conference">Конференція пам’яті Юрія Кнорозова</h2>
+          <h2 data-en="Conference in Memory of Yuri Knorozov">Конференція пам’яті Юрія Кнорозова</h2>
           <p class="lead" data-en="We have held it every year since 2022. It brings together researchers, lecturers and students from Ukraine, Europe and Latin America to discuss Ukraine’s relations with the region, history and public diplomacy.">Проводимо її щороку з 2022-го. Збираємо дослідників, викладачів і студентів з України, Європи та Латинської Америки, щоб говорити про відносини України з країнами регіону, історію та публічну дипломатію.</p>
           <p class="quote" data-en="Yuri Knorozov was a Ukrainian-born scholar who deciphered the Maya script. We launched the conference to mark the centenary of his birth.">Юрій Кнорозов — український учений, який дешифрував писемність мая. Конференцію ми започаткували до 100-річчя від дня його народження.</p>
         </div>
@@ -598,7 +612,7 @@ body.evp-open{overflow:hidden}
           </div>
           <div data-for="event">
             <div class="row">
-              <div class="f"><label for="fUni" data-en="University and subject">Університет і спеціальність</label><input type="text" id="fUni" name="uni" placeholder="КНУ, історія" data-en-placeholder="University, subject"></div>
+              <div class="f"><label for="fUni" data-en="University and subject">Університет і спеціальність</label><input type="text" id="fUni" name="uni" placeholder="КНУ, історія" data-en-placeholder="e.g. KNU, history"></div>
               <div class="f"><label for="fYear" data-en="Year of study">Рік навчання</label><select id="fYear" name="year"><option value="" data-en="Choose">Обери</option><option value="1 курс" data-en="1st year">1 курс</option><option value="2 курс" data-en="2nd year">2 курс</option><option value="3 курс" data-en="3rd year">3 курс</option><option value="4 курс" data-en="4th year">4 курс</option><option value="Магістратура" data-en="Master’s">Магістратура</option><option value="Аспірантура" data-en="PhD">Аспірантура</option><option value="Школа або ліцей" data-en="Secondary school">Школа або ліцей</option><option value="Уже не навчаюся" data-en="No longer studying">Уже не навчаюся</option></select></div>
             </div>
             <div class="f"><label for="fEvent" data-en="What are you interested in?">Що цікавить</label><select id="fEvent" name="event"></select></div>
@@ -611,7 +625,7 @@ body.evp-open{overflow:hidden}
           </div>
           <div class="f"><label for="fMsg"><span id="msgLabel" data-en="A few words about yourself">Кілька слів про себе</span> <span class="opt" data-en="(optional)">(необов’язково)</span></label><textarea id="fMsg" name="message" maxlength="1500"></textarea><div class="hint" id="msgHint"></div></div>
           <label class="hp" aria-hidden="true"><span data-en="Leave this field empty">Не заповнюй це поле</span><input type="text" name="website" tabindex="-1" autocomplete="off"></label>
-          <label class="agree"><input type="checkbox" name="agree" id="fAgree" required><span data-en="I agree that the Path of Science team may use these details to reply to my application. We do not share them with anyone, except on guest lists given to the organisers of closed meetings.">Погоджуюся, що команда Path of Science використає ці дані, щоб відповісти на заявку. Ми нікому їх не передаємо, крім списку гостей для організаторів закритих зустрічей.</span></label>
+          <label class="agree"><input type="checkbox" name="agree" id="fAgree" required><span data-en="I agree that the Path of Science team may use these details to reply to my application. We do not share them with anyone, except on guest lists given to the organisers of invitation-only meetings.">Погоджуюся, що команда Path of Science використає ці дані, щоб відповісти на заявку. Ми нікому їх не передаємо, крім списку гостей для організаторів закритих зустрічей.</span></label>
           <div class="f" id="agreeErr" style="margin-top:-14px"><div class="err" data-en="We can’t keep your application without your consent.">Без згоди ми не маємо права зберегти заявку.</div></div>
           <div class="form-foot">
             <button class="btn btn-ultra" type="submit" id="submitBtn" data-en="Send application">Надіслати заявку</button>
@@ -623,7 +637,7 @@ body.evp-open{overflow:hidden}
       <aside class="side">
         <div class="side-card">
           <h3 data-en="What happens next">Що буде далі</h3>
-          <ol><li data-en="Your application goes to our coordinators.">Заявка потрапляє до координаторів.</li><li data-en="We write to you when registration opens for an event you are interested in.">Ми пишемо тобі, коли відкривається реєстрація на подію, що тебе цікавить.</li><li data-en="If places are limited, we select participants and let you know the outcome.">Якщо місць мало, відбираємо учасників і пишемо про результат.</li></ol>
+          <ol><li data-en="Your application goes to our coordinators.">Заявка потрапляє до координаторів.</li><li data-en="We will write to you when registration opens for an event you are interested in.">Ми пишемо тобі, коли відкривається реєстрація на подію, що тебе цікавить.</li><li data-en="If places are limited, we select participants and let you know the outcome.">Якщо місць мало, відбираємо учасників і пишемо про результат.</li></ol>
         </div>
         <div class="side-card">
           <h3 data-en="Prefer to message us?">Простіше написати?</h3>
@@ -653,7 +667,7 @@ body.evp-open{overflow:hidden}
       <div><h3 data-en="On this site">На сайті</h3><ul><li><a href="#formats" data-en="What we do">Що ми робимо</a></li><li><a href="#knorozov" data-en="Conferences">Конференції</a></li><li><a href="#events" data-en="Events">Події</a></li><li><a href="#about" data-en="About us">Про нас</a></li><li><a href="#partners" data-en="Partners">Партнери</a></li><li><a href="#apply" data-en="Get involved">Подати заявку</a></li></ul></div>
       <div><h3 data-en="Contact">Контакти</h3><ul><li><a href="https://www.instagram.com/path_of_science/" target="_blank" rel="noopener">Instagram: @path_of_science</a></li><li><a href="https://linktr.ee/science_woc" target="_blank" rel="noopener" data-en="Linktree with registration links">Linktree з реєстраціями</a></li><li><a href="https://ig.me/m/path_of_science" target="_blank" rel="noopener" data-en="Message us on Instagram">Написати в Direct</a></li></ul></div>
     </div>
-    <div class="foot-bottom"><span>© <span id="yr"></span> Path of Science</span><span><span data-en="Research, conferences, publications">Дослідження, конференції, публікації</span> · <a href="/en" hreflang="en" lang="en" data-en-href="/" data-en-hreflang="uk" data-en-lang="uk" data-en="Українська версія">English version</a></span></div>
+    <div class="foot-bottom"><span>© <span id="yr"></span> Path of Science</span><span data-en="Research, conferences, publications">Дослідження, конференції, публікації</span><a class="foot-lang" href="/en" hreflang="en" lang="en" data-en-href="/" data-en-hreflang="uk" data-en-lang="uk" data-en="Українська версія">English version</a></div>
   </div>
 </footer>
 
@@ -679,7 +693,7 @@ const DATA = {
       text:"П’ята, ювілейна конференція кнорозовської серії. Говоритимемо про академічну співпрацю та дипломатію знань між Україною й Латинською Америкою. Ключова панель: «Українські студії в Латинській Америці: досвід, виклики та перспективи».",
       meta:[["Коли","18–19 грудня 2026, відкриття 18 грудня о 16:00"],["Де","Київ і онлайн"],["Реєстрація","доповідачі й слухачі, до 15 грудня"],["Збірник","матеріали до 31 грудня, за бажанням"]],
       cta:"Зареєструватися", heroCta:"Реєстрація на конференцію 18–19 грудня", formNote:"На конференцію 18–19 грудня реєстрація окрема, до 15 грудня.", url:"https://forms.gle/d27a11WjNejwUasb8", post:"p/DgpSnXzDSXQ",
-      en:{ tag:"5th International Conference in Memory of Yuri Knorozov", title:"Ukraine – Latin America: Ukrainian Studies and Knowledge Diplomacy", short:"5th Knorozov conference, 18–19 December", text:"The fifth, anniversary edition of the Knorozov conference series. We will discuss academic cooperation and knowledge diplomacy between Ukraine and Latin America. Key panel: ‘Ukrainian Studies in Latin America: Experiences, Challenges and Prospects’.", meta:[["When","18–19 December 2026, opening at 16:00 Kyiv time on 18 December"],["Where","Kyiv and online"],["Registration","presenters and attendees, until 15 December"],["Proceedings","papers by 31 December, optional"]], cta:"Register", heroCta:"Register for the conference on 18–19 December", formNote:"The conference on 18–19 December has its own registration, open until 15 December." } }
+      en:{ tag:"5th International Conference in Memory of Yuri Knorozov", title:"Ukraine – Latin America: Ukrainian Studies and Knowledge Diplomacy", short:"5th Knorozov conference, 18–19 December", text:"The fifth conference in the Knorozov series. We will discuss academic cooperation and knowledge diplomacy between Ukraine and Latin America. Key panel: ‘Ukrainian Studies in Latin America: Experiences, Challenges and Prospects’.", meta:[["When","18–19 December 2026, opening at 16:00 Kyiv time on 18 December"],["Where","Kyiv and online"],["Registration","presenters and attendees, until 15 December"],["Proceedings","papers by 31 December, optional"]], cta:"Register", heroCta:"Register for the conference on 18–19 December", formNote:"The conference on 18–19 December has its own registration, open until 15 December." } }
   ],
 
   /* Події. Нову подію додавай зверху. kind: conf | dip | lec | course. date — РРРР-ММ-ДД. */
@@ -693,13 +707,13 @@ const DATA = {
     { date:"2026-05-13", show:"13 травня 2026", kind:"lec", badge:"Дискусія", title:"Панельна дискусія «Чи ефективна ООН сьогодні?»", text:"Разом з UDP у Червоному корпусі КНУ: історія, сучасний стан і перспективи ООН.", post:"p/DYSYpFfswG3", img:"DYSYpFfswG3", g:5, short:"«Чи ефективна ООН сьогодні?»", about:"Панельна дискусія спільно з UDP у КНУ. Учасники обговорили історію ООН, її сучасний стан і перспективи, а також найгостріші проблеми міжнародних відносин.",
       en:{ badge:"Discussion", title:"Panel discussion ‘Is the UN Effective Today?’", text:"With UDP in the Red Building of KNU: the history, current state and future of the UN.", short:"‘Is the UN Effective Today?’", about:"A panel discussion with UDP at KNU. The speakers looked at the history of the UN, where it stands today and its prospects, as well as the most pressing problems in international relations." } },
     { date:"2026-04-18", show:"18 квітня 2026", kind:"conf", title:"III Міжнародна наукова конференція «Україна та США: досвід і перспективи співпраці»", text:"Онлайн, з українськими та закордонними дослідниками.", post:"p/DVwWzRijN6x", img:"DVwWzRijN6x", about:"Третя міжнародна конференція про історію та сучасність українсько-американських відносин, до 250-річчя США. Онлайн, з українськими та закордонними дослідниками.",
-      en:{ title:"3rd international academic conference ‘Ukraine and the USA: Experience and Prospects for Cooperation’", text:"Online, with researchers from Ukraine and abroad.", about:"The third international conference on the history and present of relations between Ukraine and the United States, held for the 250th anniversary of the USA. Online, with researchers from Ukraine and abroad." } },
+      en:{ title:"3rd international academic conference ‘Ukraine and the United States: Experience and Prospects for Cooperation’", text:"Online, with researchers from Ukraine and abroad.", about:"The third international conference on the past and present of relations between Ukraine and the United States, held to mark the 250th anniversary of the United States. Online, with researchers from Ukraine and abroad." } },
     { date:"2026-03-21", show:"21 березня 2026", kind:"course", title:"Інтенсив з адвокації для молоді Ужгорода", text:"Один день про те, як молодь може впливати на рішення у своєму місті.", post:"p/DV3ohtrDOhY", img:"DV3ohtrDOhY", about:"Одноденний інтенсив для молоді Ужгорода, тих, хто працює з молоддю, і представників місцевого самоврядування: як працює адвокація, як молодь може впливати на рішення і як налагодити діалог із владою.",
-      en:{ title:"Advocacy intensive for young people in Uzhhorod", text:"A one-day course on how young people can influence decisions in their city.", about:"A one-day intensive for young people in Uzhhorod, youth workers and local government representatives: how advocacy works, how young people can influence decisions and how to build a dialogue with the authorities." } },
+      en:{ title:"Advocacy course for young people in Uzhhorod", text:"A one-day course on how young people can influence decisions in their city.", about:"A one-day course for young people in Uzhhorod, youth workers and local government representatives: how advocacy works, how young people can influence decisions and how to build a dialogue with the authorities." } },
     { date:"2026-02-07", show:"7–8 лютого 2026", kind:"course", title:"«Курс молодого політика»", text:"Два дні в Києві: як держава працює зсередини і як Україна діє на міжнародній арені. За підтримки проєкту Youth Connect for Ukraine.", post:"p/DUim9LXjDyq", img:"DUim9LXjDyq", g:7, about:"Дводенний курс у Києві. Перший день — внутрішня політика і те, як держава ухвалює рішення. Другий — зовнішня політика України, аналітика, адвокація та молодіжна дипломатія. За підтримки British Council та Youth Connect for Ukraine.",
       en:{ title:"Young Politician’s Course", text:"Two days in Kyiv on how the state works from the inside and how Ukraine acts on the international stage. Supported by Youth Connect for Ukraine.", about:"A two-day course in Kyiv. Day one covered domestic politics and how the state makes decisions; day two, Ukraine’s foreign policy, analysis, advocacy and youth diplomacy. Supported by the British Council and Youth Connect for Ukraine." } },
     { date:"2026-01-30", show:"30 січня 2026", kind:"lec", badge:"Презентація", title:"Презентація звіту Snake Island Institute «The Values Index»", text:"Про адвокацію інтересів України в США та стажування для молоді. КНУ імені Тараса Шевченка.", post:"p/DUsq-qFDDBM", img:"DUsq-qFDDBM", g:3, short:"Звіт «The Values Index»", about:"Презентація аналітичного звіту Snake Island Institute «The Values Index. Ukraine’s political and cultural alignment». Студенти, аспіранти й викладачі КНУ та інших університетів дізналися про роботу центру і стажування для молоді.",
-      en:{ badge:"Presentation", title:"Presentation of the Snake Island Institute report ‘The Values Index’", text:"On advocating for Ukraine’s interests in the US, and internships for young people. Taras Shevchenko National University of Kyiv.", short:"‘The Values Index’ report", about:"A presentation of the Snake Island Institute’s analytical report ‘The Values Index. Ukraine’s political and cultural alignment’. Students, PhD students and lecturers from KNU and other universities learned about the think tank’s work and its internships for young people." } },
+      en:{ badge:"Presentation", title:"Presentation of the Snake Island Institute report ‘The Values Index’", text:"On advocating Ukraine’s interests in the United States, and on internships for young people. Taras Shevchenko National University of Kyiv.", short:"‘The Values Index’ report", about:"A presentation of the Snake Island Institute’s analytical report ‘The Values Index. Ukraine’s political and cultural alignment’. Students, PhD students and lecturers from KNU and other universities learned about the think tank’s work and its internships for young people." } },
     { date:"2026-02-06", show:"6 лютого 2026", kind:"dip", title:"«The World Letter»: зустріч із французькою художницею Cocovan", text:"Авторка міжнародного мистецького проєкту в КНУ.", post:"p/DUQxqxxDDtg", img:"DUQxqxxDDtg", about:"Художниця Cocovan розповіла про свій проєкт «The World Letter»: люди з п’яти континентів разом пишуть лист любові до світу на одному сувої. Студенти КНУ теж долучилися до нього.",
       en:{ title:"‘The World Letter’: a meeting with the French artist Cocovan", text:"The creator of an international art project visited KNU.", about:"The artist Cocovan talked about her project ‘The World Letter’, in which people from five continents write a love letter to the world on a single scroll. KNU students took part too." } },
     { date:"2025-12-19", show:"19–20 грудня 2025", kind:"conf", title:"IV Міжнародна конференція пам’яті Юрія Кнорозова", text:"«Україна – Латинська Америка: геополітичні трансформації та нові форми взаємодії».", post:"reel/DShNUWQjKM-", img:"DShNUWQjKM-", fit:"82%", g:8, short:"IV конференція пам’яті Кнорозова", about:"Четверта кнорозовська конференція: секції, панельна дискусія та круглий стіл про геополітичні трансформації і нові форми взаємодії України з країнами Латинської Америки.",
@@ -707,33 +721,33 @@ const DATA = {
     { date:"2025-12-01", show:"1 грудня 2025", kind:"dip", title:"Телеміст UA–EC: студенти України та Еквадору", text:"Відкрита розмова між студентами двох країн. Київська локація — Головний корпус КНУ.", post:"p/DRmolF_DLIo", img:"DRmolF_DLIo", about:"Завершальна подія ініціативи UA–EC: відкрита розмова студентів України та Еквадору про спільні виклики і майбутнє співпраці. Київська локація — Головний корпус КНУ.",
       en:{ title:"UA–EC video link-up: students from Ukraine and Ecuador", text:"An open conversation between students of the two countries. In Kyiv, it took place in the Main Building of KNU.", about:"The closing event of the UA–EC initiative: an open conversation between students from Ukraine and Ecuador about shared challenges and future cooperation. The Kyiv venue was the Main Building of KNU." } },
     { date:"2025-10-09", show:"9 жовтня 2025", kind:"lec", title:"Відкрита лекція Фабріціо Віторіно про зовнішню політику Бразилії", text:"Бразильський журналіст і медіадослідник у Науковій бібліотеці імені Максимовича.", post:"p/DP03MdejCFL", img:"DP03MdejCFL", g:4, short:"Лекція про зовнішню політику Бразилії", about:"Лекція бразильського журналіста й медіадослідника Фабріціо Віторіно «Understanding Brazil’s Position: Geopolitics, History, and Pragmatism» у Науковій бібліотеці імені Максимовича: історія і сучасна зовнішня політика Бразилії для українських студентів.",
-      en:{ title:"Open lecture by Fabricio Vitorino on Brazil’s foreign policy", text:"The Brazilian journalist and media researcher spoke at the Maksymovych Scientific Library.", short:"Lecture on Brazil’s foreign policy", about:"A lecture by the Brazilian journalist and media researcher Fabricio Vitorino, ‘Understanding Brazil’s Position: Geopolitics, History, and Pragmatism’, at the Maksymovych Scientific Library: the history and present of Brazil’s foreign policy, for Ukrainian students." } },
+      en:{ title:"Open lecture by Fabricio Vitorino on Brazil’s foreign policy", text:"The Brazilian journalist and media researcher spoke at the Maksymovych Scientific Library.", short:"Lecture on Brazil’s foreign policy", about:"A lecture by the Brazilian journalist and media researcher Fabricio Vitorino, ‘Understanding Brazil’s Position: Geopolitics, History, and Pragmatism’, at the Maksymovych Scientific Library: the past and present of Brazil’s foreign policy, for Ukrainian students." } },
     { date:"2025-05-09", show:"9 травня 2025", kind:"conf", title:"Міжнародна конференція «Друга світова війна: історія та виклики сьогодення»", text:"До 80-річчя завершення війни. Очно в УжНУ та онлайн.", post:"reel/DJybop6to8C", img:"DJybop6to8C", about:"Міжнародна наукова конференція до 80-річчя завершення Другої світової війни. Дослідники обговорювали історію війни і те, як вона відлунює сьогодні. Очно в УжНУ та онлайн.",
       en:{ title:"International conference ‘The Second World War: History and Today’s Challenges’", text:"Marking 80 years since the end of the war. In person at Uzhhorod National University and online.", about:"An international academic conference marking 80 years since the end of the Second World War. Researchers discussed the history of the war and how it still echoes today. In person at Uzhhorod National University and online." } },
     { date:"2025-04-03", show:"3 квітня 2025", kind:"conf", title:"II Міжнародна науково-практична конференція «Спорт: історія та сучасність»", text:"КНУ імені Тараса Шевченка.", post:"p/DIHlPv3NhAM", img:"DIHlPv3NhAM", about:"Друга конференція про історію, сучасність і перспективи спорту. Конференцію розпочали хвилиною мовчання за загиблими захисниками України та жертвами війни.",
-      en:{ title:"2nd international research and practice conference ‘Sport: Past and Present’", text:"Taras Shevchenko National University of Kyiv.", about:"The second conference on the history, present and future of sport. It opened with a minute’s silence for Ukraine’s fallen defenders and the victims of the war." } },
+      en:{ title:"2nd international academic conference ‘Sport: Past and Present’", text:"Taras Shevchenko National University of Kyiv.", about:"The second conference on the past, present and future of sport. It opened with a minute’s silence for Ukraine’s fallen defenders and the victims of the war." } },
     { date:"2025-03-18", show:"18 березня 2025", kind:"lec", badge:"Дискусія", title:"Дискусія «Інструменти формування іміджу України в іншомовних аудиторіях»", text:"З командою іспаномовної редакції UATV Español.", post:"p/DHS66JeNGga", img:"DHS66JeNGga", about:"Розмова з командою іспаномовної редакції UATV Español та англомовного проєкту «The Gaze» про те, як формувати образ України для іншомовних аудиторій і протидіяти дезінформації.",
       en:{ badge:"Discussion", title:"Discussion ‘Tools for Shaping Ukraine’s Image among Foreign-Language Audiences’", text:"With the team of UATV Español, the Spanish-language newsroom.", about:"A conversation with the teams of the Spanish-language newsroom UATV Español and the English-language project ‘The Gaze’ about shaping Ukraine’s image for foreign audiences and countering disinformation." } },
     { date:"2024-12-13", show:"13–14 грудня 2024", kind:"conf", title:"III Міжнародна конференція пам’яті Юрія Кнорозова", text:"«Публічна дипломатія на шляху до взаєморозуміння». Чотири академічні секції.", post:"p/DDohbpqt_s8", img:"DDohbpqt_s8", g:2, short:"III конференція пам’яті Кнорозова", about:"Третя кнорозовська конференція. На відкритті виступили ректор КНУ, Посол Мексики в Україні Ауденсіо Контрерас Гонсалес, виконавчий директор «Української призми» Геннадій Максак та народний депутат Іван Шинкаренко.",
       en:{ title:"3rd International Conference in Memory of Yuri Knorozov", text:"‘Public Diplomacy on the Path to Mutual Understanding’. Four academic sessions.", short:"3rd Knorozov conference", about:"The third Knorozov conference. Speakers at the opening included the Rector of KNU, the Ambassador of Mexico to Ukraine Audencio Contreras González, Hennadiy Maksak, Executive Director of Ukrainian Prism, and Ivan Shynkarenko MP." } },
     { date:"2024-05-11", show:"11 травня 2024", kind:"conf", title:"Конференція «Студентське самоврядування — шлях змінотворців у відбудові України»", text:"За підсумками вийшов друком збірник матеріалів.", post:"p/C6zEHcdNo-N", img:"C6zEHcdNo-N", about:"Міжнародна науково-практична конференція про роль студентського самоврядування у відбудові України, разом з Українською студентською лігою. За підсумками вийшов друком збірник матеріалів.",
-      en:{ title:"Conference ‘Student Self-Government: A Path for Changemakers in Rebuilding Ukraine’", text:"A volume of conference papers was published afterwards.", about:"An international research and practice conference on the role of student self-government in rebuilding Ukraine, organised with the Ukrainian Student League. A volume of conference papers was published afterwards." } },
+      en:{ title:"Conference ‘Student Self-Government: A Path for Changemakers in Rebuilding Ukraine’", text:"A volume of conference papers was published afterwards.", about:"An international academic conference on the role of student self-government in rebuilding Ukraine, organised with the Ukrainian Student League. A volume of conference papers was published afterwards." } },
     { date:"2024-03-15", show:"15 березня 2024", kind:"conf", title:"II Міжнародна наукова конференція «The long XIX century of Ukrainian history»", text:"До 190-річчя КНУ. Понад 30 учасників з різних міст України та з-за кордону.", post:"reel/C4nKbC-tv9Z", img:"C4nKbC-tv9Z", about:"Друга конференція про «довге XIX століття» української історії, до 190-річчя КНУ. Понад 30 науковців, викладачів і студентів з різних міст і країн. Паралельно працював ярмарок українських традиційних прикрас.",
       en:{ title:"2nd international academic conference ‘The long XIX century of Ukrainian history’", text:"Marking the 190th anniversary of KNU. More than 30 participants from across Ukraine and abroad.", about:"The second conference on the ‘long nineteenth century’ of Ukrainian history, marking the 190th anniversary of KNU. More than 30 researchers, lecturers and students from different cities and countries took part, and a fair of traditional Ukrainian jewellery ran alongside." } },
     { date:"2023-11-24", show:"24–25 листопада 2023", kind:"conf", title:"II Міжнародна конференція «Україна – Латинська Америка: виклики та перспективи глобального партнерства»", text:"Понад 100 учасників з університетів України, ЄС і Латинської Америки.", post:"reel/C0G2GrXNM6K", img:"C0G2GrXNM6K", about:"Друга кнорозовська конференція про виклики та перспективи глобального партнерства України з Латинською Америкою. Понад 100 учасників з університетів України, ЄС і Латинської Америки.",
       en:{ title:"2nd international conference ‘Ukraine – Latin America: Challenges and Prospects for a Global Partnership’", text:"More than 100 participants from universities in Ukraine, the EU and Latin America.", about:"The second Knorozov conference, on the challenges and prospects of a global partnership between Ukraine and Latin America. More than 100 participants from universities in Ukraine, the EU and Latin America." } },
     { date:"2023-11-18", show:"18 листопада 2023", kind:"conf", title:"Всеукраїнська студентська конференція «Ціна свободи: від Української революції 1917–1921 рр. до Євромайдану»", text:"Студентська науково-практична конференція про боротьбу за незалежність України протягом століття.", post:"p/CxYe642NITX", img:"CxYe642NITX",
-      en:{ title:"All-Ukrainian student conference ‘The Price of Freedom: From the Ukrainian Revolution of 1917–1921 to the Euromaidan’", text:"A student research and practice conference on Ukraine’s century-long struggle for independence." } },
+      en:{ title:"National student conference ‘The Price of Freedom: From the Ukrainian Revolution of 1917–1921 to the Euromaidan’", text:"A student conference on Ukraine’s century-long struggle for independence." } },
     { date:"2023-11-21", show:"21 листопада 2023", kind:"lec", badge:"Зустріч", title:"Зустріч із Владленом Мараєвим, співавтором «Історії Без Міфів»", text:"На подію зареєструвалися 106 студентів.", post:"p/C0LoVJKt5qd", img:"C0LoVJKt5qd", g:9, short:"Зустріч із Владленом Мараєвим", about:"Випускник історичного факультету КНУ і співавтор «Історії Без Міфів» розповідав про революції на українських землях від 1917 року до Євромайдану. На зустріч зареєструвалися 106 студентів.",
-      en:{ badge:"Talk", title:"Meeting with Vladlen Maraiev, co-author of ‘History Without Myths’", text:"In total, 106 students signed up for the event.", short:"Meeting with Vladlen Maraiev", about:"A graduate of the Faculty of History at KNU and co-author of ‘History Without Myths’ talked about revolutions on Ukrainian lands from 1917 to the Euromaidan. In total, 106 students signed up." } },
+      en:{ badge:"Talk", title:"Meeting with Vladlen Maraiev, co-author of ‘History Without Myths’", text:"A total of 106 students registered for the event.", short:"Meeting with Vladlen Maraiev", about:"A graduate of the Faculty of History at KNU and co-author of ‘History Without Myths’ talked about revolutions on Ukrainian lands from 1917 to the Euromaidan. A total of 106 students registered." } },
     { date:"2023-03-31", show:"31 березня 2023", kind:"conf", title:"Конференція «Відновлення України: історичний досвід та перспективи після Перемоги»", text:"До 75-річчя плану Маршалла. Вийшов збірник тез.", post:"p/CthQtzjtSlO", img:"CthQtzjtSlO", about:"Конференція до 75-річчя плану Маршалла на підтримку ініціативи United24. Вийшов збірник тез, а внески учасників, 5 тисяч гривень, пішли на відновлення пошкоджених корпусів КНУ.",
-      en:{ title:"Conference ‘Rebuilding Ukraine: Historical Experience and Prospects after Victory’", text:"Marking 75 years of the Marshall Plan. A book of abstracts was published.", about:"A conference marking 75 years of the Marshall Plan, in support of the United24 initiative. A book of abstracts was published, and the participants’ fees, 5,000 hryvnias, went towards repairing KNU’s damaged buildings." } },
+      en:{ title:"Conference ‘Rebuilding Ukraine: Historical Experience and Prospects after Victory’", text:"Marking 75 years of the Marshall Plan. A book of abstracts was published.", about:"A conference marking 75 years of the Marshall Plan, in support of the United24 initiative. A book of abstracts was published, and the participants donated 5,000 hryvnias towards repairing KNU’s damaged buildings." } },
     { date:"2023-03-11", show:"11 березня 2023", kind:"conf", title:"Всеукраїнська конференція «The long XIX century of Ukrainian history (1772–1914)»", text:"Перша конференція про «довге XIX століття» української історії.", post:"p/CoiD1GLNB5U", img:"CoiD1GLNB5U", about:"Всеукраїнська конференція, на якій кожен учасник міг представити результати власних досліджень з історії України 1772–1914 років.",
-      en:{ title:"All-Ukrainian conference ‘The long XIX century of Ukrainian history (1772–1914)’", text:"Our first conference on the ‘long nineteenth century’ of Ukrainian history.", about:"An all-Ukrainian conference at which every participant could present their own research on the history of Ukraine from 1772 to 1914." } },
+      en:{ title:"National conference ‘The long XIX century of Ukrainian history (1772–1914)’", text:"Our first conference on the ‘long nineteenth century’ of Ukrainian history.", about:"An all-Ukrainian conference at which every participant could present their own research on the history of Ukraine from 1772 to 1914." } },
     { date:"2022-11-25", show:"25 листопада 2022", kind:"conf", title:"Міжнародна конференція «Україна – Латинська Америка: 30 років співпраці»", text:"До 100-річчя Юрія Кнорозова. Збірник тез із ISBN.", post:"p/CksOnqDNkum", img:"CksOnqDNkum", about:"Перша конференція кнорозовської серії, до 100-річчя від дня народження вченого і 30-річчя відносин України з Латинською Америкою. За результатами видали збірник тез із ISBN.",
-      en:{ title:"International conference ‘Ukraine – Latin America: 30 Years of Cooperation’", text:"Marking the centenary of Yuri Knorozov. A book of abstracts with an ISBN.", about:"The first conference in the Knorozov series, marking the centenary of the scholar’s birth and 30 years of relations between Ukraine and Latin America. A book of abstracts with an ISBN was published afterwards." } },
+      en:{ title:"International conference ‘Ukraine – Latin America: 30 Years of Cooperation’", text:"Marking the centenary of Yuri Knorozov’s birth. A book of abstracts with an ISBN.", about:"The first conference in the Knorozov series, marking the centenary of the scholar’s birth and 30 years of relations between Ukraine and Latin America. A book of abstracts with an ISBN was published afterwards." } },
     { date:"2021-12-02", show:"2 грудня 2021", kind:"conf", title:"Міжнародна наукова конференція «Connecting Minds, Creating the Future»", text:"У межах участі України в Expo 2020.", post:"reel/Cmjks3_JNBF", img:"Cmjks3_JNBF", about:"Міжнародна наукова конференція у межах участі України в Expo 2020 — перша велика подія, з якої почався Path of Science.",
-      en:{ title:"International academic conference ‘Connecting Minds, Creating the Future’", text:"Part of Ukraine’s participation in Expo 2020.", about:"An international academic conference held as part of Ukraine’s participation in Expo 2020, and the first major event in the story of Path of Science." } }
+      en:{ title:"International academic conference ‘Connecting Minds, Creating the Future’", text:"Part of Ukraine’s participation in Expo 2020.", about:"An international academic conference held as part of Ukraine’s participation in Expo 2020, and the first major event in the history of Path of Science." } }
   ],
   kinds: { conf:"Конференція", dip:"Міжнародний діалог", lec:"Лекція", course:"Курс" },
   kindsPlural: { conf:"Конференції", lec:"Лекції та дискусії", course:"Курси", dip:"Міжнародні діалоги" },
@@ -743,7 +757,7 @@ const DATA = {
   /* Кнорозовська конференція: випуски. */
   knorozov: [
     { n:"V", date:"18–19 грудня 2026", title:"Українські студії та дипломатія знань", note:"Ювілейна конференція. Співорганізатори: КНУ, «Українська призма», посольства України в Перу, Бразилії та Уругваї, Фонд Президента України з підтримки освіти, науки та спорту.", post:"p/DgpSnXzDSXQ", soon:true,
-      en:{ title:"Ukrainian Studies and Knowledge Diplomacy", note:"Our anniversary edition. Co-organisers: KNU, Ukrainian Prism, the Embassies of Ukraine in Peru, Brazil and Uruguay, and the Fund of the President of Ukraine for the Support of Education, Science and Sports." } },
+      en:{ title:"Ukrainian Studies and Knowledge Diplomacy", note:"Our fifth edition. Co-organisers: Taras Shevchenko National University of Kyiv (KNU), Ukrainian Prism, the Embassies of Ukraine in Peru, Brazil and Uruguay, and the Fund of the President of Ukraine for the Support of Education, Science and Sports." } },
     { n:"IV", ev:"2025-12-19", date:"19–20 грудня 2025", title:"Геополітичні трансформації та нові форми взаємодії", note:"Найбільша за програмою: секції, панельна дискусія, круглий стіл.", post:"reel/DShNUWQjKM-",
       en:{ title:"Geopolitical Transformations and New Forms of Interaction", note:"Our biggest programme so far: academic sessions, a panel discussion and a round table." } },
     { n:"III", ev:"2024-12-13", date:"13–14 грудня 2024", title:"Публічна дипломатія на шляху до взаєморозуміння", note:"На відкритті — ректор КНУ та Посол Мексики в Україні. Чотири академічні секції.", post:"p/DDohbpqt_s8",
@@ -751,20 +765,20 @@ const DATA = {
     { n:"II", ev:"2023-11-24", date:"24–25 листопада 2023", title:"Виклики та перспективи глобального партнерства", note:"Понад 100 учасників з університетів України, ЄС і Латинської Америки.", post:"reel/C0G2GrXNM6K",
       en:{ title:"Challenges and Prospects for a Global Partnership", note:"More than 100 participants from universities in Ukraine, the EU and Latin America." } },
     { n:"I", ev:"2022-11-25", date:"25 листопада 2022", title:"Україна – Латинська Америка: 30 років співпраці", note:"До 100-річчя Юрія Кнорозова. Збірник тез із ISBN.", post:"p/CksOnqDNkum",
-      en:{ title:"Ukraine – Latin America: 30 Years of Cooperation", note:"Marking the centenary of Yuri Knorozov. A book of abstracts with an ISBN." } }
+      en:{ title:"Ukraine – Latin America: 30 Years of Cooperation", note:"Marking the centenary of Yuri Knorozov’s birth. A book of abstracts with an ISBN." } }
   ],
 
   formats: [
     { icon:"M4 20h16M6 20V9l6-5 6 5v11M10 20v-6h4v6", title:"Міжнародні наукові конференції", text:"Подаєш тези, виступаєш перед дослідниками з України та з-за кордону, обговорюєш свою роботу у фаховій секції.", ex:"Щорічна конференція пам’яті Юрія Кнорозова: у грудні 2026 року відбудеться вп’яте.",
-      en:{ title:"International academic conferences", text:"Submit an abstract, present your research to scholars from Ukraine and abroad, and discuss your work in a specialist session.", ex:"The annual conference in memory of Yuri Knorozov, held for the fifth time in December 2026." } },
+      en:{ title:"International academic conferences", text:"Submit an abstract, present your research to scholars from Ukraine and abroad, and discuss your work in a thematic session.", ex:"the annual conference in memory of Yuri Knorozov, held for the fifth time in December 2026." } },
     { icon:"M5 4h11l3 3v13H5zM9 9h6M9 13h6M9 17h4", title:"Збірники та публікації", text:"За підсумками конференцій видаємо збірники тез. Для багатьох учасників це перша наукова публікація.", ex:"Збірник тез конференції «Україна – Латинська Америка: 30 років співпраці» із ISBN.",
-      en:{ title:"Books of abstracts and publications", text:"We publish books of abstracts from our conferences. For many participants, this is their first academic publication.", ex:"The book of abstracts from ‘Ukraine – Latin America: 30 Years of Cooperation’, with an ISBN." } },
+      en:{ title:"Books of abstracts and publications", text:"We publish books of abstracts from our conferences. For many participants, this is their first academic publication.", ex:"the book of abstracts from ‘Ukraine – Latin America: 30 Years of Cooperation’, with an ISBN." } },
     { icon:"M4 5h16v11H4zM8 20h8M12 16v4", title:"Відкриті лекції та дискусії", text:"Запрошуємо до університету дослідників, аналітиків і журналістів. Вхід вільний за реєстрацією.", ex:"«Чи ефективна ООН сьогодні?», травень 2026.",
-      en:{ title:"Open lectures and discussions", text:"We invite researchers, analysts and journalists to the university. Entry is free with registration.", ex:"‘Is the UN Effective Today?’, May 2026." } },
+      en:{ title:"Open lectures and discussions", text:"We invite researchers, analysts and journalists to the university. Admission is free; please register in advance.", ex:"‘Is the UN Effective Today?’, May 2026." } },
     { icon:"M12 3l9 5-9 5-9-5 9-5zM6 11v5c2 2 10 2 12 0v-5", title:"Курси та інтенсиви", text:"Один-два дні практики про те, як працюють держава, адвокація та зовнішня політика.", ex:"«Курс молодого політика», два дні в Києві.",
-      en:{ title:"Courses and intensives", text:"One or two days of practical learning about how the state, advocacy and foreign policy work.", ex:"The Young Politician’s Course, two days in Kyiv." } },
+      en:{ title:"Short courses", text:"One or two days of practical learning about how the state, advocacy and foreign policy work.", ex:"the Young Politician’s Course, two days in Kyiv." } },
     { icon:"M12 21a9 9 0 100-18 9 9 0 000 18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18", title:"Міжнародні діалоги", text:"Телемости та спільні проєкти зі студентами й науковцями інших країн, передусім Латинської Америки. Іноді — камерні зустрічі з дипломатами для найактивніших учасників.", ex:"Телеміст Україна – Еквадор.",
-      en:{ title:"International dialogues", text:"Video link-ups and joint projects with students and researchers from other countries, especially in Latin America. Occasionally, small meetings with diplomats for our most active participants.", ex:"The Ukraine–Ecuador video link-up." } },
+      en:{ title:"International dialogues", text:"Video link-ups and joint projects with students and researchers from other countries, especially in Latin America. Occasionally, small meetings with diplomats for our most active participants.", ex:"the Ukraine–Ecuador video link-up." } },
     { icon:"M12 20l-7-4V8l7-4 7 4v8l-7 4zM12 12l7-4M12 12v8M12 12L5 8", title:"Перша доповідь", text:"Допомагаємо підготувати перший науковий виступ: пояснюємо вимоги до тез, радимо щодо структури, коментуємо текст до конференції.",
       en:{ title:"Your first paper", text:"We help you prepare your first academic talk: we explain the requirements for abstracts, advise on structure and comment on your text before the conference." } }
   ],
@@ -773,7 +787,7 @@ const DATA = {
     { t:"2021", b:"Перша міжнародна конференція", s:"«Connecting Minds, Creating the Future».",
       en:{ b:"Our first international conference", s:"‘Connecting Minds, Creating the Future’." } },
     { t:"2022", b:"Початок кнорозовської серії", s:"Конференція «Україна – Латинська Америка» до 100-річчя Юрія Кнорозова.",
-      en:{ b:"The Knorozov series begins", s:"The ‘Ukraine – Latin America’ conference, marking the centenary of Yuri Knorozov." } },
+      en:{ b:"The Knorozov series begins", s:"The ‘Ukraine – Latin America’ conference, marking the centenary of Yuri Knorozov’s birth." } },
     { t:"2024", b:"Офіційний статус ГО", s:"«Ініціативна група „Вітер змін“» стає громадською організацією.",
       en:{ b:"Registered as an NGO", s:"The ‘Wind of Change’ Initiative Group becomes a non-governmental organisation." } },
     { t:"2025", b:"Меморандум із ГО «Науковці»", s:"Стратегічне партнерство для спільних освітніх і наукових проєктів.",
@@ -801,7 +815,7 @@ const DATA = {
       en:{ name:"Casa Iberoamericana Centre", note:"KNU’s centre for Latin American and Iberian studies, co-organiser of the Knorozov conference" } },
     { mono:"ФП", ring:"ФОНД ПРЕЗИДЕНТА УКРАЇНИ · ОСВІТА · НАУКА · СПОРТ ·", logo:"presidentfund", name:"Фонд Президента України з підтримки освіти, науки та спорту", note:"Співорганізатор V кнорозовської конференції", tone:"ultra",
       en:{ name:"Fund of the President of Ukraine for the Support of Education, Science and Sports", note:"Co-organiser of the fifth Knorozov conference" } },
-    { mono:"УСЛ", logo:"usl-org-ua", name:"Українська студентська ліга", note:"Співорганізатор конференцій про відбудову України та студентське самоврядування",
+    { mono:"УСЛ", logo:"usl-org-ua", zoom:1.3, name:"Українська студентська ліга", note:"Співорганізатор конференцій про відбудову України та студентське самоврядування",
       en:{ name:"Ukrainian Student League", note:"Co-organiser of conferences on rebuilding Ukraine and student self-government" } },
     { mono:"НТ", logo:"lnu-science", name:"Наукове товариство студентів та аспірантів ЛНУ імені Івана Франка", note:"Інформаційний партнер конференцій для студентів і аспірантів",
       en:{ name:"Scientific Society of Students and PhD Students, Ivan Franko National University of Lviv", note:"Media partner for our student and PhD conferences" } },
@@ -819,15 +833,15 @@ const DATA = {
     { q:"Чи це платно?", a:"Ні. Участь у наших подіях безкоштовна.",
       en:{ q:"Do I have to pay?", a:"No. Taking part in our events is free." } },
     { q:"Чи потрібен науковий досвід, щоб виступити на конференції?", a:"Ні. Для багатьох учасників наша конференція стає першою. Вимоги до тез публікуємо разом з анонсом, а якщо щось незрозуміло, допоможемо.",
-      en:{ q:"Do I need research experience to speak at a conference?", a:"No. Our conference is the first for many participants. We publish the requirements for abstracts with each announcement, and if anything is unclear, we will help." } },
+      en:{ q:"Do I need research experience to speak at a conference?", a:"No. For many participants, ours is their first conference. We publish the requirements for abstracts with each announcement, and if anything is unclear, we will help." } },
     { q:"Чи буде сертифікат і публікація?", a:"Учасники конференцій і курсів отримують сертифікати, а тези конференцій виходять у збірнику.",
       en:{ q:"Will I get a certificate and a publication?", a:"Conference and course participants receive certificates, and conference abstracts are published in a book of abstracts." } },
     { q:"Я не з Києва. Чи варто подавати заявку?", a:"Так. Частина конференцій і лекцій відбувається онлайн або в змішаному форматі, а деякі події ми проводимо в інших містах, наприклад в Ужгороді.",
       en:{ q:"I’m not based in Kyiv. Is it worth applying?", a:"Yes. Some of our conferences and lectures are held online or in a hybrid format, and some events take place in other cities, such as Uzhhorod." } },
     { q:"Як відбирають учасників, коли місць мало?", a:"На закриті зустрічі, зокрема з дипломатами, запрошуємо тих, хто вже активно долучався до наших конференцій і лекцій. Тому найкращий старт — подати тези або прийти на відкриту подію.",
-      en:{ q:"How do you choose participants when places are limited?", a:"For closed meetings, including those with diplomats, we invite people who have already been actively involved in our conferences and lectures. So the best way to start is to submit an abstract or come to an open event." } },
+      en:{ q:"How do you choose participants when places are limited?", a:"For invitation-only meetings, including those with diplomats, we invite people who have already been actively involved in our conferences and lectures. So the best way to start is to submit an abstract or come to an open event." } },
     { q:"Чи можна приєднатися до команди організаторів?", a:"Зараз команду не розширюємо. Але долучитися до подій як учасник чи доповідач можна завжди: залиш заявку, і ми напишемо, коли відкриється реєстрація.",
-      en:{ q:"Can I join the organising team?", a:"We are not expanding the team at the moment. But you can always take part in our events as a participant or a speaker: leave an application and we will let you know when registration opens." } },
+      en:{ q:"Can I join the organising team?", a:"We are not expanding the team at the moment. But you can always take part in our events as a participant or a speaker: fill in the form and we will let you know when registration opens." } },
     { q:"Ми хочемо зробити спільну подію. Куди писати?", a:"Оберіть «Співпраця» у <a href=\"#apply\">формі заявки</a> і коротко опишіть ідею або напишіть нам у <a href=\"https://ig.me/m/path_of_science\" target=\"_blank\" rel=\"noopener\">Direct</a>.",
       en:{ q:"We would like to hold a joint event. Who should we contact?", a:"Choose ‘Partnership’ in the <a href=\"#apply\">application form</a> and briefly describe your idea, or message us on <a href=\"https://ig.me/m/path_of_science\" target=\"_blank\" rel=\"noopener\">Instagram</a>." } }
   ]
@@ -848,12 +862,15 @@ const KIND = e => L(e, "badge") || (EN ? DATA.kindsEn : DATA.kinds)[e.kind];
 const pl = (n, one, many) => n === 1 ? one : many;
 /* нерозривні пробіли: «в Києві», «18 грудня», «конференція — це» не розриваються на кінці рядка */
 const NB_SHORT = /(^|[\s(«„"])(в|у|з|і|й|а|о|та|на|до|за|по|із|зі|як|що|від|для|під|про|без|при|над|не)\s+/gi;
+/* англійською: «on 18–19 December» і «Co-organisers» не розриваються */
+const NB_EN = /(^|[\s(‘])(on|in|at|by|to|from|until|since|of|and) +(?=\d)/gi;
+const NB_PREFIX = /(^|[\s(‘])([A-Za-z]{2,5})-(?=[a-z])/g;
 function nbsp(root) {
   if (!root) return;
   const wide = innerWidth > 640;
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => !n.parentElement || n.parentElement.closest("script,style,svg,textarea,pre,select") || (wide && n.parentElement.closest(".hero h1")) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
   for (let n = w.nextNode(); n; n = w.nextNode()) {
-    const t = n.nodeValue, r = (EN ? t : t.replace(NB_SHORT, "$1$2\u00A0").replace(NB_SHORT, "$1$2\u00A0")).replace(/ +—/g, "\u00A0—").replace(/(\d) +(?=[^\s\d–—-])/g, "$1\u00A0").replace(/(\d)–(?=\d)/g, "$1\u2060–\u2060");
+    const t = n.nodeValue, r = (EN ? t.replace(NB_EN, "$1$2\u00A0").replace(NB_PREFIX, "$1$2-\u2060") : t.replace(NB_SHORT, "$1$2\u00A0").replace(NB_SHORT, "$1$2\u00A0")).replace(/ +—/g, "\u00A0—").replace(/ +–(?=\s)/g, "\u00A0–").replace(/(Latin|Латинськ[а-яії]*) +(?=Americ|Америк)/g, "$1\u00A0").replace(/(\d) +(?=[^\s\d–—-])/g, "$1\u00A0").replace(/(\d)–(?=\d)/g, "$1\u2060–\u2060");
     if (r !== t) n.nodeValue = r;
   }
 }
@@ -939,7 +956,7 @@ const REG_OPEN = !!NEXT && (!NEXT.regUntil || Date.now() < new Date(NEXT.regUnti
     <div class="next-meta"><dl>${L(u, "meta").map(m => `<dt>${esc(m[0])}</dt><dd>${esc(m[1])}</dd>`).join("")}</dl>
     ${open ? `<a class="btn btn-ultra" href="${u.url}" target="_blank" rel="noopener">${esc(L(u, "cta"))}</a>
     <small>${T("Форма відкриється в Google Forms.", "The form opens in Google Forms.")} <a href="${postUrl(u.post)}" target="_blank" rel="noopener">${T("Повний анонс", "Full announcement")}</a></small>` : `<a class="btn btn-line" href="${postUrl(u.post)}" target="_blank" rel="noopener">${T("Програма й деталі в Instagram", "Programme and details on Instagram")}</a>
-    <small>${T("Реєстрацію завершено. Дякуємо всім, хто подався!", "Registration has closed. Thank you to everyone who signed up!")}</small>`}</div>`;
+    <small>${T("Реєстрацію завершено. Дякуємо всім, хто подався!", "Registration has closed. Thank you to everyone who registered.")}</small>`}</div>`;
   $("#next").hidden = false;
   $("#heroPillText").textContent = L(u, "short"); $("#heroPill").hidden = false;
   if (open) {
@@ -962,7 +979,7 @@ DATA.knorozov.forEach(k => { if (k.soon && Date.now() >= soonUntil) { k.soon = f
 const ORD = EN
   ? { I:"First", II:"Second", III:"Third", IV:"Fourth", V:"Fifth", VI:"Sixth", VII:"Seventh", VIII:"Eighth", IX:"Ninth", X:"Tenth" }
   : { I:"Перша", II:"Друга", III:"Третя", IV:"Четверта", V:"П’ята", VI:"Шоста", VII:"Сьома", VIII:"Восьма", IX:"Дев’ята", X:"Десята" };
-$("#editions").innerHTML = DATA.knorozov.map(k => { const o = (ORD[k.n] || k.n) + T(" конференція", " conference"); return `<li><span class="roman" aria-hidden="true">${k.n}</span><div><time><span class="vh">${o}, </span>${D(k.date)}${k.soon ? T(" · незабаром", " · coming soon") : ""}</time><b>${esc(L(k, "title"))}</b><span>${esc(L(k, "note"))}</span><a href="${k.soon ? "#next" : k.ext ? postUrl(k.post) : "#/podiia/" + k.ev}"${k.ext ? ' target="_blank" rel="noopener"' : ""}><span class="vh">${o}: </span>${k.soon ? (REG_OPEN ? T("Як долучитися", "How to take part") : T("Анонс", "Announcement")) : k.ext ? T("Допис в Instagram", "Instagram post") : T("Фото й опис", "Photos and details")}</a></div></li>`; }).join("");
+$("#editions").innerHTML = DATA.knorozov.map(k => { const o = (ORD[k.n] || k.n) + T(" конференція", " conference"); return `<li><span class="roman" aria-hidden="true">${k.n}</span><div><time><span class="vh">${o}, </span>${D(k.date)}${k.soon ? ` <span class="nw">· ${T("незабаром", "coming soon")}</span>` : ""}</time><b>${esc(L(k, "title"))}</b><span>${esc(L(k, "note"))}</span><a href="${k.soon ? "#next" : k.ext ? postUrl(k.post) : "#/podiia/" + k.ev}"${k.ext ? ' target="_blank" rel="noopener"' : ""}><span class="vh">${o}: </span>${k.soon ? (REG_OPEN ? T("Як долучитися", "How to take part") : T("Анонс", "Announcement")) : k.ext ? T("Допис в Instagram", "Instagram post") : T("Фото й опис", "Photos and details")}</a></div></li>`; }).join("");
 
 /* архів подій */
 let evFilter = "all", evAll = false;
@@ -1047,7 +1064,7 @@ function route() {
         <time datetime="${e.date}">${D(e.show)}</time>
         <h1 id="evpTitle">${esc(L(e, "title"))}</h1>
         ${about ? `<p class="lead">${esc(about)}</p>` : ""}
-        <div class="evp-acts">${REG_OPEN ? `<a class="btn btn-ultra" href="#next">${esc(L(NEXT, "heroCta") || T("Зареєструватися на конференцію", "Register for the conference"))}</a>` : `<a class="btn btn-ultra" href="#apply">${T("Хочу на наступну подію", "Join our next event")}</a>`}<a class="btn btn-line" href="${postUrl(e.post)}" target="_blank" rel="noopener">${T("Більше фото в Instagram", "More photos on Instagram")}</a></div>
+        <div class="evp-acts">${REG_OPEN ? `<a class="btn btn-ultra" href="#next">${esc(L(NEXT, "heroCta") || T("Зареєструватися на конференцію", "Register for the conference"))}</a>` : `<a class="btn btn-ultra" href="#apply">${T("Хочу на наступну подію", "Tell me about the next event")}</a>`}<a class="btn btn-line" href="${postUrl(e.post)}" target="_blank" rel="noopener">${T("Більше фото в Instagram", "More photos on Instagram")}</a></div>
         <nav class="evp-nav" aria-label="${T("Інші події", "Other events")}">
           ${older ? `<a href="${evHref(older)}"><small>${T("← Раніше", "← Earlier")}</small><b>${esc(L(older, "title"))}</b></a>` : ""}
           ${newer ? `<a class="nx" href="${evHref(newer)}"><small>${T("Пізніше →", "Later →")}</small><b>${esc(L(newer, "title"))}</b></a>` : ""}
@@ -1066,7 +1083,7 @@ addEventListener("hashchange", route);
 route();
 /* перемикач мови веде на ту саму подію або секцію в іншій версії */
 document.addEventListener("click", e => {
-  const a = e.target.closest("a.lang");
+  const a = e.target.closest("a.lang, a.foot-lang");
   if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   let h = !evp.hidden && /^#\/podiia\//.test(location.hash) ? location.hash : "";
   if (!h) { const sec = $$("main section[id]:not([hidden])").filter(x => x.getBoundingClientRect().top < innerHeight * .4).pop(); if (sec && sec.id !== "hero") h = "#" + sec.id; }
@@ -1076,7 +1093,7 @@ document.addEventListener("click", e => {
 /* ================= ФОРМА ЗАЯВКИ ================= */
 const form = $("#form"), box = $("#formBox"), statusEl = $("#formStatus"), DRAFT = "pos-application-draft";
 /* значення опцій лишаються українськими, щоб у таблиці організаторів заявки з обох версій виглядали однаково */
-$("#fEvent").innerHTML = `<option value="">${T("Обери", "Choose")}</option>` + [["Наукова конференція (виступ з доповіддю)", "Academic conference (presenting a paper)"], ["Наукова конференція (слухачем)", "Academic conference (attending)"], ["Відкрита лекція або дискусія", "Open lecture or discussion"], ["Курс чи інтенсив", "Course or intensive"], ["Усе, надсилайте анонси", "Everything: send me all announcements"]].map(([uk, en]) => `<option value="${uk}">${T(uk, en)}</option>`).join("");
+$("#fEvent").innerHTML = `<option value="">${T("Обери", "Choose")}</option>` + [["Наукова конференція (виступ з доповіддю)", "Academic conference (presenting a paper)"], ["Наукова конференція (слухачем)", "Academic conference (attending)"], ["Відкрита лекція або дискусія", "Open lecture or discussion"], ["Курс чи інтенсив", "Short course"], ["Усе, надсилайте анонси", "Everything: send me all announcements"]].map(([uk, en]) => `<option value="${uk}">${T(uk, en)}</option>`).join("");
 const MODE = {
   event:   { title:"Подія", label:"Кілька слів про себе", hint:"Що вивчаєш і над якою темою працюєш або хочеш працювати.",
              en:{ title:"Event", label:"A few words about yourself", hint:"What you study and the topic you are working on or would like to explore." } },
@@ -1150,7 +1167,7 @@ function done(kind, d) {
       <div class="acts"><a class="btn btn-ultra" href="${DATA.ig}" target="_blank" rel="noopener">${T("Стежити за анонсами", "Follow our announcements")}</a><button class="btn btn-line" type="button" data-again="1">${T("Подати ще одну", "Send another")}</button></div>`;
   } else {
     res.innerHTML = `<div class="badge wait">${ICON_SEND}</div><h3>${T("Залишився один крок", "One more step")}</h3>
-      <p>${T("Сервер зараз не відповідає, тож надішли заявку нам в Instagram. Натисни кнопку нижче: текст скопіюється, а Direct відкриється в новій вкладці.", "Our server isn’t responding right now, so please send us your application on Instagram. Press the button below: the text will be copied and Instagram will open in a new tab.")}</p>
+      <p>${T("Сервер зараз не відповідає, тож надішли заявку нам в Instagram. Натисни кнопку нижче: текст скопіюється, а Direct відкриється в новій вкладці.", "Our server isn’t responding at the moment, so please send us your application on Instagram. Press the button below: the text will be copied and Instagram will open in a new tab.")}</p>
       <pre id="appText">${esc(buildText(d))}</pre>
       <div class="acts"><button class="btn btn-ultra" type="button" data-send>${T("Скопіювати та відкрити Direct", "Copy and open Instagram")}</button><button class="btn btn-line" type="button" data-copy>${T("Лише скопіювати", "Copy only")}</button></div>
       <p style="margin-top:14px;font-size:14px" id="copyNote" role="status"></p>
@@ -1164,7 +1181,7 @@ $("#result").addEventListener("click", async e => {
   const t = e.target.closest("button"); if (!t) return;
   if (t.dataset.again !== undefined) { box.classList.remove("sent"); statusEl.textContent = ""; if (t.dataset.again === "1") { form.reset(); setMode("event"); } return; }
   const ok = await copy($("#appText").textContent);
-  $("#copyNote").textContent = ok ? T("Скопійовано. Встав текст у повідомлення й надішли.", "Copied. Paste the text into a message and send it.") : T("Не вдалося скопіювати автоматично. Виділи текст вище та скопіюй вручну.", "Couldn’t copy automatically. Select the text above and copy it yourself.");
+  $("#copyNote").textContent = ok ? T("Скопійовано. Встав текст у повідомлення й надішли.", "Copied. Paste the text into a message and send it.") : T("Не вдалося скопіювати автоматично. Виділи текст вище та скопіюй вручну.", "We couldn’t copy the text automatically. Select it above and copy it yourself.");
   if (t.dataset.send !== undefined) window.open(DATA.dm, "_blank", "noopener");
 });
 setMode("event"); loadDraft();

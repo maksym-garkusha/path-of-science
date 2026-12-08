@@ -28,5 +28,19 @@ p{color:#C4CBE3;margin:0 auto 30px;max-width:420px}
 <p>Можливо, посилання застаріло або в адресі помилка. Усі події та анонси є на головній.</p>
 <a class="btn" href="/">На головну</a>
 <p class="en" lang="en">Page not found. <a href="/en">Go to the English version</a></p>
-</main></body>
+</main>
+<script>
+/* адреси /en/… показують цю сторінку англійською, з посиланням на українську версію */
+if (/^\/en(\/|$)/.test(location.pathname)) {
+  const q = s => document.querySelector(s);
+  document.documentElement.lang = "en";
+  document.title = "Page not found · Path of Science";
+  q("h1").innerHTML = "<span>404</span>This page doesn’t exist";
+  q("main > p").textContent = "The link may be out of date, or the address may contain a typo. All our events and announcements are on the home page.";
+  q(".btn").textContent = "Go to the home page";
+  q(".btn").href = q(".mark").href = "/en";
+  const alt = q(".en"); alt.lang = "uk"; alt.innerHTML = 'Сторінку не знайдено. <a href="/">Українська версія</a>';
+}
+</script>
+</body>
 </html>
