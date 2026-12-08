@@ -1,5 +1,6 @@
 {
   "buildCommand": "node tools/build-en.mjs",
+  "outputDirectory": ".",
   "cleanUrls": true,
   "redirects": [
     {
