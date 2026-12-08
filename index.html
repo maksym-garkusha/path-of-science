@@ -88,7 +88,8 @@ p{text-wrap:pretty}
 }
 @keyframes progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .top-in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px}
-.logo{display:flex;align-items:center;gap:12px;font-family:var(--fd);font-weight:700;font-size:20px;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+/* логотип веде нагору; на телефоні значок менший, а поле дотику все одно не нижче 44 px */
+.logo{display:flex;align-items:center;gap:12px;min-height:44px;font-family:var(--fd);font-weight:700;font-size:20px;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
 .logo img{width:32px;height:41px;flex:none;filter:drop-shadow(0 4px 14px rgba(226,180,79,.28))}
 .nav{display:flex;gap:4px}
 .nav a{padding:9px 15px;border-radius:999px;font-size:15.5px;font-weight:500;text-decoration:none;opacity:.82;transition:opacity .2s,background .2s;white-space:nowrap}
@@ -121,6 +122,10 @@ p{text-wrap:pretty}
 .top.solid .lang-sw a[aria-current="true"],.menu-open .top .lang-sw a[aria-current="true"],.evp-bar .lang-sw a[aria-current="true"]{background:var(--night);color:#fff}
 .top.solid .lang-sw,.menu-open .top .lang-sw,.evp-bar .lang-sw{border-color:rgba(127,140,180,.6)}
 .lang-sw a:focus-visible{outline-offset:-2px}
+.lang-sw a{position:relative}
+/* поле дотику ширше за видиму половинку капсули: угору й униз до 44 px, назовні капсули теж */
+.lang-sw a::after{content:"";position:absolute;inset:-8px -1px}
+.lang-sw a:first-child::after{left:-7px}.lang-sw a:last-child::after{right:-7px}
 
 /* ---------- герой: відчинені двері ---------- */
 .hero{position:relative;background:var(--night);color:#fff;overflow:hidden;overflow:clip;padding-top:76px;isolation:isolate}
@@ -632,6 +637,8 @@ body.evp-open{overflow:hidden}
   .who-row{grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr)}
   .who-row a{grid-column:2;justify-self:start}
 }
+/* поки кнопка заявки стоїть у шапці, у меню її не дублюємо */
+@media(min-width:961px) and (max-width:1180px){.nav .nav-cta{display:none}}
 @media(max-width:1080px){
   .gal{grid-template-columns:repeat(3,minmax(0,1fr))}
   .gal a:nth-child(4){grid-column:auto}
@@ -753,15 +760,15 @@ body.evp-open{overflow:hidden}
   .logo img{width:28px;height:36px}
   .top-act{gap:4px}
   .lang-sw a{min-width:36px;padding:0 9px}
-  .burger{width:42px;height:42px}
+  .burger{width:44px;height:44px}
 }
 @media(max-width:374px){
   .top-in.wrap{padding:0 14px;gap:8px}
-  .logo{font-size:17px;gap:8px}
+  .logo{font-size:16.5px;gap:8px}
   .logo img{width:25px;height:32px}
   .lang-sw{height:38px;padding:2px}
-  .lang-sw a{min-width:31px;padding:0 6px}
-  .burger{width:40px;height:40px}
+  .lang-sw a{min-width:36px;padding:0 6px}
+  .burger{width:44px;height:44px}
   .facts>*{padding:14px 14px}
   /* підказка про гортання тут уже не вміщається поруч із заголовком і стає під ним */
   .path-wrap.scrolls .path-swipe{margin-left:0}
