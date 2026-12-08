@@ -322,14 +322,17 @@ p{text-wrap:pretty}
 #formats{--lamp:radial-gradient(640px 350px at 100% 380px,rgba(47,75,218,.13),rgba(47,75,218,0)),radial-gradient(560px 320px at 0% calc(100% - 340px),rgba(216,64,47,.08),rgba(216,64,47,0))}
 .fmt-grid{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-top:3px}
 .fmt-grid::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:3px;background:var(--ribbon)}
-.fmt{padding:38px 34px 40px 0;border-bottom:1px solid var(--line)}
+/* крапка кольору виду події, як на лінії й у фільтрах. Приклад унизу клітинки, тож у ряду приклади на одній висоті */
+.fmt{display:flex;flex-direction:column;padding:40px 34px 34px 0;border-bottom:1px solid var(--line)}
 .fmt:not(:nth-child(3n)){border-right:1px solid var(--line)}
 .fmt:not(:nth-child(3n+1)){padding-left:34px}
-.fmt .ico{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:var(--hs);color:var(--ht);margin-bottom:26px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--h) 22%,transparent)}
-.fmt .ico svg{width:27px;height:27px}
-.fmt p{color:var(--muted);margin-top:10px;font-size:16px}
-.fmt .ex{margin-top:16px;font-size:15px;color:var(--ink)}
-.fmt .ex b{color:var(--ht)}
+.fmt h3{display:flex;align-items:baseline;gap:12px;font-size:clamp(20px,1.65vw,23px)}
+.fmt h3::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--h);box-shadow:0 0 0 4px var(--hs)}
+.fmt p{color:var(--muted);margin-top:12px;font-size:16px;padding-left:22px}
+.fmt .ex{margin-top:auto;padding-top:22px;font-size:15px;color:var(--ink)}
+.fmt .ex b{display:block;color:var(--ht);font-size:13.5px;font-weight:600}
+.fmt .ex a{text-decoration:underline 1.5px;text-decoration-color:color-mix(in srgb,var(--h) 45%,transparent);text-underline-offset:4px;transition:text-decoration-color .2s,color .2s}
+.fmt .ex a:hover{color:var(--ht);text-decoration-color:var(--h)}
 
 /* кнорозов продовжує темну смугу з фото. Світло своє, нефритове й золоте, і далеко від верхнього краю, тож шва немає.
    Номери конференцій записано ще й цифрами мая */
@@ -650,7 +653,7 @@ body.evp-open{overflow:hidden}
   .hero-side .lead{max-width:none}
   .head{gap:16px}
   .fmt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .fmt,.fmt:not(:nth-child(3n+1)){padding:32px 28px 34px 0;border-right:0}
+  .fmt,.fmt:not(:nth-child(3n)),.fmt:not(:nth-child(3n+1)){padding:32px 28px 34px 0;border-right:0}
   .fmt:nth-child(odd){border-right:1px solid var(--line)}
   .fmt:nth-child(even){padding-left:28px}
   .top .btn-sm{display:none}
@@ -1114,19 +1117,19 @@ const DATA = {
       en:{ title:"Experts and organisations", chip:"experts and organisations", text:"Think tanks, foundations, universities, embassies and media. We run conferences, lectures and courses together: suggest a topic, a format or a speaker.", go:"Propose a partnership" } }
   ],
 
-  /* Формати. hue — колір значка, ті самі назви, що й в audiences. */
+  /* Формати. hue: колір крапки, ті самі назви, що й в audiences. go: куди веде приклад, подія #/podiia/РРРР-ММ-ДД або розділ. */
   formats: [
-    { hue:"gold", icon:"M4 20h16M6 20V9l6-5 6 5v11M10 20v-6h4v6", title:"Міжнародні наукові конференції", text:"Подайте тези, виступіть перед дослідниками з України та з-за кордону, обговоріть свою роботу у фаховій секції. Можна прийти й слухачем.", ex:"Щорічна конференція пам’яті Юрія Кнорозова: у грудні 2026 року відбудеться вп’яте.",
+    { hue:"gold", go:"#knorozov", title:"Міжнародні наукові конференції", text:"Подайте тези, виступіть перед дослідниками з України та з-за кордону, обговоріть свою роботу у фаховій секції. Можна прийти й слухачем.", ex:"Щорічна конференція пам’яті Юрія Кнорозова: у грудні 2026 року відбудеться вп’яте.",
       en:{ title:"International academic conferences", text:"Submit an abstract, present your research to scholars from Ukraine and abroad, and discuss your work in a thematic session. You are also welcome simply to attend.", ex:"the annual conference in memory of Yuri Knorozov, held for the fifth time in December 2026." } },
-    { hue:"violet", icon:"M5 4h11l3 3v13H5zM9 9h6M9 13h6M9 17h4", title:"Збірники та публікації", text:"За підсумками конференцій видаємо збірники тез. Для багатьох учасників це перша наукова публікація.", ex:"Збірник тез конференції «Україна – Латинська Америка: 30 років співпраці» із ISBN.",
+    { hue:"violet", go:"#/podiia/2022-11-25", title:"Збірники та публікації", text:"За підсумками конференцій видаємо збірники тез. Для багатьох учасників це перша наукова публікація.", ex:"Збірник тез конференції «Україна – Латинська Америка: 30 років співпраці» із ISBN.",
       en:{ title:"Books of abstracts and publications", text:"We publish books of abstracts from our conferences. For many participants, this is their first academic publication.", ex:"the book of abstracts from ‘Ukraine – Latin America: 30 Years of Cooperation’, with an ISBN." } },
-    { hue:"red", icon:"M4 5h16v11H4zM8 20h8M12 16v4", title:"Відкриті лекції та дискусії", text:"Запрошуємо до університету дослідників, аналітиків і журналістів. Послухати їх може кожен: вхід вільний за реєстрацією.", ex:"«Чи ефективна ООН сьогодні?», травень 2026.",
+    { hue:"red", go:"#/podiia/2026-05-13", title:"Відкриті лекції та дискусії", text:"Запрошуємо до університету дослідників, аналітиків і журналістів. Послухати їх може кожен: вхід вільний за реєстрацією.", ex:"«Чи ефективна ООН сьогодні?», травень 2026.",
       en:{ title:"Open lectures and discussions", text:"We invite researchers, analysts and journalists to the university. Anyone can come and listen: admission is free, just register in advance.", ex:"‘Is the UN Effective Today?’, May 2026." } },
-    { hue:"jade", icon:"M12 3l9 5-9 5-9-5 9-5zM6 11v5c2 2 10 2 12 0v-5", title:"Курси та інтенсиви", text:"Один-два дні практики про те, як працюють держава, адвокація та зовнішня політика.", ex:"«Курс молодого політика», два дні в Києві.",
+    { hue:"jade", go:"#/podiia/2026-02-07", title:"Курси та інтенсиви", text:"Один-два дні практики про те, як працюють держава, адвокація та зовнішня політика.", ex:"«Курс молодого політика», два дні в Києві.",
       en:{ title:"Short courses", text:"One or two days of practical learning about how the state, advocacy and foreign policy work.", ex:"the Young Politician’s Course, two days in Kyiv." } },
-    { hue:"ultra", icon:"M12 21a9 9 0 100-18 9 9 0 000 18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18", title:"Міжнародні діалоги", text:"Телемости та спільні проєкти зі студентами й науковцями інших країн, передусім Латинської Америки. Іноді проводимо камерні зустрічі з дипломатами для найактивніших учасників.", ex:"Телеміст Україна – Еквадор.",
+    { hue:"ultra", go:"#/podiia/2025-12-01", title:"Міжнародні діалоги", text:"Телемости та спільні проєкти зі студентами й науковцями інших країн, передусім Латинської Америки. Іноді проводимо камерні зустрічі з дипломатами для найактивніших учасників.", ex:"Телеміст Україна – Еквадор.",
       en:{ title:"International dialogues", text:"Video link-ups and joint projects with students and researchers from other countries, especially in Latin America. Occasionally, small meetings with diplomats for our most active participants.", ex:"the Ukraine–Ecuador video link-up." } },
-    { hue:"teal", icon:"M12 20l-7-4V8l7-4 7 4v8l-7 4zM12 12l7-4M12 12v8M12 12L5 8", title:"Перша доповідь", text:"Допомагаємо підготувати перший науковий виступ: пояснюємо вимоги до тез, радимо щодо структури, коментуємо текст до конференції.",
+    { hue:"teal", title:"Перша доповідь", text:"Допомагаємо підготувати перший науковий виступ: пояснюємо вимоги до тез, радимо щодо структури, коментуємо текст до конференції.",
       en:{ title:"Your first paper", text:"We help you prepare your first academic talk: we explain the requirements for abstracts, advise on structure and comment on your text before the conference." } }
   ],
 
@@ -1388,7 +1391,7 @@ let rT; const pathRO = new ResizeObserver(() => { if (!pathSize) return drawPath
 pathRO.observe($("#pathWrap")); pathRO.observe($(".path-top"));
 
 /* формати */
-$("#fmtGrid").innerHTML = DATA.formats.map(f => `<article class="fmt h-${f.hue || "ultra"}"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${f.icon}"/></svg></div><h3>${L(f, "title")}</h3><p>${L(f, "text")}</p>${f.ex ? `<p class="ex"><b>${T("Приклад:", "Example:")}</b> ${L(f, "ex")}</p>` : ""}</article>`).join("");
+$("#fmtGrid").innerHTML = DATA.formats.map(f => `<article class="fmt h-${f.hue || "ultra"}"><h3>${L(f, "title")}</h3><p>${L(f, "text")}</p>${f.ex ? `<p class="ex"><b>${T("Приклад:", "Example:")}</b> ${f.go ? `<a href="${f.go}">${L(f, "ex")}</a>` : L(f, "ex")}</p>` : ""}</article>`).join("");
 
 /* анонс */
 const NEXT = (DATA.upcoming || []).find(x => new Date(x.until).getTime() > Date.now());
