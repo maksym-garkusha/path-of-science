@@ -341,8 +341,8 @@ p{text-wrap:pretty}
 .fmt .ex a{text-decoration:underline 1.5px;text-decoration-color:color-mix(in srgb,var(--h) 45%,transparent);text-underline-offset:4px;transition:text-decoration-color .2s,color .2s}
 .fmt .ex a:hover{color:var(--ht);text-decoration-color:var(--h)}
 /* відступ дає рядковому посиланню поле дотику 44 px, а рядок не росте. Під фокусом відступу немає, і рамка обводить сам текст */
-:is(.fmt .ex,.faq-ask,.form-note) a{padding:12px 0}
-:is(.fmt .ex,.faq-ask,.form-note) a:focus-visible{padding:0}
+:is(.fmt .ex,.faq-ask,.form-note,.faq details) a{padding:12px 0}
+:is(.fmt .ex,.faq-ask,.form-note,.faq details) a:focus-visible{padding:0}
 
 /* кнорозов продовжує темну смугу з фото. Світло своє, нефритове й золоте, і далеко від верхнього краю, тож шва немає.
    Номери конференцій записано ще й цифрами мая */
