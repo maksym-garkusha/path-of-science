@@ -189,8 +189,9 @@ body.menu-open .top .lang-sw{border-color:rgba(127,140,180,.42)}
 .btn-2l{flex-direction:column;gap:0;padding-block:7px;line-height:1.25}
 .btn-2l small{font-size:13px;font-weight:500;opacity:.78}
 /* соцмережі під кнопками: тихий рядок, який не сперечається з реєстрацією */
-.hero-social{display:flex;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:15px;color:#9CA6C9}
-.hero-social span{margin-right:2px}
+/* обидва посилання тримаються разом: на вузькому екрані переноситься підпис, а не «та Instagram» */
+.hero-social{display:flex;flex-wrap:wrap;align-items:center;column-gap:2px;margin-top:8px;font-size:15px;color:#9CA6C9}
+.hs-l{display:flex;align-items:center}
 .hero-social a{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 8px;border-radius:10px;color:#E4E8F6;font-weight:600;text-decoration:underline 1px rgba(255,255,255,.3);text-underline-offset:5px;transition:color .2s,text-decoration-color .2s}
 .hero-social a:hover{color:#fff;text-decoration-color:var(--gold2)}
 .hero-social svg{width:18px;height:18px;flex:none;color:var(--gold2)}
@@ -988,6 +989,9 @@ body.evp-open{overflow:hidden}
   .fx-p{padding:14px 11px 16px}
   .hp-role{font-size:11px}
   .hero-photo b{font-size:14px}
+  .hero-social{font-size:14px}
+  .hero-social a{gap:6px;padding:0 5px}
+  .hero-social svg{width:16px;height:16px}
   /* підказка про гортання тут уже не вміщається поруч із заголовком і стає під ним */
   .path-wrap.scrolls .path-swipe{margin-left:0}
 }
@@ -1063,7 +1067,7 @@ body.evp-open{overflow:hidden}
           <a class="btn btn-gold" href="#apply" id="heroCta" data-en="Get involved">Долучитися</a>
           <a class="btn btn-ghost" href="#events" data-en="All events">Усі події</a>
         </div>
-        <p class="hero-social"><span data-en="News on">Анонси в</span> <a href="https://t.me/science_woc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 4.5 3.5 11.2l5.6 2.2 1.9 5.9 3-3.6 4.6 3.4zM9.1 13.4l7.3-5.3"/></svg>Telegram</a> <span data-en="and">та</span> <a href="https://www.instagram.com/path_of_science/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.1" cy="6.9" r="1.1" fill="currentColor" stroke="none"/></svg>Instagram</a></p>
+        <p class="hero-social"><span data-en="News on">Анонси в</span> <span class="hs-l"><a href="https://t.me/science_woc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 4.5 3.5 11.2l5.6 2.2 1.9 5.9 3-3.6 4.6 3.4zM9.1 13.4l7.3-5.3"/></svg>Telegram</a> <span data-en="and">та</span> <a href="https://www.instagram.com/path_of_science/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.1" cy="6.9" r="1.1" fill="currentColor" stroke="none"/></svg>Instagram</a></span></p>
       </div>
     </div>
     <div class="facts" id="facts"></div>
@@ -1505,9 +1509,13 @@ const KHUE = { conf:"gold", lec:"red", course:"jade", dip:"ultra" };
   if (reduce || !window.IntersectionObserver) return;
   const cnt = $$(".cnt", box);
   box.classList.add("fx-wait"); cnt.forEach(el => el.textContent = 0);
-  /* лічба починається, коли більша частина картки на екрані, а не під час завантаження */
+  /* лічба йде тоді, коли картку видно: одразу, якщо її край уже на першому екрані (нулі там не стоять),
+     а якщо картка нижче, то коли з’явилася хоча б половина */
+  let atLoad = true;
   const io = new IntersectionObserver(([e]) => {
-    if (!e.isIntersecting) return;
+    const go = atLoad ? e.isIntersecting : e.intersectionRatio >= .5;
+    atLoad = false;
+    if (!go) return;
     io.disconnect(); box.classList.replace("fx-wait", "fx-go");
     cnt.forEach((el, i) => {
       const to = +el.previousElementSibling.textContent, t0 = performance.now() + 120 + i * 240;
@@ -1515,7 +1523,7 @@ const KHUE = { conf:"gold", lec:"red", course:"jade", dip:"ultra" };
         if (k < 1) requestAnimationFrame(tick); else el.closest("b").classList.add("lit"); };
       requestAnimationFrame(tick);
     });
-  }, { threshold: .6 });
+  }, { threshold: [0, .5] });
   io.observe(box);
 })();
 
