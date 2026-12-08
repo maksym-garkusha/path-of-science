@@ -32,7 +32,62 @@
 <link rel="preload" href="fonts/onest-cyrillic.woff2" data-en-href="fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/literata-cyrillic.woff2" data-en-href="fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"NGO","name":"Path of Science","alternateName":"ГО «Ініціативна група „Вітер змін“»","url":"https://pathscience.me/","description":"Наукова спільнота, відкрита для всіх: міжнародні конференції, збірники тез, відкриті лекції та курси.","address":{"@type":"PostalAddress","addressLocality":"Київ","addressCountry":"UA"},"sameAs":["https://www.instagram.com/path_of_science/","https://linktr.ee/science_woc"]}
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://pathscience.me/#organization",
+      "name": "Path of Science",
+      "alternateName": "Наукова спільнота Path of Science",
+      "url": "https://pathscience.me/",
+      "logo": "https://pathscience.me/icon-512.png",
+      "description": "Наукова спільнота, відкрита для всіх. Проводить міжнародні конференції, зокрема щорічну пам’яті Юрія Кнорозова, відкриті лекції та курси в Києві, інших містах і онлайн. Участь безкоштовна.",
+      "foundingDate": "2021",
+      "founder": { "@type": "Person", "name": "Едуард Кузьменко" },
+      "parentOrganization": { "@type": "NGO", "name": "ГО «Ініціативна група „Вітер змін“»" },
+      "address": { "@type": "PostalAddress", "addressLocality": "Київ", "addressCountry": "UA" },
+      "sameAs": ["https://t.me/science_woc", "https://www.instagram.com/path_of_science/"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://pathscience.me/#website",
+      "name": "Path of Science",
+      "url": "https://pathscience.me/",
+      "inLanguage": ["uk", "en"],
+      "publisher": { "@id": "https://pathscience.me/#organization" }
+    }
+  ]
+}
+</script>
+<script type="application/json" id="ld-en">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://pathscience.me/#organization",
+      "name": "Path of Science",
+      "alternateName": "Path of Science research community",
+      "url": "https://pathscience.me/",
+      "logo": "https://pathscience.me/icon-512.png",
+      "description": "A research community open to everyone. It runs international academic conferences, including the annual one in memory of Yuri Knorozov, open lectures and short courses in Kyiv, other cities and online. Taking part is free.",
+      "foundingDate": "2021",
+      "founder": { "@type": "Person", "name": "Eduard Kuzmenko" },
+      "parentOrganization": { "@type": "NGO", "name": "‘Wind of Change’ Initiative Group" },
+      "address": { "@type": "PostalAddress", "addressLocality": "Kyiv", "addressCountry": "UA" },
+      "sameAs": ["https://t.me/science_woc", "https://www.instagram.com/path_of_science/"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://pathscience.me/#website",
+      "name": "Path of Science",
+      "url": "https://pathscience.me/",
+      "inLanguage": ["uk", "en"],
+      "publisher": { "@id": "https://pathscience.me/#organization" }
+    }
+  ]
+}
 </script>
 <style>
 @font-face{font-family:'Literata';font-style:normal;font-weight:500 700;font-display:swap;src:url(fonts/literata-cyrillic-ext.woff2) format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F}

@@ -4,6 +4,7 @@
 // The English text lives next to the Ukrainian in index.html:
 //   data-en="…"         the English text of an element that holds only text
 //   data-en-<attr>="…"  the English value of that attribute (content, href, lang, aria-label, placeholder…)
+//   <script type="application/json" id="ld-en">  the English JSON-LD, put in place of the Ukrainian one
 // Text drawn by the scripts takes its English from DATA (the en:{…} fields) when the page loads.
 //
 // З --csp (лише на Vercel) скрипт ще й дописує в index.html, en.html і 404.html політику
@@ -28,7 +29,7 @@ const src = read("index.html");
 
 // Scripts are copied unchanged; only the markup between them is translated.
 const parts = src.split(/(<script\b[\s\S]*?<\/script>)/i);
-const html = parts.map((part, i) => {
+let html = parts.map((part, i) => {
   if (i % 2) return part;
   let out = part.replace(/<[a-zA-Z][^<>]*\sdata-en-[a-z-]+="[^"]*"[^<>]*>/g, tag => {
     for (const [whole, name, value] of [...tag.matchAll(/\sdata-en-([a-z-]+)="([^"]*)"/g)]) {
@@ -45,6 +46,22 @@ const html = parts.map((part, i) => {
   return out;
 }).join("").replace(/(<meta charset="UTF-8">)/i,
   "$1\n<!-- Built from index.html by tools/build-en.mjs on every deploy. Edit index.html, not this file. -->");
+
+// JSON-LD теж скрипт, тож data-en до нього не дістає. Англійський граф лежить в index.html одразу за
+// українським, у блоці type="application/json": браузер і пошуковики його не читають, а тут він займає
+// місце українського. Зламаний JSON Google мовчки пропускає, тому збірка падає.
+const LD_UK = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/;
+const LD_EN = /\n?<script type="application\/json" id="ld-en">([\s\S]*?)<\/script>/;
+const ldUk = src.match(LD_UK), ldEn = src.match(LD_EN);
+const parseLd = (text, name) => { try { return JSON.parse(text); } catch (e) { throw new Error(`index.html: ${name} is not valid JSON: ${e.message}`); } };
+if (ldUk) parseLd(ldUk[1], "the JSON-LD");
+if (ldEn) parseLd(ldEn[1], 'the English JSON-LD (id="ld-en")');
+if (ldUk && ldEn) {
+  // Посилання однакові в обох мовах. Якщо їх поправили лише в одному графі, /en описує організацію інакше.
+  const links = text => JSON.stringify(JSON.parse(text)).match(/https:\/\/[^"]+/g)?.sort().join(" ");
+  if (links(ldUk[1]) !== links(ldEn[1])) console.warn('en.html: links in the English JSON-LD (id="ld-en") differ from the Ukrainian ones');
+  html = html.replace(LD_EN, "").replace(LD_UK, () => `<script type="application/ld+json">${ldEn[1]}</script>`);
+} else if (ldUk) console.warn('en.html: no English JSON-LD (id="ld-en") in index.html, the Ukrainian one is used');
 
 if (!/<html lang="en"/.test(html)) throw new Error("en.html: <html lang> was not switched to en");
 
