@@ -156,9 +156,9 @@ p{text-wrap:pretty}
 .hero h1 span{display:block}
 /* заголовок освітлений тією самою сценою: теплий з боку дверей, холодний з боку неба; запрошення золоте */
 @supports ((-webkit-background-clip:text) or (background-clip:text)){
-  .h1-a,.h1-b{-webkit-background-clip:text;background-clip:text;color:transparent}
+  .h1-a,.h1-b{-webkit-background-clip:text;background-clip:text;color:transparent;padding:.04em 0 .2em;margin:-.04em 0 -.2em}
   .h1-a{background-image:linear-gradient(100deg,#FFE9C4,#fff 42%,#DDE4FF)}
-  .h1-b{background-image:linear-gradient(100deg,var(--gold2) 8%,var(--gold) 52%,#F2A065);filter:drop-shadow(0 0 26px rgba(226,180,79,.32));padding-bottom:.08em}
+  .h1-b{background-image:linear-gradient(100deg,var(--gold2) 8%,var(--gold) 52%,#F2A065);filter:drop-shadow(0 0 26px rgba(226,180,79,.32))}
 }
 @media(forced-colors:active){.h1-a,.h1-b{background:none;color:CanvasText;filter:none}}
 .hero-side .lead{color:#CDD3EA;font-size:19px;max-width:640px}
