@@ -2,7 +2,7 @@
 <html lang="uk" data-en-lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title data-en="Path of Science: academic conferences and lectures in Kyiv">Path of Science: наукові конференції та лекції в Києві</title>
 <meta name="description" content="Міжнародні конференції, зокрема пам’яті Юрія Кнорозова, відкриті лекції та курси в Києві й онлайн. Для школярів, студентів і науковців. Участь безкоштовна." data-en-content="International academic conferences, including the annual Yuri Knorozov conference, open lectures and short courses in Kyiv and online. Free to take part.">
 <link rel="canonical" href="https://pathscience.me/" data-en-href="https://pathscience.me/en">
@@ -108,7 +108,9 @@
   --wine:#A3352B; --red:#D8402F; --rose:#FFA896; --red-soft:#FCEAE6;
   --jade:#0C7260; --mint:#6BE0BF; --jade-soft:#DFF4EE;
   --fd:'Literata',Georgia,serif; --ft:'Onest',system-ui,sans-serif;
-  --max:1240px; --r:20px;
+  --max:1240px;
+  /* три радіуси: мініатюри, плитки й поля, великі картки. Пігулки лишаються 999px */
+  --r-s:10px; --r:16px; --r-l:24px;
   /* поле секції росте плавно, без стрибка на межі телефона */
   --sec:clamp(64px,5.6vw + 40px,120px);
   /* стрічка з усіх акцентів: стоїть там, де йдеться про всіх одразу */
@@ -123,8 +125,8 @@
 .h-jade{--h:#12957C;--ht:#0C7260;--hl:#6BE0BF;--hs:#DFF4EE}
 .h-night{--h:#0E1A3A;--ht:#111C3D;--hl:#FFFFFF;--hs:#EEF0F6}
 *{margin:0;padding:0;box-sizing:border-box}
-/* за краями прокрутки темно, як угорі й унизу сторінки */
-html{scroll-behavior:smooth;scroll-padding-top:88px;background:var(--night)}
+/* за краями прокрутки темно, як угорі й унизу сторінки. Якір стає впритул під шапку (76 px і стрічка 2 px): верхнє поле вже є в самих секціях */
+html{scroll-behavior:smooth;scroll-padding-top:78px;background:var(--night)}
 body{background:var(--white);color:var(--ink);font-family:var(--ft);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -132,7 +134,7 @@ h1,h2,h3{font-family:var(--fd);font-weight:600;letter-spacing:-.015em;text-wrap:
 h2{font-size:clamp(34px,4.4vw,58px);line-height:1.04}
 h3{font-size:21px;line-height:1.25}
 p{text-wrap:pretty}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 max(32px,env(safe-area-inset-right)) 0 max(32px,env(safe-area-inset-left))}
 :focus-visible{outline:3px solid var(--ultra);outline-offset:3px;border-radius:6px}
 .dark :focus-visible{outline-color:var(--gold2)}
 .top.solid :focus-visible,.menu-open .top :focus-visible{outline-color:var(--ultra)}
@@ -347,7 +349,7 @@ p{text-wrap:pretty}
 /* ---------- анонс: квиток на конференцію ---------- */
 .next{position:relative;padding:64px 0 0}
 .next .wrap{filter:drop-shadow(0 30px 30px rgba(150,104,12,.2))}
-.next-card{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);border-radius:28px;color:var(--night);
+.next-card{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);border-radius:var(--r-l);color:var(--night);
   background:radial-gradient(620px 320px at 0% 0%,rgba(255,255,255,.75),rgba(255,255,255,0) 70%),linear-gradient(135deg,#FBEBC0,#F3D88C 62%,#EDC66E);
   box-shadow:inset 0 0 0 1px rgba(142,104,18,.2);
   -webkit-mask:radial-gradient(circle 15px at 65% 0,rgba(0,0,0,0) 14px,#000 15px) top/100% 51% no-repeat,radial-gradient(circle 15px at 65% 100%,rgba(0,0,0,0) 14px,#000 15px) bottom/100% 51% no-repeat;
@@ -355,8 +357,9 @@ p{text-wrap:pretty}
 .nw{white-space:nowrap}
 .next-card small a{white-space:nowrap}
 .next-main{padding:46px 48px}
-.next-tag{display:inline-block;font-size:14px;font-weight:700;color:#5E4408}
-.next h2{font-size:clamp(26px,3vw,40px);line-height:1.12;margin-top:10px}
+/* надпис над назвою стоїть у самому H2, тож заголовок читається повністю: «V Міжнародна конференція пам’яті… «Україна – …»» */
+.next-tag{display:block;margin-bottom:10px;font-family:var(--ft);font-size:14px;font-weight:700;line-height:1.35;letter-spacing:0;color:#5E4408;text-wrap:balance}
+.next h2{font-size:clamp(26px,3vw,40px);line-height:1.12}
 .next p{margin-top:14px;color:#353E5E;max-width:640px}
 /* скільки лишилось до кінця реєстрації */
 .next-left{display:inline-flex;align-items:center;gap:9px;margin-top:22px;padding:7px 15px 7px 11px;border-radius:999px;background:var(--wine);color:#fff;font-size:14.5px;font-weight:600;box-shadow:0 12px 24px -12px rgba(163,53,43,.9)}
@@ -368,9 +371,31 @@ p{text-wrap:pretty}
 .next-meta .btn{width:100%}
 .next-meta small{color:#4A4630;font-size:13.5px;text-align:center}
 @media(max-width:420px){
+  .next h2{font-size:clamp(22px,6.9vw,26px)}
   .next-meta dl{grid-template-columns:minmax(0,1fr);gap:0}
   .next-meta dd+dt{margin-top:10px}
   .next-meta dt{font-size:13.5px}
+}
+/* на планшеті квиток лишається квитком: дві частини й вирізи на лінії відриву */
+@media(min-width:901px) and (max-width:1080px){
+  .next-card{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);-webkit-mask:radial-gradient(circle 15px at 62.5% 0,rgba(0,0,0,0) 14px,#000 15px) top/100% 51% no-repeat,radial-gradient(circle 15px at 62.5% 100%,rgba(0,0,0,0) 14px,#000 15px) bottom/100% 51% no-repeat;mask:radial-gradient(circle 15px at 62.5% 0,rgba(0,0,0,0) 14px,#000 15px) top/100% 51% no-repeat,radial-gradient(circle 15px at 62.5% 100%,rgba(0,0,0,0) 14px,#000 15px) bottom/100% 51% no-repeat}
+  .next-main{padding:40px 36px}
+  .next-meta{padding:36px 30px}
+  .next-meta dl{grid-template-columns:minmax(0,1fr);gap:0}
+  .next-meta dd+dt{margin-top:10px}
+}
+/* вужче лінія відриву лягає горизонтально, і вирізи йдуть по краях на її висоті: --tear ставить скрипт */
+@media(max-width:900px){
+  .next-card{grid-template-columns:minmax(0,1fr);-webkit-mask:radial-gradient(circle 15px at 0 var(--tear),rgba(0,0,0,0) 14px,#000 15px) left/51% 100% no-repeat,radial-gradient(circle 15px at 100% var(--tear),rgba(0,0,0,0) 14px,#000 15px) right/51% 100% no-repeat;mask:radial-gradient(circle 15px at 0 var(--tear),rgba(0,0,0,0) 14px,#000 15px) left/51% 100% no-repeat,radial-gradient(circle 15px at 100% var(--tear),rgba(0,0,0,0) 14px,#000 15px) right/51% 100% no-repeat}
+  .next-main{padding:36px 32px 30px}
+  .next-meta{padding:30px 32px 34px;border-left:0;border-top:2px dashed rgba(14,26,58,.26)}
+}
+/* поки місця досить, кнопка стоїть поруч із подробицями, а не тягнеться на всю ширину під ними */
+@media(min-width:641px) and (max-width:900px){
+  .next-meta{grid-template-columns:minmax(0,1fr) auto;column-gap:32px}
+  .next-meta dl{grid-row:span 2}
+  .next-meta .btn{width:auto;align-self:end}
+  .next-meta small{align-self:start}
 }
 
 /* ---------- секції ---------- */
@@ -383,11 +408,14 @@ p{text-wrap:pretty}
 .head p{color:var(--muted);font-size:18.5px}
 .dark .head p{color:#C9CFE6}
 .head.solo{grid-template-columns:minmax(0,1fr);max-width:820px}
+/* до 1180 px вступ іде під заголовком: поруч H2 опинявся внизу під порожнім кутом, а вступ тягнувся на сім рядків */
+@media(max-width:1180px){.head{grid-template-columns:minmax(0,1fr);gap:16px;max-width:780px}}
 
 /* кому тут буде цікаво: у кожної аудиторії свої двері */
 #who{--lamp:radial-gradient(640px 360px at 100% 400px,rgba(226,180,79,.24),rgba(226,180,79,0)),radial-gradient(600px 330px at 0% calc(100% - 360px),rgba(118,84,224,.13),rgba(118,84,224,0))}
 .who-list{list-style:none;border-top:2px solid var(--ink)}
 .who-row{position:relative;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.25fr) 272px;gap:8px 40px;align-items:center;padding:26px 22px 26px 14px;border-bottom:1px solid var(--line);transition:background .25s}
+.who-row,#filters{scroll-margin-top:12px}
 .who-row h3{display:flex;align-items:center;gap:18px;font-size:clamp(21px,1.95vw,26px);line-height:1.2}
 .who-row h3::before{content:"";flex:none;width:24px;height:32px;border-radius:12px 12px 3px 3px;background:linear-gradient(180deg,var(--h),var(--ht));box-shadow:0 8px 18px -6px var(--h);transition:transform .25s}
 .who-row p{color:var(--muted);font-size:16px}
@@ -400,21 +428,21 @@ p{text-wrap:pretty}
 .who-row:hover a svg{background:var(--ht);color:#fff;transform:translateX(3px)}
 @supports selector(:has(a)){
   .who-row a:focus-visible{outline:none}
-  .who-row:has(a:focus-visible){outline:3px solid var(--ultra);outline-offset:-3px;border-radius:10px}
+  .who-row:has(a:focus-visible){outline:3px solid var(--ultra);outline-offset:-3px;border-radius:var(--r-s)}
 }
 
 /* формати */
 #formats{--lamp:radial-gradient(640px 350px at 100% 380px,rgba(47,75,218,.13),rgba(47,75,218,0)),radial-gradient(560px 320px at 0% calc(100% - 340px),rgba(216,64,47,.08),rgba(216,64,47,0))}
 .fmt-grid{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-top:3px}
 .fmt-grid::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:3px;background:var(--ribbon)}
-/* крапка кольору виду події, як на лінії й у фільтрах. Приклад унизу клітинки, тож у ряду приклади на одній висоті */
-.fmt{display:flex;flex-direction:column;padding:40px 34px 34px 0;border-bottom:1px solid var(--line)}
+/* крапка кольору виду події, як на лінії й у фільтрах. Картка ділить рядки сітки з сусідками, тож у ряду заголовки, тексти й приклади починаються на одній висоті */
+.fmt{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-content:start;padding:40px 34px 34px 0;border-bottom:1px solid var(--line)}
 .fmt:not(:nth-child(3n)){border-right:1px solid var(--line)}
 .fmt:not(:nth-child(3n+1)){padding-left:34px}
 .fmt h3{display:flex;align-items:baseline;gap:12px;font-size:clamp(20px,1.65vw,23px)}
 .fmt h3::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--h);box-shadow:0 0 0 4px var(--hs)}
 .fmt p{color:var(--muted);margin-top:12px;font-size:16px;padding-left:22px}
-.fmt .ex{margin-top:auto;padding-top:22px;font-size:15px;color:var(--ink)}
+.fmt .ex{padding-top:22px;font-size:15px;color:var(--ink)}
 .fmt .ex b{display:block;color:var(--ht);font-size:13.5px;font-weight:600}
 .fmt .ex a{text-decoration:underline 1.5px;text-decoration-color:color-mix(in srgb,var(--h) 45%,transparent);text-underline-offset:4px;transition:text-decoration-color .2s,color .2s}
 .fmt .ex a:hover{color:var(--ht);text-decoration-color:var(--h)}
@@ -429,6 +457,8 @@ p{text-wrap:pretty}
 #gallery:not([hidden])+#knorozov{padding-top:0}
 /* квадрати один в одному: блок ієрогліфа мая, якщо дивитися здалеку */
 #knorozov::after{content:"";position:absolute;z-index:-1;left:-90px;bottom:-90px;width:440px;height:440px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 440' fill='none'%3E%3Crect x='1' y='1' width='438' height='438' rx='104' stroke='%236BE0BF' stroke-opacity='.34'/%3E%3Crect x='52' y='52' width='336' height='336' rx='78' stroke='%23E2B44F' stroke-opacity='.34'/%3E%3Crect x='104' y='104' width='232' height='232' rx='52' stroke='%236BE0BF' stroke-opacity='.26'/%3E%3Crect x='156' y='156' width='128' height='128' rx='28' stroke='%23E2B44F' stroke-opacity='.22'/%3E%3C/svg%3E") no-repeat center/contain}
+/* коли список стоїть під текстом, візерунок іде в правий кут і не перетинає номерів */
+@media(max-width:960px){#knorozov::after{left:auto;right:-170px;bottom:-170px;opacity:.55}}
 .knor-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}
 .knor h2{font-size:clamp(32px,3.8vw,50px)}
 .knor-grid>div:first-child{position:sticky;top:110px}
@@ -495,7 +525,7 @@ p{text-wrap:pretty}
 /* синє світло вище краю: у блок Кнорозова смуга переходить без шва */
 #gallery{background:var(--night);color:#fff;--lamp:radial-gradient(760px 520px at 0% 0%,rgba(216,64,47,.36),rgba(216,64,47,0) 70%),radial-gradient(860px 600px at 100% 42%,rgba(47,75,218,.42),rgba(47,75,218,0) 70%)}
 .gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:230px;gap:14px}
-.gal a{position:relative;display:block;border-radius:22px;overflow:hidden;background:var(--night2);text-decoration:none;color:#fff;isolation:isolate;box-shadow:0 0 0 1px rgba(255,255,255,.1);transition:box-shadow .3s}
+.gal a{position:relative;display:block;border-radius:var(--r-l);overflow:hidden;background:var(--night2);text-decoration:none;color:#fff;isolation:isolate;box-shadow:0 0 0 1px rgba(255,255,255,.1);transition:box-shadow .3s}
 .gal a:first-child{grid-column:span 2;grid-row:span 2}
 .gal a:nth-child(4){grid-column:span 2}
 .gal figure{height:100%}
@@ -504,9 +534,11 @@ p{text-wrap:pretty}
 .gal a:hover{box-shadow:0 0 0 2px var(--gold2),0 30px 60px -30px rgba(0,0,0,.9)}
 .gal a::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,16,38,0) 36%,rgba(9,16,38,.5) 62%,rgba(9,16,38,.92));z-index:1}
 .gal figcaption{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:18px 20px;text-shadow:0 1px 10px rgba(9,16,38,.55)}
-.gal time{display:block;font-size:13px;color:var(--gold2);font-weight:600;letter-spacing:.02em;white-space:nowrap}
+.gal time{display:block;font-size:13px;color:var(--gold2);font-weight:600;letter-spacing:.02em}
 .gal b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-family:var(--fd);font-weight:600;font-size:17px;line-height:1.3;margin-top:3px}
 .gal a:first-child b{font-size:clamp(20px,2vw,26px)}
+/* у три колонки назва не вміщається у два рядки */
+@media(max-width:1080px){.gal b{-webkit-line-clamp:3}}
 
 /* сторінка події */
 .evp:focus{outline:none}
@@ -625,7 +657,7 @@ body.evp-open{overflow:hidden}
 .about p+p{margin-top:18px}
 .about .sub{color:var(--muted)}
 .road{list-style:none;position:relative;margin-left:8px}
-.road::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--gold),var(--red) 45%,var(--ultra));transform-origin:50% 0}
+.road::before{content:"";position:absolute;left:0;top:8px;bottom:var(--tail,8px);width:2px;background:linear-gradient(var(--gold),var(--red) 45%,var(--ultra));transform-origin:50% 0}
 .road li{position:relative;padding:0 0 30px 32px}
 .road li:last-child{padding-bottom:0}
 .road li::before{content:"";position:absolute;left:-6px;top:6px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
@@ -652,20 +684,22 @@ body.evp-open{overflow:hidden}
 /* заявка */
 .apply{background:var(--night);color:#fff;--lamp:radial-gradient(900px 560px at 100% 0%,rgba(47,75,218,.5),rgba(47,75,218,0) 68%),radial-gradient(760px 560px at 0% 100%,rgba(216,64,47,.3),rgba(216,64,47,0) 70%),radial-gradient(600px 400px at 46% 108%,rgba(226,180,79,.16),rgba(226,180,79,0) 70%)}
 .apply-grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:start}
-.form{background:#fff;color:var(--ink);border-radius:28px;padding:36px;box-shadow:0 0 0 1px rgba(255,255,255,.3),0 50px 90px -50px rgba(0,0,0,.9),0 0 90px -30px rgba(47,75,218,.7)}
+.form{background:#fff;color:var(--ink);border-radius:var(--r-l);padding:36px;box-shadow:0 0 0 1px rgba(255,255,255,.3),0 50px 90px -50px rgba(0,0,0,.9),0 0 90px -30px rgba(47,75,218,.7)}
 .modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:28px;border:0}
 .modes label{position:relative;cursor:pointer}
 .modes input{position:absolute;opacity:0}
-.modes label>span{display:block;padding:16px 18px;border-radius:16px;border:1.5px solid var(--line);font-weight:600;font-size:16px;line-height:1.3;height:100%;transition:.15s}
+.modes label>span{display:block;padding:16px 18px;border-radius:var(--r);border:1.5px solid var(--line);font-weight:600;font-size:16px;line-height:1.3;height:100%;transition:.15s}
 .modes label:hover>span{border-color:#B9C2E6}
 .modes small{display:block;font-weight:400;color:var(--muted);font-size:14px;margin-top:3px}
 .modes input:checked+span{border-color:var(--ultra);background:var(--ultra-soft);box-shadow:inset 0 0 0 1px var(--ultra)}
 .modes input:focus-visible+span{outline:3px solid var(--ultra);outline-offset:2px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+/* у контакті селект і поле поруч, у пів ширини поле лишалося вузьким і підказка обрізалась: ім’я й контакт ідуть на всю ширину */
+.row.solo{grid-template-columns:minmax(0,1fr);row-gap:0}
 .f{margin-bottom:18px}
 .f label{display:block;font-weight:600;font-size:15px;margin-bottom:7px}
 .f .opt{font-weight:400;color:var(--muted)}
-.f input,.f select,.f textarea{width:100%;padding:14px 16px;border-radius:14px;border:1.5px solid #C9CFE0;background:#fff;outline:none;transition:.15s}
+.f input,.f select,.f textarea{width:100%;padding:14px 16px;border-radius:var(--r);border:1.5px solid #C9CFE0;background:#fff;outline:none;transition:.15s}
 .f input:not([type=checkbox]):not([type=radio]),.f select{height:56px}
 .f select{appearance:none;-webkit-appearance:none;padding-right:46px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235A6484' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center/16px 16px}
 .f input:focus,.f select:focus,.f textarea:focus{border-color:var(--ultra);box-shadow:0 0 0 4px rgba(47,75,218,.14)}
@@ -679,9 +713,10 @@ body.evp-open{overflow:hidden}
 .agree{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:var(--muted);margin:4px 0 22px}
 .agree input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--ultra)}
 .hp{position:absolute;left:-9999px}
-.form-note{margin:-10px 0 22px;padding:13px 16px;border-radius:14px;background:var(--gold-soft);color:#4A3608;font-size:15px;line-height:1.5}
+.form-note{margin:-10px 0 22px;padding:13px 16px;border-radius:var(--r);background:var(--gold-soft);color:#4A3608;font-size:15px;line-height:1.5}
 .form-note:empty{display:none}
 .form-note a{color:var(--night);font-weight:600}
+.form-req{margin:-10px 0 22px;color:var(--muted);font-size:14px}
 .form-foot{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .form-foot small{color:var(--muted);font-size:14px}
 .result{display:none;text-align:center;padding:24px 6px}
@@ -691,11 +726,11 @@ body.evp-open{overflow:hidden}
 .result h3{font-size:30px;margin:20px 0 10px}
 .result p{color:var(--muted);max-width:480px;margin:0 auto}
 .result .copy-note{margin-top:14px;font-size:14px}
-.result pre{text-align:left;white-space:pre-wrap;font-family:var(--ft);font-size:15px;background:var(--paper);border-radius:14px;padding:16px;margin:20px 0}
+.result pre{text-align:left;white-space:pre-wrap;font-family:var(--ft);font-size:15px;background:var(--paper);border-radius:var(--r);padding:16px;margin:20px 0}
 .result .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
 .form.sent form{display:none}.form.sent .result{display:block}
 .side{display:grid;gap:14px}
-.side-card{border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:24px;background:rgba(255,255,255,.05)}
+.side-card{border:1px solid rgba(255,255,255,.14);border-radius:var(--r-l);padding:24px;background:rgba(255,255,255,.05)}
 .side-card h3{color:var(--gold2);margin-bottom:10px;font-size:19px}
 .side-card ol{padding-left:20px;color:#CDD3EA;font-size:15.5px;display:grid;gap:6px}
 .side-card ol li::marker{color:var(--gold2);font-weight:600}
@@ -703,7 +738,7 @@ body.evp-open{overflow:hidden}
 /* кожен рядок цілий є посиланням */
 .side-links{list-style:none;margin:0 -10px -10px}
 .side-links li+li{border-top:1px solid rgba(255,255,255,.1)}
-.side-links a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;min-height:56px;padding:9px 10px;border-radius:14px;text-decoration:none;transition:background .2s}
+.side-links a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;min-height:56px;padding:9px 10px;border-radius:var(--r);text-decoration:none;transition:background .2s}
 .side-links a:hover{background:rgba(255,255,255,.07)}
 .side-links a::after{content:"";grid-column:2;grid-row:1/3;width:8px;height:8px;margin-right:6px;border-top:2px solid var(--gold2);border-right:2px solid var(--gold2);transform:rotate(45deg);transition:transform .2s}
 .side-links a:hover::after{transform:translateX(3px) rotate(45deg)}
@@ -711,7 +746,7 @@ body.evp-open{overflow:hidden}
 .side-links small{color:#AEB7D4;font-size:14px;font-weight:400;line-height:1.35}
 
 /* FAQ */
-#faq{--lamp:radial-gradient(620px 360px at 0% calc(100% - 300px),rgba(226,180,79,.22),rgba(226,180,79,0)),radial-gradient(560px 320px at 100% 340px,rgba(47,75,218,.1),rgba(47,75,218,0))}
+#faq{--lamp:radial-gradient(620px 360px at 0% calc(100% - 300px),rgba(226,180,79,.12),rgba(226,180,79,0)),radial-gradient(560px 320px at 100% 340px,rgba(47,75,218,.1),rgba(47,75,218,0))}
 .faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:start}
 .faq details{border-bottom:1px solid var(--line)}
 .faq summary{list-style:none;cursor:pointer;padding:22px 56px 22px 0;font-weight:600;font-size:18px;position:relative;transition:color .2s}
@@ -752,7 +787,20 @@ body.evp-open{overflow:hidden}
   .foot-bottom{flex-direction:column;align-items:flex-start;gap:2px;margin-top:36px}
   .foot .foot-lang{display:inline-flex;align-items:center;min-height:44px}
 }
+/* на планшеті й телефоні лежачи посилання стоять на тих самих місцях, але поле дотику теж 44 px */
+@media(min-width:641px) and (pointer:coarse){
+  .foot ul{gap:0}
+  .foot li a{display:flex;width:fit-content;min-width:44px;align-items:center;min-height:44px}
+  .foot-bottom{align-items:center}
+  .foot .foot-lang{display:inline-flex;align-items:center;min-height:44px}
+}
 .mobile-cta{display:none}
+/* телефон лежачи: кнопки в шапці немає, тож заявка лишається компактною капсулою справа внизу */
+@media(min-width:641px) and (max-height:500px) and (orientation:landscape){
+  .mobile-cta{display:block;position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));z-index:90;transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .3s}
+  .mobile-cta .btn{padding:12px 26px;box-shadow:0 18px 34px -14px rgba(7,13,34,.7),0 0 0 1px rgba(123,90,16,.16),inset 0 1px 0 rgba(255,255,255,.45)}
+  .mobile-cta.off,.menu-open .mobile-cta{transform:translateY(calc(100% + 24px));opacity:0;visibility:hidden;transition:transform .3s ease-in,opacity .2s,visibility 0s .3s}
+}
 
 @media(max-width:1240px){
   .nav{gap:2px}
@@ -787,9 +835,6 @@ body.evp-open{overflow:hidden}
   .ev-meta{flex-direction:row;flex-wrap:wrap;gap:2px 20px;padding-top:0}
   .ev.no-pic h4,.ev.no-pic p,.ev.no-pic .ev-meta{grid-column:1/-1}
   .seals{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .next-card{grid-template-columns:minmax(0,1fr);-webkit-mask:none;mask:none}
-  .next-main{padding:36px 32px 30px}
-  .next-meta{padding:30px 32px 34px;border-left:0;border-top:2px dashed rgba(14,26,58,.26)}
   .evp-in{gap:40px}
 }
 @media(max-width:960px){
@@ -857,18 +902,21 @@ body.evp-open{overflow:hidden}
   .path-key{gap:6px;flex-basis:100%}
   .path-key li{gap:6px;padding:3px 9px 3px 8px;font-size:12px}
   .who-row{grid-template-columns:minmax(0,1fr);gap:8px;padding:22px 6px 22px 4px}
-  .who-row a{grid-column:auto;margin-top:4px}
+  .who-row a{grid-column:auto;margin-top:4px;white-space:normal}
   .who-row h3{gap:14px}
   .fmt-grid,.row,.foot-grid,.modes{grid-template-columns:minmax(0,1fr)}
+  /* в одну колонку відступ між полями той самий, що й поза рядами */
+  .row{row-gap:0}
   .fmt,.fmt:nth-child(even),.fmt:nth-child(odd){padding:28px 0;border-right:0}
-  #knorozov::after{width:300px;height:300px;left:-110px;bottom:-110px}
+  .fmt p{padding-left:0}
+  #knorozov::after{width:300px;height:300px;right:-130px;bottom:-130px}
   .next{padding-top:40px}
-  .next-card{border-radius:24px}
   .next-main{padding:28px 22px 24px}
   .next-meta{padding:24px 22px 28px}
   .editions li{grid-template-columns:58px minmax(0,1fr);gap:14px}
   .editions .roman{font-size:30px}
   .maya .mb{width:30px}
+  .about .big{font-size:19px;line-height:1.45}
   .seals{grid-template-columns:minmax(0,1fr)}
   .seals li{padding:18px 0 20px;grid-template-columns:52px minmax(0,1fr);gap:0 14px}.seals .lg{width:52px;height:52px}
   /* на телефоні фото стоїть поруч із датою, а назва й опис ідуть на всю ширину */
@@ -882,11 +930,15 @@ body.evp-open{overflow:hidden}
   .gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:170px;gap:10px}
   .gal a:first-child{grid-column:span 2;grid-row:span 1}
   .gal a:nth-child(n+6){display:none}
-  .gal a{border-radius:16px}
+  .gal a{border-radius:var(--r)}
   .gal figcaption{padding:12px 14px}
   .gal a::after{background:linear-gradient(180deg,rgba(9,16,38,0) 12%,rgba(9,16,38,.72) 46%,rgba(9,16,38,.95))}
-  .gal b{font-size:15px;-webkit-line-clamp:3}
-  .form{padding:24px 18px;border-radius:22px}
+  .gal b{font-size:15px;-webkit-line-clamp:4}
+  @media(max-width:374px){.gal figcaption{padding:10px 12px}.gal b{font-size:14px;line-height:1.25}}
+  .form{padding:24px 18px}
+  /* головна дія форми на всю ширину, як і решта основних кнопок на телефоні */
+  #submitBtn{width:100%}
+  .result .acts .btn{flex:1 1 auto}
   .contact{grid-template-columns:minmax(0,1fr)}
   .tip{width:min(320px,calc(100% - 8px));grid-template-columns:68px minmax(0,1fr);gap:12px;padding:10px 14px 10px 10px}
   .evp-acts .btn{flex:1 1 100%}
@@ -1018,7 +1070,7 @@ body.evp-open{overflow:hidden}
   <div class="wrap">
     <div class="head">
       <h2 data-en="Who it’s for">Кому тут буде цікаво</h2>
-      <p data-en="We first came together at the Faculty of History of Taras Shevchenko National University of Kyiv and began as a student community. Today everyone who wants to hear from researchers and do research of their own is welcome, from school pupils to established academics.">Нас об’єднав історичний факультет КНУ, і починали ми як студентська спільнота. Сьогодні запрошуємо всіх, хто хоче слухати дослідників і досліджувати самостійно: від школярів до науковців.</p>
+      <p data-en="We started as a student community. Now everyone who wants to hear from researchers, or do research of their own, is welcome, from school pupils to established academics. Find your group below and see where to start.">Починали ми як студентська спільнота, а тепер чекаємо всіх, хто хоче слухати дослідників і досліджувати самостійно: від школярів до науковців. Оберіть, хто ви, і подивіться, з чого почати.</p>
     </div>
     <ul class="who-list" id="whoList"></ul>
   </div>
@@ -1028,7 +1080,7 @@ body.evp-open{overflow:hidden}
   <div class="wrap">
     <div class="head">
       <h2 data-en="What we do">Що ми робимо</h2>
-      <p data-en="Research is at the heart of what we do: studies, abstracts, talks and publications. You can simply attend a single lecture, or work your way up to chairing a session at an international conference.">У центрі всього наука: дослідження, тези, виступи й публікації. Можна прийти слухачем на одну лекцію, а можна вирости до модератора секції на міжнародній конференції.</p>
+      <p data-en="You can come and listen to a single lecture. Or you can submit an abstract, present your paper, see it published in a book of abstracts and, in time, chair a session at an international conference.">Можна прийти слухачем на одну лекцію. А можна подати тези, виступити з доповіддю, опублікуватися у збірнику, а згодом і модерувати секцію на міжнародній конференції.</p>
     </div>
     <div class="fmt-grid" id="fmtGrid"></div>
   </div>
@@ -1050,8 +1102,8 @@ body.evp-open{overflow:hidden}
       <div class="knor-grid">
         <div>
           <h2 data-en="Conference in Memory of Yuri Knorozov">Конференція пам’яті Юрія Кнорозова</h2>
-          <p class="lead" data-en="We have held it every year since 2022. It brings together researchers, lecturers and students from Ukraine, Europe and Latin America to discuss Ukraine’s relations with the region, history and public diplomacy.">Проводимо її щороку з 2022-го. Збираємо дослідників, викладачів і студентів з України, Європи та Латинської Америки, щоб говорити про відносини України з країнами регіону, історію та публічну дипломатію.</p>
-          <p class="quote" data-en="Yuri Knorozov was a Ukrainian-born scholar who deciphered the Maya script. We launched the conference to mark the centenary of his birth.">Юрій Кнорозов, український учений, дешифрував писемність мая. Конференцію ми започаткували до 100-річчя від дня його народження.</p>
+          <p class="lead" data-en="We have held it every year since 2022. It brings together researchers, lecturers and students from Ukraine, Europe and Latin America to discuss history, public diplomacy and Ukraine’s relations with Latin America.">Проводимо її щороку з 2022-го. Збираємо дослідників, викладачів і студентів з України, Європи та Латинської Америки, щоб говорити про історію, публічну дипломатію та відносини України з країнами Латинської Америки.</p>
+          <p class="quote" data-en="Yuri Knorozov was a Ukrainian-born scholar who deciphered the Maya script. We launched the conference to mark the centenary of his birth.">Юрій Кнорозов, учений родом з України, дешифрував писемність мая. Конференцію ми започаткували до 100-річчя від дня його народження.</p>
           <p class="maya-note"><span class="maya" aria-hidden="true"><span class="md"><i></i></span><span class="mb"></span></span><span data-en="Each conference number is also written in Maya numerals: a dot stands for one, a bar for five.">Номер кожної конференції записано ще й цифрами мая: крапка означає одиницю, риска п’ять.</span></p>
         </div>
         <ol class="editions" id="editions"></ol>
@@ -1076,9 +1128,9 @@ body.evp-open{overflow:hidden}
 <section class="sec tint" id="about">
   <div class="wrap about">
     <div>
-      <h2 data-en="Who we are">Хто ми</h2>
+      <h2 data-en="About Path of Science">Про Path of Science</h2>
       <p class="big" data-en="Path of Science is a project of the NGO ‘Wind of Change’ Initiative Group. We first came together at the Faculty of History of Taras Shevchenko National University of Kyiv; today students, PhD students, lecturers and researchers from many universities and cities take part in our events.">Ми проєкт громадської організації «Ініціативна група „Вітер змін“». Нас об’єднав історичний факультет КНУ імені Тараса Шевченка, а сьогодні до подій долучаються студенти, аспіранти, викладачі й науковці з різних університетів і міст.</p>
-      <p class="sub" data-en="We believe research should not stay in the lecture hall. So we introduce anyone who is curious to the people who study the world and make decisions in it: academics, analysts, civil servants and diplomats.">Ми вважаємо, що наука не має лишатися в аудиторії. Тому знайомимо кожного, хто хоче знати більше, з тими, хто досліджує світ і ухвалює рішення: науковцями, аналітиками, державними службовцями, дипломатами.</p>
+      <p class="sub" data-en="Research shouldn’t stay in the lecture hall, so we introduce anyone curious to the people who study the world and make decisions in it: academics, analysts, civil servants and diplomats.">Наука не має лишатися в аудиторії, тому ми знайомимо кожного, хто хоче знати більше, з тими, хто досліджує світ і ухвалює рішення: науковцями, аналітиками, державними службовцями й дипломатами.</p>
     </div>
     <ol class="road" id="road"></ol>
   </div>
@@ -1097,7 +1149,7 @@ body.evp-open{overflow:hidden}
 <section class="sec apply dark" id="apply">
   <div class="wrap">
     <div class="head">
-      <h2 data-en="Get involved">Подати заявку</h2>
+      <h2 data-en="Get involved">Долучитися</h2>
       <p data-en="Leave your contact details and we will get in touch when registration opens for an event you are interested in. Organisations and speakers can choose ‘Partnership’.">Залиште контакт, і ми напишемо, коли відкриється реєстрація на подію, яка вас цікавить. Для організацій і спікерів є варіант «Співпраця».</p>
     </div>
     <div class="apply-grid">
@@ -1109,14 +1161,15 @@ body.evp-open{overflow:hidden}
             <label><input type="radio" name="mode" value="partner"><span><span data-en="Partnership">Співпраця</span><small data-en="for organisations, speakers and joint project ideas">організація, спікер або ідея спільного проєкту</small></span></label>
           </fieldset>
           <p class="form-note" data-for="event" id="formNote"></p>
-          <div class="row">
-            <div class="f"><label for="fName" data-en="Full name">Ім’я та прізвище</label><input type="text" id="fName" name="name" autocomplete="name" required><div class="err" data-en="Please enter your name so we know how to address you.">Потрібне ім’я, щоб ми знали, як звертатися.</div></div>
+          <p class="form-req" data-en="Only your name and contact details are required.">Обов’язково заповнити лише ім’я та контакт.</p>
+          <div class="row solo">
+            <div class="f"><label for="fName" data-en="Full name">Ім’я та прізвище</label><input type="text" id="fName" name="name" autocomplete="name" autocapitalize="words" required><div class="err" data-en="Please enter your name so we know how to address you.">Потрібне ім’я, щоб ми знали, як звертатися.</div></div>
             <div class="f"><label for="fContact" data-en="How can we reach you?">Контакт для відповіді</label>
               <div class="contact">
                 <select name="channel" id="fChannel" aria-label="Канал зв’язку" data-en-aria-label="Contact method"><option>Telegram</option><option>Instagram</option><option>Email</option></select>
-                <input type="text" id="fContact" name="contact" required placeholder="@нікнейм" data-en-placeholder="@username">
+                <input type="text" id="fContact" name="contact" required placeholder="@нікнейм або телефон" data-en-placeholder="@username or phone" autocomplete="nickname" autocapitalize="none" autocorrect="off" spellcheck="false">
               </div>
-              <div class="err" data-en="Please enter a username or email address, otherwise we can’t reply.">Потрібен нікнейм або пошта, інакше ми не зможемо відповісти.</div>
+              <div class="err" data-en="Please enter a username, phone number or email address, otherwise we can’t reply.">Потрібен нікнейм, телефон або пошта, інакше ми не зможемо відповісти.</div>
             </div>
           </div>
           <div data-for="event">
@@ -1128,8 +1181,8 @@ body.evp-open{overflow:hidden}
           </div>
           <div data-for="partner">
             <div class="row">
-              <div class="f"><label for="fOrg"><span data-en="Organisation">Організація</span> <span class="opt" data-en="(optional)">(необов’язково)</span></label><input type="text" id="fOrg" name="org" placeholder="Університет, ГО, посольство" data-en-placeholder="University, NGO, embassy"></div>
-              <div class="f"><label for="fPos"><span data-en="Position">Посада</span> <span class="opt" data-en="(optional)">(необов’язково)</span></label><input type="text" id="fPos" name="position"></div>
+              <div class="f"><label for="fOrg"><span data-en="Organisation">Організація</span> <span class="opt" data-en="(optional)">(необов’язково)</span></label><input type="text" id="fOrg" name="org" autocomplete="organization" placeholder="Університет, ГО, посольство" data-en-placeholder="University, NGO, embassy"></div>
+              <div class="f"><label for="fPos"><span data-en="Position">Посада</span> <span class="opt" data-en="(optional)">(необов’язково)</span></label><input type="text" id="fPos" name="position" autocomplete="organization-title"></div>
             </div>
           </div>
           <div class="f"><label for="fMsg"><span id="msgLabel" data-en="A few words about yourself">Кілька слів про себе</span> <span class="opt" data-en="(optional)">(необов’язково)</span></label><textarea id="fMsg" name="message" maxlength="1500"></textarea><div class="hint" id="msgHint"></div></div>
@@ -1149,11 +1202,11 @@ body.evp-open{overflow:hidden}
           <ol><li data-en="Your application goes to our coordinators.">Заявка потрапляє до координаторів.</li><li data-en="We will write to you when registration opens for an event you are interested in.">Ми пишемо вам, коли відкривається реєстрація на подію, що вас цікавить.</li><li data-en="If places are limited, we select participants and let you know the outcome.">Якщо місць мало, відбираємо учасників і пишемо про результат.</li></ol>
         </div>
         <div class="side-card">
-          <h3 data-en="Prefer to message us?">Простіше написати?</h3>
+          <h3 data-en="Rather not fill in the form?">Не хочете заповнювати форму?</h3>
           <ul class="side-links">
-            <li><a href="https://ig.me/m/path_of_science" target="_blank" rel="noopener"><b data-en="Message us on Instagram">Написати в Direct</b><small>@path_of_science</small></a></li>
-            <li><a href="https://t.me/science_woc" target="_blank" rel="noopener"><b data-en="Telegram channel">Telegram-канал</b><small data-en="announcements of new events">анонси нових подій</small></a></li>
-            <li><a href="https://linktr.ee/science_woc" target="_blank" rel="noopener"><b>Linktree</b><small data-en="registration for individual events">реєстрації на окремі події</small></a></li>
+            <li><a href="https://ig.me/m/path_of_science" target="_blank" rel="noopener"><b data-en="Message us on Instagram">Написати в Instagram</b><small>@path_of_science</small></a></li>
+            <li><a href="https://t.me/science_woc" target="_blank" rel="noopener"><b data-en="Follow announcements on Telegram">Стежити за анонсами в Telegram</b><small>@science_woc</small></a></li>
+            <li><a href="https://linktr.ee/science_woc" target="_blank" rel="noopener"><b>Linktree</b><small data-en="all our links">усі наші посилання</small></a></li>
           </ul>
         </div>
       </aside>
@@ -1165,7 +1218,7 @@ body.evp-open{overflow:hidden}
   <div class="wrap faq">
     <div class="faq-side">
       <h2 data-en="Frequently asked questions">Часті запитання</h2>
-      <p class="faq-ask"><span data-en="Didn’t find your answer?">Не знайшли відповіді?</span> <a href="https://ig.me/m/path_of_science" target="_blank" rel="noopener" data-en="Message us on Instagram">Напишіть нам у Direct</a></p>
+      <p class="faq-ask"><span data-en="Didn’t find your answer?">Не знайшли відповіді?</span> <a href="https://ig.me/m/path_of_science" target="_blank" rel="noopener" data-en="Message us on Instagram">Напишіть нам в Instagram</a></p>
     </div>
     <div id="faqList"></div>
   </div>
@@ -1180,14 +1233,14 @@ body.evp-open{overflow:hidden}
     <div class="foot-word" aria-hidden="true">Path of Science</div>
     <div class="foot-grid">
       <div><p class="foot-about" data-en="A research community open to everyone, from school pupils to established researchers. A project of the NGO ‘Wind of Change’ Initiative Group. Kyiv, Ukraine.">Наукова спільнота, відкрита для всіх: від школярів до науковців. Проєкт ГО «Ініціативна група „Вітер змін“». Київ, Україна.</p></div>
-      <div><h3 data-en="On this site">На сайті</h3><ul class="foot-nav"><li><a href="#who" data-en="Who it’s for">Для кого</a></li><li><a href="#formats" data-en="What we do">Що ми робимо</a></li><li><a href="#knorozov" data-en="Conferences">Конференції</a></li><li><a href="#events" data-en="Events">Події</a></li><li><a href="#about" data-en="About us">Про нас</a></li><li><a href="#partners" data-en="Partners">Партнери</a></li><li><a href="#faq" data-en="FAQ">Запитання</a></li><li><a href="#apply" data-en="Get involved">Подати заявку</a></li></ul></div>
-      <div><h3 data-en="Contact">Контакти</h3><ul><li><a href="https://www.instagram.com/path_of_science/" target="_blank" rel="noopener">Instagram: @path_of_science</a></li><li><a href="https://t.me/science_woc" target="_blank" rel="noopener" data-en="Telegram channel">Telegram-канал</a></li><li><a href="https://linktr.ee/science_woc" target="_blank" rel="noopener" data-en="Linktree with registration links">Linktree з реєстраціями</a></li><li><a href="https://ig.me/m/path_of_science" target="_blank" rel="noopener" data-en="Message us on Instagram">Написати в Direct</a></li></ul></div>
+      <div><h3 data-en="On this site">На сайті</h3><ul class="foot-nav"><li><a href="#who" data-en="Who it’s for">Для кого</a></li><li><a href="#formats" data-en="What we do">Що ми робимо</a></li><li><a href="#knorozov" data-en="Conferences">Конференції</a></li><li><a href="#events" data-en="Events">Події</a></li><li><a href="#about" data-en="About us">Про нас</a></li><li><a href="#partners" data-en="Who we’ve worked with">З ким працювали</a></li><li><a href="#faq" data-en="FAQ">Запитання</a></li><li><a href="#apply" data-en="Get involved">Долучитися</a></li></ul></div>
+      <div><h3 data-en="Contact">Контакти</h3><ul><li><a href="https://t.me/science_woc" target="_blank" rel="noopener">Telegram: @science_woc</a></li><li><a href="https://www.instagram.com/path_of_science/" target="_blank" rel="noopener">Instagram: @path_of_science</a></li><li><a href="https://ig.me/m/path_of_science" target="_blank" rel="noopener" data-en="Message us on Instagram">Написати в Instagram</a></li><li><a href="https://linktr.ee/science_woc" target="_blank" rel="noopener" data-en="All our links on Linktree">Усі посилання в Linktree</a></li></ul></div>
     </div>
-    <div class="foot-bottom"><span>© <span id="yr"></span> Path of Science</span><span data-en="Research, conferences, publications">Дослідження, конференції, публікації</span><a class="foot-lang" href="/en" hreflang="en" lang="en" data-en-href="/" data-en-hreflang="uk" data-en-lang="uk" data-en="Українська версія">English version</a></div>
+    <div class="foot-bottom"><span>© <span id="yr"></span> Path of Science</span><span data-en="Conferences, lectures and courses since 2021">Конференції, лекції та курси з 2021 року</span><a class="foot-lang" href="/en" hreflang="en" lang="en" data-en-href="/" data-en-hreflang="uk" data-en-lang="uk" data-en="Українська версія">English version</a></div>
   </div>
 </footer>
 
-<div class="mobile-cta off"><a class="btn btn-gold" href="#apply" data-en="Get involved">Подати заявку</a></div>
+<div class="mobile-cta off"><a class="btn btn-gold" href="#apply" data-en="Get involved">Долучитися</a></div>
 
 <script>
 /* =====================================================================
@@ -1198,6 +1251,7 @@ body.evp-open{overflow:hidden}
 const DATA = {
   ig: "https://www.instagram.com/path_of_science/",
   dm: "https://ig.me/m/path_of_science",
+  tg: "https://t.me/science_woc",
 
   /* Адреса веб-застосунку Google Apps Script, куди летять заявки (Таблиця + Telegram).
      Якщо порожньо або сервер недоступний — форма готує текст і відкриває Direct. */
@@ -1206,10 +1260,10 @@ const DATA = {
   /* Анонс найближчої події. Блок сам ховається в момент until (дата й час за Києвом). Порожній масив — анонсу немає. */
   upcoming: [
     { until:"2026-12-18T09:00:00+02:00", regUntil:"2026-12-15T23:59:59+02:00", tag:"V Міжнародна конференція пам’яті Юрія Кнорозова", title:"Україна – Латинська Америка: українські студії та дипломатія знань", short:"V конференція пам’яті Кнорозова, 18–19 грудня",
-      text:"П’ята, ювілейна конференція пам’яті Юрія Кнорозова. Говоритимемо про академічну співпрацю та дипломатію знань між Україною й Латинською Америкою. Ключова панель: «Українські студії в Латинській Америці: досвід, виклики та перспективи».",
+      text:"Говоритимемо про академічну співпрацю та дипломатію знань між Україною й Латинською Америкою. Ключова панель: «Українські студії в Латинській Америці: досвід, виклики та перспективи».",
       meta:[["Коли","18–19 грудня 2026, відкриття 18 грудня о 16:00"],["Де","Київ і онлайн"],["Реєстрація","доповідачі й слухачі, до 15 грудня"],["Збірник","матеріали до 31 грудня, за бажанням"]],
-      cta:"Зареєструватися", heroCta:"Реєстрація на конференцію 18–19 грудня", formNote:"На конференцію 18–19 грудня реєстрація окрема, до 15 грудня.", url:"https://forms.gle/d27a11WjNejwUasb8", post:"p/DgpSnXzDSXQ",
-      en:{ tag:"5th International Conference in Memory of Yuri Knorozov", title:"Ukraine – Latin America: Ukrainian Studies and Knowledge Diplomacy", short:"5th Knorozov conference, 18–19 December", text:"The fifth conference in the Knorozov series. We will discuss academic cooperation and knowledge diplomacy between Ukraine and Latin America. Key panel: ‘Ukrainian Studies in Latin America: Experiences, Challenges and Prospects’.", meta:[["When","18–19 December 2026, opening at 16:00 Kyiv time on 18 December"],["Where","Kyiv and online"],["Registration","presenters and attendees, until 15 December"],["Proceedings","papers by 31 December, optional"]], cta:"Register", heroCta:"Register for the conference on 18–19 December", formNote:"The conference on 18–19 December has its own registration, open until 15 December." } }
+      cta:"Зареєструватися", heroCta:"Реєстрація на конференцію 18–19 грудня", formNote:"Ця форма не реєструє на конференцію 18–19 грудня: на неї окрема реєстрація, до 15 грудня включно.", url:"https://forms.gle/d27a11WjNejwUasb8", post:"p/DgpSnXzDSXQ",
+      en:{ tag:"5th International Conference in Memory of Yuri Knorozov", title:"Ukraine – Latin America: Ukrainian Studies and Knowledge Diplomacy", short:"5th Knorozov conference, 18–19 December", text:"We will discuss academic cooperation and knowledge diplomacy between Ukraine and Latin America. Key panel: ‘Ukrainian Studies in Latin America: Experiences, Challenges and Prospects’.", meta:[["When","18–19 December 2026, opening at 16:00 Kyiv time on 18 December"],["Where","Kyiv and online"],["Registration","presenters and attendees, until 15 December"],["Proceedings","papers by 31 December, optional"]], cta:"Register", heroCta:"Register for the conference on 18–19 December", formNote:"This form doesn’t register you for the conference on 18–19 December. It has its own registration, which closes on 15 December." } }
   ],
 
   /* Події. Нову подію додавай зверху. kind: conf | dip | lec | course. date — РРРР-ММ-ДД. */
@@ -1288,17 +1342,17 @@ const DATA = {
      Куди веде рядок: href і, за потреби, filter (показати в архіві події цього виду) або mode (увімкнути у формі «Співпрацю» чи «Хочу на подію»).
      goNext — інший підпис і перехід на анонс, поки на найближчу подію відкрита реєстрація. */
   audiences: [
-    { id:"pupils", hue:"gold", title:"Школярам і ліцеїстам", chip:"школярів", text:"Якщо вам цікаві історія, міжнародні відносини, політика чи право, почніть із відкритої лекції: вхід вільний, потрібна лише реєстрація.", go:"Які лекції вже були", href:"#events", filter:"lec",
+    { id:"pupils", hue:"red", title:"Школярам і ліцеїстам", chip:"школярів", text:"Якщо вам цікаві історія, міжнародні відносини, політика чи право, почніть із відкритої лекції: вхід вільний, потрібна лише реєстрація.", go:"Які лекції вже були", href:"#filters", filter:"lec",
       en:{ title:"School pupils", chip:"school pupils", text:"If you are interested in history, international relations, politics or law, start with an open lecture: admission is free, you only need to register.", go:"See past lectures" } },
-    { id:"students", hue:"red", title:"Студентам", chip:"студентів", text:"Будь-якого університету та спеціальності. Подайте тези, виступіть у фаховій секції, отримайте сертифікат і публікацію у збірнику.", go:"Наші конференції", href:"#events", filter:"conf",
+    { id:"students", hue:"gold", title:"Студентам", chip:"студентів", text:"Будь-якого університету та спеціальності. Подайте тези, виступіть у фаховій секції, отримайте сертифікат і публікацію у збірнику.", go:"Наші конференції", href:"#filters", filter:"conf",
       en:{ title:"Students", chip:"students", text:"From any university and any subject. Submit an abstract, speak in a thematic session, and receive a certificate and a publication in the book of abstracts.", go:"Our conferences" } },
     { id:"phd", hue:"violet", title:"Аспірантам і молодим дослідникам", chip:"аспірантів", text:"На міжнародних конференціях вашу доповідь почують дослідники з України та з-за кордону, а тези вийдуть у збірнику. З часом можна стати модератором секції.", go:"Конференція пам’яті Кнорозова", href:"#knorozov",
       en:{ title:"PhD students and early-career researchers", chip:"PhD students", text:"At our international conferences your paper is heard by researchers from Ukraine and abroad, and your abstract is published. In time, you can go on to chair a session.", go:"The Knorozov conference" } },
     { id:"academics", hue:"ultra", title:"Науковцям і викладачам", chip:"науковців і викладачів", text:"Виступіть із доповіддю чи відкритою лекцією, запропонуйте спільну секцію, запросіть на подію своїх студентів або учнів. У наших конференціях уже брали участь науковці й викладачі з різних міст і країн.", go:"Запропонувати виступ", href:"#apply", mode:"partner",
       en:{ title:"Researchers and lecturers", chip:"researchers and lecturers", text:"Give a paper or an open lecture, propose a joint session, or bring your students along. Researchers and lecturers from different cities and countries have already taken part in our conferences.", go:"Propose a talk" } },
-    { id:"public", hue:"teal", title:"Державним службовцям і фахівцям", chip:"державних службовців", text:"Курси та інтенсиви про те, як працюють держава, адвокація та зовнішня політика. Інтенсив з адвокації в Ужгороді ми проводили для молоді, тих, хто працює з молоддю, і представників місцевого самоврядування.", go:"Курси, які вже відбулися", href:"#events", filter:"course",
+    { id:"public", hue:"jade", title:"Державним службовцям і фахівцям", chip:"державних службовців", text:"Курси та інтенсиви про те, як працюють держава, адвокація та зовнішня політика. Інтенсив з адвокації в Ужгороді ми проводили для молоді, тих, хто працює з молоддю, і представників місцевого самоврядування.", go:"Курси, які вже відбулися", href:"#filters", filter:"course",
       en:{ title:"Civil servants and professionals", chip:"civil servants", text:"Short courses on how the state, advocacy and foreign policy work. We ran our advocacy course in Uzhhorod for young people, youth workers and local government representatives.", go:"See past courses" } },
-    { id:"everyone", hue:"jade", title:"Тим, хто хоче знати більше", chip:"тих, хто хоче знати більше", text:"Не обов’язково вчитися чи працювати в університеті. Відкриті лекції, дискусії та вебінари доступні за реєстрацією, частина подій відбувається онлайн, участь безкоштовна.", go:"Залишити контакт", href:"#apply", mode:"event",
+    { id:"everyone", hue:"teal", title:"Тим, хто хоче знати більше", chip:"тих, хто хоче знати більше", text:"Не обов’язково вчитися чи працювати в університеті. Відкриті лекції, дискусії та вебінари доступні за реєстрацією, частина подій відбувається онлайн, участь безкоштовна.", go:"Залишити контакт", href:"#apply", mode:"event",
       en:{ title:"Anyone who wants to know more", chip:"anyone who wants to know more", text:"You don’t have to study or work at a university. Open lectures, discussions and webinars are available on registration, some events are held online, and taking part is free.", go:"Leave your details" } },
     { id:"partners", hue:"night", title:"Експертам та організаціям", chip:"експертів та організації", text:"Аналітичним центрам, фондам, університетам, посольствам, медіа. Разом проводимо конференції, лекції та курси: запропонуйте тему, формат або спікера.", go:"Запропонувати співпрацю", href:"#apply", mode:"partner",
       en:{ title:"Experts and organisations", chip:"experts and organisations", text:"Think tanks, foundations, universities, embassies and media. We run conferences, lectures and courses together: suggest a topic, a format or a speaker.", go:"Propose a partnership" } }
@@ -1306,8 +1360,8 @@ const DATA = {
 
   /* Формати. hue: колір крапки, ті самі назви, що й в audiences. go: куди веде приклад, подія #/podiia/РРРР-ММ-ДД або розділ. */
   formats: [
-    { hue:"gold", go:"#knorozov", title:"Міжнародні наукові конференції", text:"Подайте тези, виступіть перед дослідниками з України та з-за кордону, обговоріть свою роботу у фаховій секції. Можна прийти й слухачем.", ex:"Щорічна конференція пам’яті Юрія Кнорозова: у грудні 2026 року відбудеться вп’яте.",
-      en:{ title:"International academic conferences", text:"Submit an abstract, present your research to scholars from Ukraine and abroad, and discuss your work in a thematic session. You are also welcome simply to attend.", ex:"the annual conference in memory of Yuri Knorozov, held for the fifth time in December 2026." } },
+    { hue:"gold", go:"#knorozov", title:"Міжнародні наукові конференції", text:"Подайте тези, виступіть перед дослідниками з України та з-за кордону, обговоріть свою роботу у фаховій секції. Можна прийти й слухачем.", ex:"Конференція пам’яті Юрія Кнорозова, щороку з 2022 року.",
+      en:{ title:"International academic conferences", text:"Submit an abstract, present your research to scholars from Ukraine and abroad, and discuss your work in a thematic session. You are also welcome simply to attend.", ex:"the conference in memory of Yuri Knorozov, held every year since 2022." } },
     { hue:"violet", go:"#/podiia/2022-11-25", title:"Збірники та публікації", text:"За підсумками конференцій видаємо збірники тез. Для багатьох учасників це перша наукова публікація.", ex:"Збірник тез конференції «Україна – Латинська Америка: 30 років співпраці» із ISBN.",
       en:{ title:"Books of abstracts and publications", text:"We publish books of abstracts from our conferences. For many participants, this is their first academic publication.", ex:"the book of abstracts from ‘Ukraine – Latin America: 30 Years of Cooperation’, with an ISBN." } },
     { hue:"red", go:"#/podiia/2026-05-13", title:"Відкриті лекції та дискусії", text:"Запрошуємо до університету дослідників, аналітиків і журналістів. Послухати їх може кожен: вхід вільний за реєстрацією.", ex:"«Чи ефективна ООН сьогодні?», травень 2026.",
@@ -1329,39 +1383,40 @@ const DATA = {
       en:{ b:"Registered as an NGO", s:"The ‘Wind of Change’ Initiative Group becomes a non-governmental organisation." } },
     { t:"2025", b:"Меморандум із ГО «Науковці»", s:"Стратегічне партнерство для спільних освітніх і наукових проєктів.",
       en:{ b:"Memorandum with the NGO Naukovci", s:"A strategic partnership for joint educational and research projects." } },
-    { t:"2026", b:"«Курс молодого політика»", s:"Перший власний курс, за підтримки Youth Connect for Ukraine.",
-      en:{ b:"The Young Politician’s Course", s:"The first course we designed ourselves, supported by Youth Connect for Ukraine." } },
+    { t:"2026", b:"«Курс молодого політика»", s:"Перший власний курс, за підтримки British Council у межах Youth Connect for Ukraine.",
+      en:{ b:"The Young Politician’s Course", s:"The first course we designed ourselves, supported by the British Council through Youth Connect for Ukraine." } },
     { t:"2026", b:"П’ята конференція пам’яті Кнорозова", s:"18–19 грудня, Київ і онлайн.",
       en:{ b:"The fifth Knorozov conference", s:"18–19 December, Kyiv and online." } }
   ],
 
-  /* Партнери. logo — файл img/partners/<logo>.jpg (150×150), zoom — збільшити лого в колі, mono і tone — монограма й колір, якщо лого немає.
+  /* Організації, з якими ми працювали. logo: файл img/partners/<logo>.jpg (150×150), zoom: збільшити лого в колі, mono і tone: монограма й колір, якщо лого немає.
+     note: спершу хто це, якщо назва цього не пояснює, далі що ми робили разом. Лише те, що підтверджують події вище, і з крапкою в кінці, щоб підписи лишалися в одному стилі.
      У Casa Iberoamericana свого логотипа немає: casa-iberoamericana.jpg — умовний значок, намальований для сайту; замінити, коли центр дасть офіційний. */
   partners: [
-    { mono:"КНУ", ring:"КИЇВСЬКИЙ НАЦІОНАЛЬНИЙ УНІВЕРСИТЕТ · ІМЕНІ ТАРАСА ШЕВЧЕНКА ·", logo:"knuuni", name:"КНУ імені Тараса Шевченка", note:"Співорганізатор конференції пам’яті Кнорозова і місце більшості наших подій", tone:"navy",
-      en:{ name:"Taras Shevchenko National University of Kyiv", note:"Co-organiser of the Knorozov conference and the venue for most of our events" } },
-    { mono:"BC", ring:"BRITISH COUNCIL · YOUTH CONNECT FOR UKRAINE ·", logo:"uabritish", name:"British Council Ukraine", note:"Підтримка «Курсу молодого політика» в межах Youth Connect for Ukraine", tone:"ultra",
-      en:{ name:"British Council Ukraine", note:"Supported the Young Politician’s Course through Youth Connect for Ukraine" } },
-    { mono:"УП", ring:"РАДА ЗОВНІШНЬОЇ ПОЛІТИКИ · УКРАЇНСЬКА ПРИЗМА ·", logo:"ukrainian-prism", zoom:1.22, name:"Рада зовнішньої політики «Українська призма»", note:"Співорганізатор лекцій і конференцій", tone:"gold",
-      en:{ name:"Foreign Policy Council ‘Ukrainian Prism’", note:"Co-organiser of lectures and conferences" } },
-    { mono:"SC", ring:"SERPENS CENTER · FOR INTERNATIONAL SECURITY ·", logo:"serpens", name:"Serpens Center for International Security", note:"Колишній Snake Island Institute. Презентація звіту «The Values Index»", tone:"wine",
-      en:{ name:"Serpens Center for International Security", note:"Formerly the Snake Island Institute. Presented its report ‘The Values Index’ with us" } },
-    { mono:"ВМЦ", ring:"ВСЕУКРАЇНСЬКИЙ МОЛОДІЖНИЙ ЦЕНТР · ДЕРЖАВНА УСТАНОВА ·", logo:"allukryouthcenter", name:"Всеукраїнський молодіжний центр", note:"Блок «Курсу молодого політика»", tone:"navy",
-      en:{ name:"All-Ukrainian Youth Centre", note:"Ran a session of the Young Politician’s Course" } },
-    { mono:"CI", ring:"CASA IBEROAMERICANA · КНУ ІМЕНІ ТАРАСА ШЕВЧЕНКА ·", logo:"casa-iberoamericana-official", name:"Центр «Casa Iberoamericana»", note:"Центр латиноамериканських та іберійських студій КНУ, співорганізатор конференції пам’яті Кнорозова", tone:"wine",
-      en:{ name:"Casa Iberoamericana Centre", note:"KNU’s centre for Latin American and Iberian studies, co-organiser of the Knorozov conference" } },
-    { mono:"ФП", ring:"ФОНД ПРЕЗИДЕНТА УКРАЇНИ · ОСВІТА · НАУКА · СПОРТ ·", logo:"presidentfund", name:"Фонд Президента України з підтримки освіти, науки та спорту", note:"Співорганізатор V конференції пам’яті Кнорозова", tone:"ultra",
-      en:{ name:"Fund of the President of Ukraine for the Support of Education, Science and Sports", note:"Co-organiser of the fifth Knorozov conference" } },
-    { mono:"УСЛ", logo:"usl-org-ua", zoom:1.3, name:"Українська студентська ліга", note:"Співорганізатор конференцій про відбудову України та студентське самоврядування",
-      en:{ name:"Ukrainian Student League", note:"Co-organiser of conferences on rebuilding Ukraine and student self-government" } },
-    { mono:"НТ", logo:"lnu-science", name:"Наукове товариство студентів та аспірантів ЛНУ імені Івана Франка", note:"Інформаційний партнер конференцій для студентів і аспірантів",
-      en:{ name:"Scientific Society of Students and PhD Students, Ivan Franko National University of Lviv", note:"Media partner for our student and PhD conferences" } },
-    { mono:"Н", logo:"naukovci", name:"ГО «Науковці»", note:"Меморандум про стратегічне партнерство, жовтень 2025",
-      en:{ name:"NGO Naukovci", note:"Strategic partnership memorandum, October 2025" } },
-    { mono:"G4Y", logo:"gov4you", name:"Gov4You", note:"Національна програма для молоді, що будує кар’єру в публічному секторі",
-      en:{ name:"Gov4You", note:"A national programme for young people building careers in the public sector" } },
-    { mono:"РМВ", ring:"РАДА МОЛОДИХ ВЧЕНИХ · ІСТОРИЧНИЙ ФАКУЛЬТЕТ КНУ ·", logo:"rmvhist", name:"Рада молодих вчених історичного факультету КНУ", note:"Співорганізатор лекцій і конференцій", tone:"gold",
-      en:{ name:"Council of Young Scientists, Faculty of History, KNU", note:"Co-organiser of lectures and conferences" } }
+    { mono:"КНУ", ring:"КИЇВСЬКИЙ НАЦІОНАЛЬНИЙ УНІВЕРСИТЕТ · ІМЕНІ ТАРАСА ШЕВЧЕНКА ·", logo:"knuuni", name:"КНУ імені Тараса Шевченка", note:"Університет, де проходить більшість наших подій. Співорганізатор конференції пам’яті Кнорозова.", tone:"navy",
+      en:{ name:"Taras Shevchenko National University of Kyiv", note:"The university where most of our events take place. Co-organiser of the Knorozov conference." } },
+    { mono:"BC", ring:"BRITISH COUNCIL · YOUTH CONNECT FOR UKRAINE ·", logo:"uabritish", name:"British Council Ukraine", note:"Підтримка «Курсу молодого політика» в межах Youth Connect for Ukraine.", tone:"ultra",
+      en:{ name:"British Council Ukraine", note:"Support for the Young Politician’s Course through Youth Connect for Ukraine." } },
+    { mono:"УП", ring:"РАДА ЗОВНІШНЬОЇ ПОЛІТИКИ · УКРАЇНСЬКА ПРИЗМА ·", logo:"ukrainian-prism", zoom:1.22, name:"Рада зовнішньої політики «Українська призма»", note:"Співорганізатор V конференції пам’яті Кнорозова.", tone:"gold",
+      en:{ name:"Foreign Policy Council ‘Ukrainian Prism’", note:"Co-organiser of the fifth Knorozov conference." } },
+    { mono:"SC", ring:"SERPENS CENTER · FOR INTERNATIONAL SECURITY ·", logo:"serpens", name:"Serpens Center for International Security", note:"Аналітичний центр, колишній Snake Island Institute. Презентація звіту «The Values Index» у КНУ.", tone:"wine",
+      en:{ name:"Serpens Center for International Security", note:"A think tank, formerly the Snake Island Institute. Presentation of its report ‘The Values Index’ at KNU." } },
+    { mono:"ВМЦ", ring:"ВСЕУКРАЇНСЬКИЙ МОЛОДІЖНИЙ ЦЕНТР · ДЕРЖАВНА УСТАНОВА ·", logo:"allukryouthcenter", name:"Всеукраїнський молодіжний центр", note:"Державна установа. Співпраця в межах «Курсу молодого політика».", tone:"navy",
+      en:{ name:"All-Ukrainian Youth Centre", note:"A state institution. Collaboration on the Young Politician’s Course." } },
+    { mono:"CI", ring:"CASA IBEROAMERICANA · КНУ ІМЕНІ ТАРАСА ШЕВЧЕНКА ·", logo:"casa-iberoamericana-official", name:"Центр «Casa Iberoamericana»", note:"Центр латиноамериканських та іберійських студій КНУ. Співорганізатор конференції пам’яті Кнорозова.", tone:"wine",
+      en:{ name:"Casa Iberoamericana Centre", note:"KNU’s centre for Latin American and Iberian studies. Co-organiser of the Knorozov conference." } },
+    { mono:"ФП", ring:"ФОНД ПРЕЗИДЕНТА УКРАЇНИ · ОСВІТА · НАУКА · СПОРТ ·", logo:"presidentfund", name:"Фонд Президента України з підтримки освіти, науки та спорту", note:"Співорганізатор V конференції пам’яті Кнорозова.", tone:"ultra",
+      en:{ name:"Fund of the President of Ukraine for the Support of Education, Science and Sports", note:"Co-organiser of the fifth Knorozov conference." } },
+    { mono:"УСЛ", logo:"usl-org-ua", zoom:1.3, name:"Українська студентська ліга", note:"Співорганізатор конференції про роль студентського самоврядування у відбудові України.",
+      en:{ name:"Ukrainian Student League", note:"Co-organiser of the conference on the role of student self-government in rebuilding Ukraine." } },
+    { mono:"НТ", logo:"lnu-science", name:"Наукове товариство студентів та аспірантів ЛНУ імені Івана Франка", note:"Інформаційна підтримка наших конференцій для студентів і аспірантів.",
+      en:{ name:"Scientific Society of Students and PhD Students, Ivan Franko National University of Lviv", note:"Media support for our student and PhD conferences." } },
+    { mono:"Н", logo:"naukovci", name:"ГО «Науковці»", note:"Меморандум про стратегічне партнерство, жовтень 2025.",
+      en:{ name:"NGO Naukovci", note:"Strategic partnership memorandum, October 2025." } },
+    { mono:"G4Y", logo:"gov4you", name:"Gov4You", note:"Національна програма для молоді, що будує кар’єру в публічному секторі.",
+      en:{ name:"Gov4You", note:"A national programme for young people building careers in the public sector." } },
+    { mono:"РМВ", ring:"РАДА МОЛОДИХ ВЧЕНИХ · ІСТОРИЧНИЙ ФАКУЛЬТЕТ КНУ ·", logo:"rmvhist", name:"Рада молодих вчених історичного факультету КНУ", note:"Співорганізатор лекцій і конференцій.", tone:"gold",
+      en:{ name:"Council of Young Scientists, Faculty of History, KNU", note:"Co-organiser of lectures and conferences." } }
   ],
 
   faq: [
@@ -1369,6 +1424,8 @@ const DATA = {
       en:{ q:"Who can take part?", a:"Anyone interested in history, international relations, politics or law: senior school pupils, students of any university and subject, PhD students, researchers, lecturers, civil servants, and people who simply want to understand a topic better." } },
     { q:"Чи це платно?", a:"Ні. Участь у наших подіях безкоштовна.",
       en:{ q:"Do I have to pay?", a:"No. Taking part in our events is free." } },
+    { q:"Де стежити за анонсами?", a:"У Telegram-каналі <a href=\"https://t.me/science_woc\" target=\"_blank\" rel=\"noopener\">@science_woc</a> та в Instagram <a href=\"https://www.instagram.com/path_of_science/\" target=\"_blank\" rel=\"noopener\">@path_of_science</a>.",
+      en:{ q:"Where do you announce new events?", a:"In our Telegram channel, <a href=\"https://t.me/science_woc\" target=\"_blank\" rel=\"noopener\">@science_woc</a>, and on Instagram, <a href=\"https://www.instagram.com/path_of_science/\" target=\"_blank\" rel=\"noopener\">@path_of_science</a>." } },
     { q:"Чи потрібен науковий досвід, щоб виступити на конференції?", a:"Ні. Для багатьох учасників наша конференція стає першою. Вимоги до тез публікуємо разом з анонсом, а якщо щось незрозуміло, допоможемо.",
       en:{ q:"Do I need research experience to speak at a conference?", a:"No. For many participants, ours is their first conference. We publish the requirements for abstracts with each announcement, and if anything is unclear, we will help." } },
     { q:"Чи буде сертифікат і публікація?", a:"Учасники конференцій і курсів отримують сертифікати, а тези конференцій виходять у збірнику.",
@@ -1379,7 +1436,7 @@ const DATA = {
       en:{ q:"How do you choose participants when places are limited?", a:"For invitation-only meetings, including those with diplomats, we invite people who have already been actively involved in our conferences and lectures. So the best way to start is to submit an abstract or come to an open event." } },
     { q:"Чи можна приєднатися до команди організаторів?", a:"Зараз команду не розширюємо. Але долучитися до подій як учасник чи доповідач можна завжди: залиште заявку, і ми напишемо, коли відкриється реєстрація.",
       en:{ q:"Can I join the organising team?", a:"We are not expanding the team at the moment. But you can always take part in our events as a participant or a speaker: fill in the form and we will let you know when registration opens." } },
-    { q:"Ми хочемо зробити спільну подію. Куди писати?", a:"Оберіть «Співпраця» у <a href=\"#apply\">формі заявки</a> і коротко опишіть ідею або напишіть нам у <a href=\"https://ig.me/m/path_of_science\" target=\"_blank\" rel=\"noopener\">Direct</a>.",
+    { q:"Ми хочемо зробити спільну подію. Куди писати?", a:"Оберіть «Співпраця» у <a href=\"#apply\">формі заявки</a> і коротко опишіть ідею або напишіть нам в <a href=\"https://ig.me/m/path_of_science\" target=\"_blank\" rel=\"noopener\">Instagram</a>.",
       en:{ q:"We would like to hold a joint event. Who should we contact?", a:"Choose ‘Partnership’ in the <a href=\"#apply\">application form</a> and briefly describe your idea, or message us on <a href=\"https://ig.me/m/path_of_science\" target=\"_blank\" rel=\"noopener\">Instagram</a>." } }
   ]
 };
@@ -1411,7 +1468,7 @@ function nbsp(root) {
   const wide = innerWidth > 640;
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => !n.parentElement || n.parentElement.closest("script,style,svg,textarea,pre,select") || (wide && n.parentElement.closest(".hero h1")) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
   for (let n = w.nextNode(); n; n = w.nextNode()) {
-    const t = n.nodeValue, r = (EN ? t.replace(NB_EN, "$1$2\u00A0").replace(NB_PREFIX, "$1$2-\u2060") : t.replace(NB_SHORT, "$1$2\u00A0").replace(NB_SHORT, "$1$2\u00A0")).replace(/ +—/g, "\u00A0—").replace(/ +–(?=\s)/g, "\u00A0–").replace(/(Latin|Латинськ[а-яії]*) +(?=Americ|Америк)/g, "$1\u00A0").replace(/(\d) +(?=[^\s\d–—-])/g, "$1\u00A0").replace(/(\d)–(?=\d)/g, "$1\u2060–\u2060");
+    const t = n.nodeValue, tile = n.parentElement.closest(".gal"), r = (EN ? t.replace(NB_EN, "$1$2\u00A0").replace(NB_PREFIX, "$1$2-\u2060") : t.replace(NB_SHORT, "$1$2\u00A0").replace(NB_SHORT, "$1$2\u00A0")).replace(/ +—/g, "\u00A0—").replace(/ +–(?=\s)/g, "\u00A0–").replace(/(Latin|Латинськ[а-яії]*) +(?=Americ|Америк)/g, "$1\u00A0").replace(/(Юрі[яйюї]|пам’яті|честь|Yuri) +(?=Кнорозов|Knorozov)/g, tile ? "$1 " : "$1\u00A0").replace(/(^|[\s(«])(з|із)-(за|під|понад)/gi, "$1$2\u2060-\u2060$3").replace(/(\d) +(?=[^\s\d–—-])/g, "$1\u00A0").replace(/(\d)–(?=\d)/g, "$1\u2060–\u2060");
     if (r !== t) n.nodeValue = r;
   }
 }
@@ -1611,15 +1668,18 @@ const daysTo = iso => { const m = String(iso).match(/^(\d{4})-(\d\d)-(\d\d).*([+
   const d = open && u.regUntil ? daysTo(u.regUntil) : null;
   const left = d == null || d < 0 ? "" : d === 0 ? T("Сьогодні останній день реєстрації", "Last day to register") : d === 1 ? T("Реєстрація закривається завтра", "Registration closes tomorrow")
     : EN ? `${d} days left to register` : `До кінця реєстрації ${d} ${plural(d, "день", "дні", "днів")}`;
-  $("#nextCard").innerHTML = `<div class="next-main"><span class="next-tag">${esc(L(u, "tag"))}</span><h2 id="nextTitle">${EN ? esc(L(u, "title")) : "«" + esc(u.title) + "»"}</h2><p>${esc(L(u, "text"))}</p>${left ? `<div class="next-left">${left}</div>` : ""}</div>
+  $("#nextCard").innerHTML = `<div class="next-main"><h2 id="nextTitle"><span class="next-tag">${esc(L(u, "tag"))}</span> ${EN ? esc(L(u, "title")) : "«" + esc(u.title) + "»"}</h2><p>${esc(L(u, "text"))}</p>${left ? `<div class="next-left">${left}</div>` : ""}</div>
     <div class="next-meta"><dl>${L(u, "meta").map(m => `<dt>${esc(m[0])}</dt><dd>${esc(m[1])}</dd>`).join("")}</dl>
     ${open ? `<a class="btn btn-ultra" href="${u.url}" target="_blank" rel="noopener">${esc(L(u, "cta"))}</a>
     <small>${T("Форма відкриється в Google Forms.", "The form opens in Google Forms.")}</small>` : `<a class="btn btn-line" href="${postUrl(u.post)}" target="_blank" rel="noopener">${T("Програма й деталі в Instagram", "Programme and details on Instagram")}</a>
-    <small>${T("Реєстрацію завершено. Дякуємо всім, хто подався!", "Registration has closed. Thank you to everyone who registered.")}</small>`}</div>`;
+    <small>${T("Реєстрацію закрито. Дякуємо всім, хто зареєструвався.", "Registration has closed. Thank you to everyone who registered.")}</small>`}</div>`;
   $("#next").hidden = false;
+  /* коли лінія відриву горизонтальна, вирізи ставимо на її висоту: вона залежить від довжини тексту */
+  const card = $("#nextCard"), meta = $(".next-meta", card);
+  if ("ResizeObserver" in window) new ResizeObserver(() => card.style.setProperty("--tear", meta.offsetTop + "px")).observe(card);
   if (open) {
     const c = $("#heroCta"); c.href = "#next"; c.textContent = L(u, "heroCta") || T("Зареєструватися на конференцію", "Register for the conference");
-    if (u.formNote) $("#formNote").innerHTML = `${esc(L(u, "formNote"))} <a href="#next">${T("Форма в анонсі вище", "The form is in the announcement above")}</a>`;
+    if (u.formNote) $("#formNote").innerHTML = `${esc(L(u, "formNote"))} <a href="#next">${T("Перейти до реєстрації", "Go to registration")}</a>`;
   }
 })();
 
@@ -1685,19 +1745,23 @@ mqS.addEventListener && mqS.addEventListener("change", () => { if (!evAll) drawE
 drawEvents();
 
 /* шлях спільноти */
-$("#road").innerHTML = DATA.road.map((r, i) => `<li style="--i:${i}"><time>${r.t}</time><b>${L(r, "b")}</b><span>${L(r, "s")}</span></li>`).join("");
+/* у підписах назви латиницею не рвуться посередині: «Snake Island Institute», «Youth Connect for Ukraine» */
+const brand = s => EN ? s : s.replace(/([A-Za-z’]+) (?=[A-Za-z])/g, "$1\u00A0");
+$("#road").innerHTML = DATA.road.map((r, i) => `<li style="--i:${i}"><time>${r.t}</time><b>${L(r, "b")}</b><span>${brand(L(r, "s"))}</span></li>`).join("");
+/* лінія шляху закінчується на останній точці, а не під текстом останнього пункту */
+(() => { const road = $("#road"); if ("ResizeObserver" in window) new ResizeObserver(() => road.style.setProperty("--tail", road.lastElementChild.offsetHeight - 14 + "px")).observe(road); })();
 
 /* печатки партнерів */
-$("#seals").innerHTML = DATA.partners.map(p => `<li><span class="lg${p.logo?"":" t-"+(p.tone||"navy")}" aria-hidden="true">${p.logo?`<img src="img/partners/${p.logo}.jpg" alt="" width="60" height="60" loading="lazy" decoding="async"${p.zoom?` style="transform:scale(${p.zoom})"`:""}>`:`<i>${esc(p.mono||"")}</i>`}</span><div><b>${esc(L(p, "name"))}</b><span>${esc(L(p, "note"))}</span></div></li>`).join("");
+$("#seals").innerHTML = DATA.partners.map(p => `<li><span class="lg${p.logo?"":" t-"+(p.tone||"navy")}" aria-hidden="true">${p.logo?`<img src="img/partners/${p.logo}.jpg" alt="" width="60" height="60" loading="lazy" decoding="async"${p.zoom?` style="transform:scale(${p.zoom})"`:""}>`:`<i>${esc(p.mono||"")}</i>`}</span><div><b>${esc(L(p, "name"))}</b><span>${brand(esc(L(p, "note")))}</span></div></li>`).join("");
 
 $("#faqList").innerHTML = DATA.faq.map(f => `<details><summary>${L(f, "q")}</summary><p>${L(f, "a")}</p></details>`).join("");
 $("#yr").textContent = new Date().getFullYear();
 nbsp(document.body);
 
-/* мобільна кнопка ховається, поки видно верх героя (фото, заголовок, кнопки), анонс, форму або футер: перший екран лишається чистим */
+/* мобільна кнопка ховається, поки видно верх героя (фото, заголовок, кнопки), анонс, форму, запитання або футер: перший екран лишається чистим, а від форми до кінця сторінки кнопка не блимає */
 (() => { const bar = $(".mobile-cta"), seen = new Set();
   const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); bar.classList.toggle("off", seen.size > 0); });
-  [".hero-copy", "#apply", "#next", ".foot"].forEach(q => { const el = $(q); el && io.observe(el); }); })();
+  [".hero-copy", "#apply", "#faq", "#next", ".foot"].forEach(q => { const el = $(q); el && io.observe(el); }); })();
 
 /* шапка: прозора над героєм, біла далі */
 const topEl = $("#top");
@@ -1921,7 +1985,7 @@ Object.entries(MAX).forEach(([k, n]) => { const el = form.elements[k]; if (el) e
 /* за 3 секунди форму не заповнити, тож сервер відкидає заявки, надіслані швидше; людину ми просто трохи притримуємо */
 const FORM_START = performance.now(), MIN_FILL_MS = 3000, DRAFT_TTL_MS = 864e5;
 /* значення опцій лишаються українськими, щоб у таблиці організаторів заявки з обох версій виглядали однаково */
-$("#fEvent").innerHTML = `<option value="">${T("Оберіть", "Choose")}</option>` + [["Наукова конференція (виступ з доповіддю)", "Academic conference (presenting a paper)"], ["Наукова конференція (слухачем)", "Academic conference (attending)"], ["Відкрита лекція або дискусія", "Open lecture or discussion"], ["Курс чи інтенсив", "Short course"], ["Усе, надсилайте анонси", "Everything: send me all announcements"]].map(([uk, en]) => `<option value="${uk}">${T(uk, en)}</option>`).join("");
+$("#fEvent").innerHTML = `<option value="">${T("Оберіть", "Choose")}</option>` + [["Конференція: виступити з доповіддю", "Conference: presenting a paper"], ["Конференція: прийти послухати", "Conference: just listening"], ["Відкрита лекція або дискусія", "Open lecture or discussion"], ["Курс чи інтенсив", "Short course"], ["Усе: надсилайте всі анонси", "Everything: send me all announcements"]].map(([uk, en]) => `<option value="${uk}">${T(uk, en)}</option>`).join("");
 const MODE = {
   event:   { title:"Подія", label:"Кілька слів про себе", hint:"Що вивчаєте чи чим займаєтеся і яка тема вам цікава.",
              en:{ title:"Event", label:"A few words about yourself", hint:"What you study or do, and the topic you are interested in." } },
@@ -1938,7 +2002,7 @@ function setMode(m) {
   if (!form.contact.value.trim() && ch.value !== want && (ch.value === "Telegram" || ch.value === "Email")) { ch.value = want; ch.dispatchEvent(new Event("change")); }
 }
 form.addEventListener("change", e => { if (e.target.name === "mode") setMode(e.target.value); saveDraft(); });
-$("#fChannel").addEventListener("change", e => { const c = $("#fContact"), em = e.target.value === "Email"; c.placeholder = em ? "name@example.com" : T("@нікнейм", "@username"); c.type = em ? "email" : "text"; });
+$("#fChannel").addEventListener("change", e => { const c = $("#fContact"), em = e.target.value === "Email"; c.placeholder = em ? "name@example.com" : e.target.value === "Telegram" ? T("@нікнейм або телефон", "@username or phone") : T("@нікнейм", "@username"); c.type = em ? "email" : "text"; c.autocomplete = em ? "email" : "nickname"; c.inputMode = em ? "email" : "text"; });
 function saveDraft() { try { const d = Object.fromEntries(new FormData(form)); delete d.website; d.mode = form.mode.value; d.savedAt = Date.now(); localStorage.setItem(DRAFT, JSON.stringify(d)); } catch (e) {} }
 /* чернетка живе добу: на спільному комп’ютері в університеті чуже ім’я й контакт не мають чекати наступного відвідувача */
 function loadDraft() { try { const d = JSON.parse(localStorage.getItem(DRAFT) || "null"); if (!d) return; if (!(Date.now() - d.savedAt < DRAFT_TTL_MS)) return localStorage.removeItem(DRAFT); delete d.savedAt; setMode(d.mode); Object.entries(d).forEach(([k, v]) => { const el = form.elements[k]; if (el && k !== "mode" && k !== "agree" && el.type !== "radio") el.value = v; }); $("#fChannel").dispatchEvent(new Event("change")); } catch (e) {} }
@@ -2001,12 +2065,12 @@ function done(kind, d) {
       <p>${EN
         ? (d.mode === "partner" ? `Thank you! We will reply ${to} soon.` : `Thank you, ${first}! We will message you ${to} when registration opens.`) + ` Your reference: ${d.id}.`
         : (d.mode === "partner" ? `Дякуємо! Відповімо ${to} найближчим часом.` : `Дякуємо, ${first}! Ми напишемо ${to}, коли відкриється реєстрація.`) + ` Номер заявки: ${d.id}.`}</p>
-      <div class="acts"><a class="btn btn-ultra" href="${DATA.ig}" target="_blank" rel="noopener">${T("Стежити за анонсами", "Follow our announcements")}</a><button class="btn btn-line" type="button" data-again="1">${T("Подати ще одну", "Send another")}</button></div>`;
+      <div class="acts"><a class="btn btn-ultra" href="${DATA.tg}" target="_blank" rel="noopener">${T("Підписатися в Telegram", "Follow on Telegram")}</a><a class="btn btn-line" href="${DATA.ig}" target="_blank" rel="noopener">Instagram</a><button class="btn btn-line" type="button" data-again="1">${T("Подати ще одну", "Send another")}</button></div>`;
   } else {
     res.innerHTML = `<div class="badge wait">${ICON_SEND}</div><h3>${T("Залишився один крок", "One more step")}</h3>
-      <p>${T("Сервер зараз не відповідає, тож надішліть заявку нам в Instagram. Натисніть кнопку нижче: текст скопіюється, а Direct відкриється в новій вкладці.", "Our server isn’t responding at the moment, so please send us your application on Instagram. Press the button below: the text will be copied and Instagram will open in a new tab.")}</p>
+      <p>${T("Сервер зараз не відповідає, тож надішліть заявку нам в Instagram. Натисніть кнопку нижче: текст скопіюється, а Instagram відкриється в новій вкладці.", "Our server isn’t responding at the moment, so please send us your application on Instagram. Press the button below: the text will be copied and Instagram will open in a new tab.")}</p>
       <pre id="appText">${esc(buildText(d))}</pre>
-      <div class="acts"><button class="btn btn-ultra" type="button" data-send>${T("Скопіювати та відкрити Direct", "Copy and open Instagram")}</button><button class="btn btn-line" type="button" data-copy>${T("Лише скопіювати", "Copy only")}</button></div>
+      <div class="acts"><button class="btn btn-ultra" type="button" data-send>${T("Скопіювати й відкрити Instagram", "Copy and open Instagram")}</button><button class="btn btn-line" type="button" data-copy>${T("Лише скопіювати", "Copy only")}</button></div>
       <p class="copy-note" id="copyNote" role="status"></p>
       <div class="acts"><button class="btn btn-line btn-sm" type="button" data-again="0">${T("Повернутися до форми", "Back to the form")}</button></div>`;
   }
