@@ -308,6 +308,9 @@ body.menu-open .top .lang-sw{border-color:rgba(127,140,180,.42)}
 }
 @media(forced-colors:active){.h1-a,.h1-b{background:none;color:CanvasText;filter:none}}
 .hero-side .lead{color:#CDD3EA;font-size:19px;max-width:640px}
+/* на телефоні вступ коротший: що, де і що безкоштовно. Решту розповідають «Кому тут буде цікаво» і «Про нас» */
+.lead-short{display:none}
+@media(max-width:640px){.hero-side .lead-full{display:none}.hero-side .lead-short{display:inline}}
 .hero-act{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 .hero-act .btn{max-width:100%;min-height:58px;white-space:normal;text-align:center}
 /* у кнопці реєстрації дата йде другим, дрібнішим рядком: кнопка завжди на два рядки й однакова з сусідньою */
@@ -1340,7 +1343,7 @@ body.evp-open{overflow:hidden}
       <h1><span class="vh">Path of Science. </span><span class="h1-a" data-en="Science is open.">Наука відкрита.</span> <span class="h1-b" data-en="Come in.">Заходьте.</span></h1>
       </div>
       <div class="hero-side">
-        <p class="lead" data-en="Path of Science runs international conferences, open lectures and short courses where researchers, analysts and diplomats talk about history, politics and international relations. We meet in Kyiv and other cities, and you can also join online. Taking part is free for everyone, from school pupils to established researchers.">Path of Science проводить міжнародні конференції, відкриті лекції та курси, де дослідники, аналітики й дипломати говорять про історію, політику та міжнародні відносини. Зустрічаємося в Києві та інших містах, а долучитися можна й онлайн. Участь безкоштовна для всіх, від школярів до науковців.</p>
+        <p class="lead"><span class="lead-full" data-en="Path of Science runs international conferences, open lectures and short courses where researchers, analysts and diplomats talk about history, politics and international relations. We meet in Kyiv and other cities, and you can also join online. Taking part is free for everyone, from school pupils to established researchers.">Path of Science проводить міжнародні конференції, відкриті лекції та курси, де дослідники, аналітики й дипломати говорять про історію, політику та міжнародні відносини. Зустрічаємося в Києві та інших містах, а долучитися можна й онлайн. Участь безкоштовна для всіх, від школярів до науковців.</span><span class="lead-short" data-en="Path of Science runs international conferences, open lectures and short courses on history, politics and international relations. We meet in Kyiv, other cities and online, and taking part is free.">Path of Science проводить міжнародні конференції, відкриті лекції та курси з історії, політики й міжнародних відносин. Зустрічаємося в Києві, інших містах і онлайн, участь безкоштовна.</span></p>
         <div class="hero-act">
           <a class="btn btn-gold" href="#apply" id="heroCta" data-en="Get involved">Долучитися</a>
           <a class="btn btn-ghost" href="#events" data-en="All events">Усі події</a>
