@@ -58,7 +58,8 @@ if (ldUk) parseLd(ldUk[1], "the JSON-LD");
 if (ldEn) parseLd(ldEn[1], 'the English JSON-LD (id="ld-en")');
 if (ldUk && ldEn) {
   // Посилання однакові в обох мовах. Якщо їх поправили лише в одному графі, /en описує організацію інакше.
-  const links = text => JSON.stringify(JSON.parse(text)).match(/https:\/\/[^"]+/g)?.sort().join(" ");
+  // Адреси сторінок і картинок англійською ведуть на /en і на -en.jpg, тож при порівнянні їх зводимо до українських
+  const links = text => JSON.stringify(JSON.parse(text)).match(/https:\/\/[^"]+/g)?.map(u => u.replace(/^(https:\/\/pathscience\.me\/)en(?=$|[#?])/, "$1").replace(/-en(\.jpg)$/, "$1")).sort().join(" ");
   if (links(ldUk[1]) !== links(ldEn[1])) console.warn('en.html: links in the English JSON-LD (id="ld-en") differ from the Ukrainian ones');
   html = html.replace(LD_EN, "").replace(LD_UK, () => `<script type="application/ld+json">${ldEn[1]}</script>`);
 } else if (ldUk) console.warn('en.html: no English JSON-LD (id="ld-en") in index.html, the Ukrainian one is used');
