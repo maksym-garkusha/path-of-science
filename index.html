@@ -2061,6 +2061,11 @@ const daysTo = iso => { const m = String(iso).match(/^(\d{4})-(\d\d)-(\d\d).*([+
   if ("ResizeObserver" in window) new ResizeObserver(() => card.style.setProperty("--tear", meta.offsetTop + "px")).observe(card);
   if (open) {
     const c = $("#heroCta"); c.href = "#next"; c.textContent = L(u, "heroCta") || T("Зареєструватися на конференцію", "Register for the conference");
+    /* поки триває реєстрація, кнопки в шапці, у меню й на панелі телефона теж ведуть до неї: на сторінці одна головна дія. Потім вони знову «Долучитися» */
+    const reg = (q, t) => $$(q).forEach(a => { a.href = "#next"; a.textContent = t; });
+    reg(".top-act .btn-sm", T("Реєстрація", "Register"));
+    reg(".nav-cta, .mobile-cta .btn", T("Реєстрація на конференцію", "Register for the conference"));
+    $(".mobile-cta").setAttribute("aria-label", T("Швидкий перехід до реєстрації", "Quick link to registration"));
     if (u.formNote) $("#formNote").innerHTML = `${esc(L(u, "formNote"))} <a href="#next">${T("Перейти до реєстрації", "Go to registration")}</a>`;
   }
 })();
