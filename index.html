@@ -696,24 +696,10 @@ body.menu-open .top .lang-sw{border-color:rgba(127,140,180,.42)}
 .evp .lead{font-size:18.5px;color:var(--ink);margin-top:22px}
 .evp-acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
 .evp-acts .btn{max-width:100%;white-space:normal;text-align:center}
-/* куди стежити за наступними подіями: рядок під квитком */
+/* куди стежити за наступними подіями */
 .evp-follow{flex:1 1 100%;margin-top:4px;color:var(--muted);font-size:15.5px}
 .evp-follow a{color:var(--ultra);font-weight:600;text-underline-offset:3px;padding:12px 0}
 .evp-follow a:focus-visible{padding:0}
-/* корінець квитка з першого екрана: веде до анонсу конференції, де й лежить єдина форма реєстрації */
-.evp-next{display:block;flex:1 1 100%;max-width:560px;border-radius:18px;color:var(--night);text-decoration:none}
-.evp-next>span{--stub:clamp(150px,32%,178px);display:grid;grid-template-columns:minmax(0,1fr) var(--stub);border-radius:18px;transition:transform .2s;
-  background:radial-gradient(420px 200px at 0% 0%,rgba(255,255,255,.7),rgba(255,255,255,0) 70%),linear-gradient(135deg,#FBEBC0,#F3D88C 62%,#EDC66E);box-shadow:inset 0 0 0 1px rgba(142,104,18,.2);
-  -webkit-mask:radial-gradient(circle 9px at calc(100% - var(--stub)) 0,#0000 8px,#000 9px) top/100% 51% no-repeat,radial-gradient(circle 9px at calc(100% - var(--stub)) 100%,#0000 8px,#000 9px) bottom/100% 51% no-repeat;
-  mask:radial-gradient(circle 9px at calc(100% - var(--stub)) 0,#0000 8px,#000 9px) top/100% 51% no-repeat,radial-gradient(circle 9px at calc(100% - var(--stub)) 100%,#0000 8px,#000 9px) bottom/100% 51% no-repeat}
-.evp-next:hover>span{transform:translateY(-2px)}
-.evp-next:focus-visible{border-radius:18px}
-.evp-tk{display:block;padding:18px 24px 20px}
-.evp-next small{display:block;font-size:13.5px;font-weight:700;color:#5E4408}
-.evp-next b{display:block;margin-top:2px;font-family:var(--fd);font-weight:600;font-size:19px;line-height:1.3;text-wrap:balance}
-.evp-go{display:flex;align-items:center;justify-content:center;gap:6px;padding:0 12px;border-left:2px dashed rgba(14,26,58,.28);font-weight:600;font-size:15.5px}
-.evp-go svg{width:17px;height:17px;flex:none;transition:transform .2s}
-.evp-next:hover .evp-go svg{transform:translateX(3px)}
 /* наприкінці сторінки сусідні події з прев’ю, щоб після фото було куди йти далі */
 .evp-nav{position:relative;border-top:1px solid var(--line)}
 .evp .evp-nav .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px;padding-top:40px;padding-bottom:64px}
@@ -736,8 +722,8 @@ body.menu-open .top .lang-sw{border-color:rgba(127,140,180,.42)}
   .evp-nav .nx{grid-template-columns:minmax(0,1fr) 96px}
   .evp-nav b{font-size:17px}
 }
-/* без анімацій прев’ю й квиток не зсуваються при наведенні: підказкою лишаються підкреслення й тло */
-@media(prefers-reduced-motion:reduce){.ev:hover .ev-pic img,.evp-nav a:hover img,.evp-next:hover>span,.evp-next:hover .evp-go svg{transform:none}}
+/* без анімацій прев’ю не зсуваються при наведенні: підказкою лишаються підкреслення й тло */
+@media(prefers-reduced-motion:reduce){.ev:hover .ev-pic img,.evp-nav a:hover img{transform:none}}
 body.evp-open{overflow:hidden}
 /* фото з події: ряди однакової висоти на всю ширину, кожне фото ціле, без обрізання. Ряди рахує galLayout() */
 .eg{background:var(--paper);padding:64px 0 72px;scroll-margin-top:24px}
@@ -1127,9 +1113,6 @@ body.evp-open{overflow:hidden}
   .tip{width:min(380px,calc(100% - 8px));grid-template-columns:68px minmax(0,1fr);gap:12px;padding:10px 14px 10px 10px}
   .tip b{-webkit-line-clamp:3}
   .evp-acts .btn{flex:1 1 100%}
-  .evp-next>span{grid-template-columns:minmax(0,1fr);-webkit-mask:none;mask:none}
-  .evp-tk{padding:16px 20px 14px}
-  .evp-go{justify-content:flex-start;min-height:48px;padding:0 20px;border-left:0;border-top:2px dashed rgba(14,26,58,.28)}
   .evp .evp-nav .wrap{grid-template-columns:minmax(0,1fr);gap:18px;padding-top:28px;padding-bottom:40px}
   .evp-nav .nx{grid-column:auto}
   .eg{padding:40px 0 48px}
@@ -2328,9 +2311,6 @@ function route() {
   const about = L(e, "about") || L(e, "text"), g = GAL[e.date];
   gal = g ? { date: e.date, show: D(e.show), sizes: g, n: g.length, title: L(e, "title"), short: L(e, "short") || L(e, "title"), hue: KHUE[e.kind], post: e.post } : null;
   evp.className = "evp h-" + KHUE[e.kind];
-  /* з минулої події читача ведемо на наступну: корінець квитка веде до анонсу, де єдина форма реєстрації */
-  const next = REG_OPEN ? `<a class="evp-next" href="#next"><span><span class="evp-tk"><small>${T("Наступна подія", "Next event")}</small><b>${esc(L(NEXT, "short") || L(NEXT, "tag"))}</b></span><span class="evp-go">${T("Реєстрація", "Registration")}${CHEV}</span></span></a>`
-    : `<a class="btn btn-ultra" href="#apply">${T("Хочу на наступну подію", "Tell me about the next event")}</a>`;
   evp.innerHTML = `<div class="evp-bar"><div class="wrap"><a class="evp-back" href="#events">${ICON_BACK}${T("Усі події", "All events")}</a><a class="evp-logo" href="#hero" aria-label="${T("Path of Science, на головну", "Path of Science, home page")}"><img src="img/brand/mark.svg" width="25" height="32" alt=""><span>Path of Science</span></a>${langLink(location.hash)}</div></div>
     <div class="wrap evp-in${e.img && !e.fit ? " wait" : ""}">
       ${e.img ? `<div class="evp-photo${e.fit ? " crop" : ""}"><img src="${IMG(e.img)}" alt="${esc(L(e, "title"))}"${e.fit ? ` style="object-position:50% ${e.fit}"` : ""}>${gal ? `<button class="evp-more" type="button">${ICON_PHOTOS}${EN ? `${gal.n} more ${pl(gal.n, "photo", "photos")}` : `Ще ${gal.n} фото`}</button>` : ""}</div>` : ""}
@@ -2338,7 +2318,7 @@ function route() {
         <p class="evp-meta"><span class="evp-kind k-${e.kind}">${KIND(e)}</span><time datetime="${e.date}">${D(e.show)}</time></p>
         <h1 id="evpTitle"${L(e, "title").length > 60 ? ' class="long"' : ""}>${esc(L(e, "title"))}</h1>
         ${about ? `<p class="lead">${esc(about)}</p>` : ""}
-        <div class="evp-acts">${next}${gal ? "" : IG(e.post, "", T("Допис в Instagram", "Instagram post"))}
+        <div class="evp-acts">${gal ? "" : IG(e.post, "", T("Допис в Instagram", "Instagram post"))}
           <p class="evp-follow">${T("Про наступні події пишемо в", "We post about upcoming events on")} <a href="${DATA.tg}" target="_blank" rel="noopener">Telegram</a> ${T("та", "and")} <a href="${DATA.ig}" target="_blank" rel="noopener">Instagram</a>.</p></div>
       </div>
     </div>${gal ? galHTML() : ""}
