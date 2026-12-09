@@ -1751,6 +1751,8 @@ const DATA = {
 /* ================= ЛОГІКА (нижче можна не чіпати) ================= */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+/* дати РРРР-ММ-ДД досить порівняти як рядки. localeCompare давав той самий порядок, але на слабкому телефоні сортування з ним забирало десятки мілісекунд */
+const cmp = (a, b) => a < b ? -1 : a > b ? 1 : 0;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
 /* мова сторінки. /en — англійська версія: en.html збирається з цього файлу під час деплою (tools/build-en.mjs).
    Статичні тексти беруться з атрибутів data-en, тексти з DATA — з полів en:{…}. */
@@ -1801,7 +1803,7 @@ const KHUE = { conf:"gold", lec:"red", course:"jade", dip:"ultra" };
 })();
 
 /* ===== шлях науки ===== */
-const evSorted = [...DATA.events].sort((a, b) => a.date.localeCompare(b.date));
+const evSorted = [...DATA.events].sort((a, b) => cmp(a.date, b.date));
 /* колір ореолу кожного виду, як у легенді */
 const KDOT = { conf:"#E2B44F", lec:"#FFA896", course:"#6BE0BF", dip:"#A3B4FF" };
 /* чотирипроменева зірка: наступна конференція на лінії й у підказці */
@@ -2082,7 +2084,7 @@ $("#whoList").innerHTML = DATA.audiences.map(a => {
 
 /* галерея: події з фото, спершу позначені feature, далі найсвіжіші */
 (() => {
-  const withImg = DATA.events.filter(e => e.img && e.g).sort((a, b) => (b.g - a.g) || b.date.localeCompare(a.date)).slice(0, 8);
+  const withImg = DATA.events.filter(e => e.img && e.g).sort((a, b) => (b.g - a.g) || cmp(b.date, a.date)).slice(0, 8);
   if (withImg.length < 3) return;
   $("#gal").innerHTML = withImg.map((e, i) => `<a href="${evHref(e)}"><figure><img src="${i === 0 ? IMG(e.img) : MID(e.img)}" alt="" loading="lazy" decoding="async"><figcaption><time datetime="${e.date}">${D(e.show)}</time><b>${esc(L(e, "short") || L(e, "title"))}</b></figcaption></figure></a>`).join("");
   $("#gallery").hidden = false;
@@ -2123,7 +2125,7 @@ function drawEvents() {
      тож тоді не міряємо: вимір посеред скрипта змусив би браузер верстати всю сторінку */
   if (evDrawn) { const on = $('[aria-pressed="true"]', evF), a = on.getBoundingClientRect(), r = evF.getBoundingClientRect();
   if (evF.scrollWidth > evF.clientWidth && (a.left < r.left + 44 || a.right > r.right - 44)) evF.scrollTo({ left: evF.scrollLeft + a.left - r.left - (r.width - a.width) / 2, behavior: reduce ? "auto" : "smooth" }); }
-  let list = DATA.events.filter(e => evFilter === "all" || e.kind === evFilter).sort((a, b) => b.date.localeCompare(a.date));
+  let list = DATA.events.filter(e => evFilter === "all" || e.kind === evFilter).sort((a, b) => cmp(b.date, a.date));
   const lim = mqS.matches ? 5 : 8, hidden = Math.max(0, list.length - lim), total = list.length;
   if (!evAll) list = list.slice(0, lim);
   let html = "", y = "";
@@ -2218,7 +2220,7 @@ if (!reduce && "IntersectionObserver" in window) {
   const h = document.documentElement; h.style.scrollBehavior = "auto"; t.scrollIntoView(); h.style.scrollBehavior = ""; })();
 
 /* ================= СТОРІНКА ПОДІЇ (#/podiia/РРРР-ММ-ДД) ================= */
-const evp = $("#evp"), byDate = [...DATA.events].sort((a, b) => b.date.localeCompare(a.date));
+const evp = $("#evp"), byDate = [...DATA.events].sort((a, b) => cmp(b.date, a.date));
 let evpFrom = null;
 const ICON_BACK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>`;
 const langLink = h => `<div class="lang-sw" role="group" aria-label="${T("Мова сайту", "Site language")}"><a href="/${h}" hreflang="uk" lang="uk" aria-current="${!EN}">UA<span class="vh"> українська</span></a><a href="/en${h}" hreflang="en" lang="en" aria-current="${EN}">EN<span class="vh"> English</span></a></div>`;
