@@ -126,6 +126,15 @@
 .h-jade{--h:#12957C;--ht:#0C7260;--hl:#6BE0BF;--hs:#DFF4EE}
 .h-night{--h:#0E1A3A;--ht:#111C3D;--hl:#FFFFFF;--hs:#EEF0F6}
 *{margin:0;padding:0;box-sizing:border-box}
+/* сайт має власні темні секції, тож браузер не перефарбовує його у свою темну тему. Темні секції кажуть про себе самі:
+   смуги прокрутки й поля в них темні. Біла картка форми лишається світлою */
+:root{color-scheme:only light}
+.dark:not(.top),.lb{color-scheme:dark}
+.form{color-scheme:light}
+/* виділений текст у кольорах сайту: на білому й на темному читається однаково */
+::selection{background:var(--gold2);color:var(--night)}
+/* «жирніший за батька» в тексті вагою 600 дав би 900, а шрифти сайту мають до 700 */
+b,strong{font-weight:700}
 /* за краями прокрутки темно, як угорі й унизу сторінки. Якір стає впритул під шапку (76 px і стрічка 2 px): верхнє поле вже є в самих секціях */
 html{scroll-behavior:smooth;scroll-padding-top:78px;background:var(--night)}
 body{background:var(--white);color:var(--ink);font-family:var(--ft);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -163,27 +172,27 @@ body:not(.menu-open) .top.dark.lift{background:rgba(14,26,58,.72);backdrop-filte
 .logo img{width:32px;height:41px;flex:none;filter:drop-shadow(0 4px 14px rgba(226,180,79,.28))}
 .nav{display:flex;gap:4px}
 .nav a{padding:9px 15px;border-radius:999px;font-size:15.5px;font-weight:500;text-decoration:none;opacity:.82;transition:opacity .2s,background .2s;white-space:nowrap}
-.nav a:hover,.nav a[aria-current="true"]{opacity:1;background:rgba(127,140,180,.16)}
+.nav a[aria-current="true"]{opacity:1;background:rgba(127,140,180,.16)}@media(hover:hover){.nav a:hover{opacity:1;background:rgba(127,140,180,.16)}}
 .nav .nav-more,.nav-foot{display:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 26px;border-radius:999px;border:1.5px solid transparent;font-weight:600;font-size:16px;text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .2s,box-shadow .2s;white-space:nowrap;text-wrap:balance}
-.btn:hover{transform:translateY(-1px)}
+@media(hover:hover){.btn:hover{transform:translateY(-1px)}}
 .btn:active{transform:scale(.98)}
 .btn:disabled{cursor:progress;opacity:.7;transform:none;box-shadow:none}
 .btn-gold{background:linear-gradient(180deg,#F1CB6C,var(--gold));color:var(--night);box-shadow:0 14px 30px -14px rgba(226,180,79,.8),inset 0 1px 0 rgba(255,255,255,.45)}
-.btn-gold:hover{background:linear-gradient(180deg,#F8DD98,#EBC162);box-shadow:0 18px 36px -14px rgba(226,180,79,.95),inset 0 1px 0 rgba(255,255,255,.5)}
+@media(hover:hover){.btn-gold:hover{background:linear-gradient(180deg,#F8DD98,#EBC162);box-shadow:0 18px 36px -14px rgba(226,180,79,.95),inset 0 1px 0 rgba(255,255,255,.5)}}
 .btn-ultra{background:linear-gradient(180deg,#3F5BEA,#2A45CF);color:#fff;box-shadow:0 14px 30px -14px rgba(47,75,218,.85),inset 0 1px 0 rgba(255,255,255,.22)}
-.btn-ultra:hover{background:linear-gradient(180deg,#4560EC,#2F4BDA)}
+@media(hover:hover){.btn-ultra:hover{background:linear-gradient(180deg,#4560EC,#2F4BDA)}}
 .btn-ghost{border-color:rgba(255,255,255,.3);color:#fff;background:rgba(255,255,255,.05)}
-.btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.1)}
+@media(hover:hover){.btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.1)}}
 .btn-line{border-color:var(--line);color:var(--ink);background:#fff}
-.btn-line:hover{border-color:var(--ink)}
+@media(hover:hover){.btn-line:hover{border-color:var(--ink)}}
 .btn-sm{padding:10px 18px;font-size:15px}
 .top .btn-sm{background:linear-gradient(180deg,#F1CB6C,var(--gold));color:var(--night);box-shadow:0 10px 24px -12px rgba(226,180,79,.8),inset 0 1px 0 rgba(255,255,255,.45)}
 /* над героєм золота кнопка одна, реєстрація в самому герої. Кнопка шапки тут тиха і стає золотою, коли шапка біла */
 .top.dark .btn-sm{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.34);color:#fff;box-shadow:none}
-.top.dark .btn-sm:hover{background:rgba(255,255,255,.12);border-color:#fff}
+@media(hover:hover){.top.dark .btn-sm:hover{background:rgba(255,255,255,.12);border-color:#fff}}
 .burger{display:none;width:46px;height:46px;border:0;background:transparent;cursor:pointer;border-radius:999px}
-.burger span{display:block;width:22px;height:2px;background:currentColor;margin:5px auto;transition:.2s}
+.burger span{display:block;width:22px;height:2px;background:currentColor;margin:5px auto;transition:transform .2s,opacity .2s}
 .menu-open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
 .menu-open .burger span:nth-child(2){opacity:0}
 .menu-open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
@@ -194,7 +203,7 @@ body:not(.menu-open) .top.dark.lift{background:rgba(14,26,58,.72);backdrop-filte
 /* перемикач мови: обидві мови в одній капсулі, поточна залита */
 .lang-sw{display:inline-flex;align-items:center;height:38px;padding:3px;gap:2px;border-radius:999px;border:1.5px solid rgba(127,140,180,.42);font-size:13px;font-weight:600;letter-spacing:.06em;line-height:1;flex:none}
 .lang-sw a{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:100%;padding:0 10px;border-radius:999px;text-decoration:none;color:inherit;opacity:.7;transition:background .2s,color .2s,opacity .2s}
-.lang-sw a:hover{opacity:1;background:rgba(127,140,180,.16)}
+@media(hover:hover){.lang-sw a:hover{opacity:1;background:rgba(127,140,180,.16)}}
 .lang-sw a[aria-current="true"]{opacity:1;background:#fff;color:var(--night);cursor:default}
 .top.solid .lang-sw a[aria-current="true"],.evp-bar .lang-sw a[aria-current="true"]{background:var(--night);color:#fff}
 .top.solid .lang-sw,.evp-bar .lang-sw{border-color:rgba(127,140,180,.6)}
@@ -257,7 +266,7 @@ body.menu-open .top .lang-sw{border-color:rgba(127,140,180,.42)}
 .hero-social{display:flex;flex-wrap:wrap;align-items:center;column-gap:2px;margin-top:8px;font-size:15px;color:#9CA6C9}
 .hs-l{display:flex;align-items:center}
 .hero-social a{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 8px;border-radius:10px;color:#E4E8F6;font-weight:600;text-decoration:underline 1px rgba(255,255,255,.3);text-underline-offset:5px;transition:color .2s,text-decoration-color .2s}
-.hero-social a:hover{color:#fff;text-decoration-color:var(--gold2)}
+@media(hover:hover){.hero-social a:hover{color:#fff;text-decoration-color:var(--gold2)}}
 .hero-social svg{width:18px;height:18px;flex:none;color:var(--gold2)}
 /* кого запрошуємо: кожна мітка веде до свого рядка в розділі «Кому тут буде цікаво» */
 /* цифри: скляна картка під героєм. Згори її освітлює стрічка чотирьох кольорів, бо тут про всіх одразу */
@@ -283,9 +292,9 @@ body.menu-open .top .lang-sw{border-color:rgba(127,140,180,.42)}
 .coins{grid-area:c;display:flex;gap:10px}
 .coins span{flex:none;width:44px;height:44px;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 0 0 2px #17244C,0 0 0 3px rgba(244,216,143,.4);transition:box-shadow .2s}
 .coins img{display:block;width:100%;height:100%;object-fit:cover}
-.fx-p:hover{background:rgba(255,255,255,.04)}
-.fx-p:hover .fx-l{color:#fff}
-.fx-p:hover .coins span{box-shadow:0 0 0 2px #17244C,0 0 0 3px rgba(244,216,143,.85)}
+@media(hover:hover){.fx-p:hover{background:rgba(255,255,255,.04)}}
+@media(hover:hover){.fx-p:hover .fx-l{color:#fff}}
+@media(hover:hover){.fx-p:hover .coins span{box-shadow:0 0 0 2px #17244C,0 0 0 3px rgba(244,216,143,.85)}}
 .fx-p:focus-visible{outline-offset:-3px}
 
 /* ---------- шлях подій: лінія світла від першої конференції до наступної ---------- */
@@ -325,23 +334,23 @@ body.menu-open .top .lang-sw{border-color:rgba(127,140,180,.42)}
 #pathSvg .node .mk{transform-box:view-box}
 #pathSvg .halo{opacity:.7}
 #pathSvg .hit{fill:transparent}
-#pathSvg .node:is(:hover,:focus-visible,.on) .mk{transform:scale(1.35)}
-#pathSvg .node:is(:hover,:focus-visible,.on) .halo{opacity:1;transform:scale(1.45)}
+#pathSvg .node:is(:focus-visible,.on) .mk{transform:scale(1.35)}@media(hover:hover){#pathSvg .node:hover .mk{transform:scale(1.35)}}
+#pathSvg .node:is(:focus-visible,.on) .halo{opacity:1;transform:scale(1.45)}@media(hover:hover){#pathSvg .node:hover .halo{opacity:1;transform:scale(1.45)}}
 /* кільце фокусу лише з клавіатури і лише довкола позначки */
 #pathSvg .fr{fill:none;stroke:#fff;stroke-width:2;opacity:0;transform:scale(.85)}
 #pathSvg .node:focus-visible .fr{opacity:1;transform:none}
 /* номер конференції Кнорозова вибитий на її медалі; він поза посиланням і росте разом із медаллю */
 #pathSvg .kn{font-family:var(--fd);font-weight:700;font-size:10px;fill:#5A3906;text-anchor:middle;pointer-events:none;transform-box:view-box;transition:transform .35s cubic-bezier(.2,1.5,.4,1)}
-#pathSvg .node:is(:hover,:focus-visible,.on)+.kn{transform:scale(1.35)}
+#pathSvg .node:is(:focus-visible,.on)+.kn{transform:scale(1.35)}@media(hover:hover){#pathSvg .node:hover+.kn{transform:scale(1.35)}}
 #pathSvg .roman-l{font-family:var(--fd);font-weight:600;font-size:14px;fill:var(--gold2);text-anchor:middle;pointer-events:none;transform-box:fill-box;transform-origin:center}
 /* наступна конференція: зірка в кінці пунктиру */
 #pathSvg .star{fill:var(--gold2);transition:transform .6s cubic-bezier(.2,1.2,.3,1),fill .2s}
-#pathSvg .star-node:is(:hover,:focus-visible,.on) .star{fill:#fff;transform:scale(1.2) rotate(90deg)}
+#pathSvg .star-node:is(:focus-visible,.on) .star{fill:#fff;transform:scale(1.2) rotate(90deg)}@media(hover:hover){#pathSvg .star-node:hover .star{fill:#fff;transform:scale(1.2) rotate(90deg)}}
 #pathSvg .now{fill:none;stroke:var(--gold2);stroke-width:1.3;opacity:0;transform-box:fill-box;transform-origin:center;animation:pPulse 2.8s ease-out infinite}
 @keyframes pPulse{from{transform:scale(.55);opacity:.8}to{transform:scale(2.3);opacity:0}}
 /* наведення на вид у легенді підсвічує позначки цього виду */
-.path-wrap:has(.path-key li:hover) :is(.node,.kn){opacity:.22}
-.path-wrap:has(.path-key .conf:hover) :is(.node.conf,.node.conf+.kn,.star-node),.path-wrap:has(.path-key .lec:hover) .node.lec,.path-wrap:has(.path-key .course:hover) .node.course,.path-wrap:has(.path-key .dip:hover) .node.dip{opacity:1}
+@media(hover:hover){.path-wrap:has(.path-key li:hover) :is(.node,.kn){opacity:.22}}
+@media(hover:hover){.path-wrap:has(.path-key .conf:hover) :is(.node.conf,.node.conf+.kn,.star-node),.path-wrap:has(.path-key .lec:hover) .node.lec,.path-wrap:has(.path-key .course:hover) .node.course,.path-wrap:has(.path-key .dip:hover) .node.dip{opacity:1}}
 /* поява: коли лінія вперше на екрані, вона прокреслюється зліва направо, а позначки спалахують, щойно лінія до них доходить.
    На телефоні лінія відкрита на найновішому, тож --skip пропускає ту частину, що за лівим краєм */
 .pre #pathSvg :is(.trail,.glow){stroke-dashoffset:var(--len)}
@@ -367,7 +376,7 @@ body.menu-open .top .lang-sw{border-color:rgba(127,140,180,.42)}
 }
 .path-key{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
 .path-key li{display:flex;align-items:center;gap:7px;padding:4px 11px 4px 8px;border:1px solid rgba(255,255,255,.1);border-radius:999px;background:rgba(255,255,255,.045);color:#C3CAE4;font-size:13px;line-height:1.35;white-space:nowrap;transition:border-color .2s,background .2s}
-.path-key li:hover{border-color:rgba(255,255,255,.26);background:rgba(255,255,255,.08)}
+@media(hover:hover){.path-key li:hover{border-color:rgba(255,255,255,.26);background:rgba(255,255,255,.08)}}
 .path-key svg{width:15px;height:15px;flex:none;overflow:visible}
 .path-key b{font-weight:600;color:#fff;font-variant-numeric:tabular-nums}
 .path-swipe{display:none}
@@ -476,9 +485,9 @@ body.menu-open .top .lang-sw{border-color:rgba(127,140,180,.42)}
 .who-row a svg{width:30px;height:30px;padding:7px;border-radius:50%;background:var(--hs);flex:none;transition:background .2s,color .2s,transform .2s}
 /* посилання займає весь рядок, щоб натиснути можна було будь-де */
 .who-row a::after{content:"";position:absolute;inset:0}
-.who-row:hover,.who-row:target{background:linear-gradient(90deg,var(--hs),rgba(255,255,255,0) 86%)}
-.who-row:hover h3::before{transform:translateY(-3px)}
-.who-row:hover a svg{background:var(--ht);color:#fff;transform:translateX(3px)}
+.who-row:target{background:linear-gradient(90deg,var(--hs),rgba(255,255,255,0) 86%)}@media(hover:hover){.who-row:hover{background:linear-gradient(90deg,var(--hs),rgba(255,255,255,0) 86%)}}
+@media(hover:hover){.who-row:hover h3::before{transform:translateY(-3px)}}
+@media(hover:hover){.who-row:hover a svg{background:var(--ht);color:#fff;transform:translateX(3px)}}
 @supports selector(:has(a)){
   .who-row a:focus-visible{outline:none}
   .who-row:has(a:focus-visible){outline:3px solid var(--ultra);outline-offset:-3px;border-radius:var(--r-s)}
@@ -498,7 +507,7 @@ body.menu-open .top .lang-sw{border-color:rgba(127,140,180,.42)}
 .fmt .ex{padding-top:22px;font-size:15px;color:var(--ink)}
 .fmt .ex b{display:block;color:var(--ht);font-size:13.5px;font-weight:600}
 .fmt .ex a{text-decoration:underline 1.5px;text-decoration-color:color-mix(in srgb,var(--h) 45%,transparent);text-underline-offset:4px;transition:text-decoration-color .2s,color .2s}
-.fmt .ex a:hover{color:var(--ht);text-decoration-color:var(--h)}
+@media(hover:hover){.fmt .ex a:hover{color:var(--ht);text-decoration-color:var(--h)}}
 /* відступ дає рядковому посиланню поле дотику 44 px, а рядок не росте. Під фокусом відступу немає, і рамка обводить сам текст */
 :is(.fmt .ex,.faq-ask,.form-note,.faq details) a{padding:12px 0}
 :is(.fmt .ex,.faq-ask,.form-note,.faq details) a:focus-visible{padding:0}
@@ -534,7 +543,7 @@ body.menu-open .top .lang-sw{border-color:rgba(127,140,180,.42)}
 .editions li>div>span{display:block;color:#B4C0D6;font-size:15px;margin-top:4px}
 /* поле дотику 44 px, а рядок не росте */
 .editions a{display:inline-block;padding:11px 0;margin:-11px 0;color:var(--gold2);font-size:14.5px;font-weight:600;text-decoration:none}
-.editions a:hover{text-decoration:underline}
+@media(hover:hover){.editions a:hover{text-decoration:underline}}
 /* цифри мая загоряються по черзі, коли список з'являється на екрані; текст видно завжди */
 .io .editions .maya i,.io .editions .maya .mb{opacity:.18;transform:scale(.6);transition:opacity .45s ease,transform .45s cubic-bezier(.2,1.4,.4,1);transition-delay:calc(var(--i)*130ms + 150ms)}
 .io .editions.in .maya i,.io .editions.in .maya .mb{opacity:1;transform:none}
@@ -542,9 +551,9 @@ body.menu-open .top .lang-sw{border-color:rgba(127,140,180,.42)}
 /* архів подій */
 #events{--lamp:radial-gradient(640px 350px at 100% 380px,rgba(226,180,79,.22),rgba(226,180,79,0)),radial-gradient(560px 330px at 0% calc(100% - 360px),rgba(47,75,218,.09),rgba(47,75,218,0))}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.chip{display:inline-flex;align-items:center;padding:9px 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:15px;font-weight:500;color:var(--muted);transition:.15s}
+.chip{display:inline-flex;align-items:center;padding:9px 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:15px;font-weight:500;color:var(--muted);transition:background-color .15s,border-color .15s,color .15s}
 .chip[data-k]:not([data-k="all"])::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--h);margin-right:9px;flex:none}
-.chip:hover{border-color:var(--ink);color:var(--ink)}
+@media(hover:hover){.chip:hover{border-color:var(--ink);color:var(--ink)}}
 .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
 .chip[aria-pressed="true"]::before{background:var(--hl)}
 .chip span{display:inline-block;min-width:22px;margin-left:8px;padding:1px 7px;border-radius:999px;background:var(--paper);color:var(--ink);font-size:12.5px;font-weight:600;text-align:center}
@@ -554,8 +563,8 @@ body.menu-open .top .lang-sw{border-color:rgba(127,140,180,.42)}
 .ev{position:relative;display:grid;grid-template-columns:172px minmax(0,1fr) 160px;grid-template-rows:auto 1fr;grid-template-areas:"m t p" "m d p";gap:7px 36px;padding:22px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:background .2s}
 /* під курсором рядок підсвічується кольором свого виду події */
 .ev::before{content:"";position:absolute;left:-18px;top:16px;bottom:16px;width:3px;border-radius:3px;background:var(--h);transform:scaleY(0);transition:transform .2s}
-.ev:hover{background:linear-gradient(90deg,rgba(255,255,255,0),var(--hs) 10%,var(--hs) 60%,rgba(255,255,255,0))}
-.ev:hover::before{transform:scaleY(1)}
+@media(hover:hover){.ev:hover{background:linear-gradient(90deg,rgba(255,255,255,0),var(--hs) 10%,var(--hs) 60%,rgba(255,255,255,0))}}
+@media(hover:hover){.ev:hover::before{transform:scaleY(1)}}
 /* рамка фокуса всередині рядка: звичайний контур налазив на лінію року над першим рядком */
 .ev:focus-visible{outline:none}
 .ev:focus-visible::after{content:"";position:absolute;inset:6px -12px;border:3px solid var(--ultra);border-radius:14px;pointer-events:none}
@@ -564,11 +573,11 @@ body.menu-open .top .lang-sw{border-color:rgba(127,140,180,.42)}
 .ev-k{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13.5px}
 .ev-k::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--h);flex:none}
 .ev h4{grid-area:t;font-family:var(--fd);font-size:20px;font-weight:600;line-height:1.3;letter-spacing:-.01em;text-wrap:balance;text-decoration:underline 2px transparent;text-underline-offset:5px;transition:text-decoration-color .2s}
-.ev:hover h4{text-decoration-color:var(--h)}
+@media(hover:hover){.ev:hover h4{text-decoration-color:var(--h)}}
 .ev p{grid-area:d;color:var(--muted);font-size:15.5px;max-width:680px}
 .ev-pic{grid-area:p;position:relative;align-self:start;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--hs)}
 .ev-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-.ev:hover .ev-pic img{transform:scale(1.05)}
+@media(hover:hover){.ev:hover .ev-pic img{transform:scale(1.05)}}
 /* скільки кадрів у події: просто на прев’ю, бо вони продовжують цю картинку */
 .ev-n{position:absolute;left:8px;bottom:8px;display:flex;align-items:center;gap:5px;padding:3px 9px 3px 7px;border-radius:999px;background:rgba(14,26,58,.82);color:#fff;font-size:12.5px;font-weight:600;line-height:1.35;font-variant-numeric:tabular-nums}
 .ev-n svg{width:14px;height:14px;flex:none}
@@ -599,8 +608,8 @@ body.menu-open .top .lang-sw{border-color:rgba(127,140,180,.42)}
 .gal a:nth-child(4){grid-column:span 2}
 .gal figure{height:100%}
 .gal img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.gal a:hover img{transform:scale(1.045)}
-.gal a:hover{box-shadow:0 0 0 2px var(--gold2),0 30px 60px -30px rgba(0,0,0,.9)}
+@media(hover:hover){.gal a:hover img{transform:scale(1.045)}}
+@media(hover:hover){.gal a:hover{box-shadow:0 0 0 2px var(--gold2),0 30px 60px -30px rgba(0,0,0,.9)}}
 .gal a::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,16,38,0) 36%,rgba(9,16,38,.5) 62%,rgba(9,16,38,.92));z-index:1}
 .gal figcaption{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:18px 20px;text-shadow:0 1px 10px rgba(9,16,38,.55)}
 .gal time{display:block;font-size:13px;color:var(--gold2);font-weight:600;letter-spacing:.02em}
@@ -623,7 +632,7 @@ body.menu-open .top .lang-sw{border-color:rgba(127,140,180,.42)}
    Крайні колонки не стають вужчими за свій вміст: на 320 px знак трохи зсувається, зате «Усі події» не переноситься */
 .evp-bar .wrap{display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);align-items:center;height:68px;gap:12px}
 .evp-back{justify-self:start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 8px;font-weight:600;text-decoration:none;white-space:nowrap;border-radius:999px}
-.evp-back:hover{background:var(--paper)}
+@media(hover:hover){.evp-back:hover{background:var(--paper)}}
 .evp-back svg{width:22px;height:22px}
 .evp-logo{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 6px;font-family:var(--fd);font-weight:700;font-size:18px;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
 .evp-logo img{width:25px;height:32px;flex:none}
@@ -684,7 +693,7 @@ body.menu-open .top .lang-sw{border-color:rgba(127,140,180,.42)}
 }
 /* на обкладинці: скільки ще фото є нижче; кнопка прокручує до галереї */
 .evp-more{position:absolute;right:16px;bottom:16px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 17px 10px 13px;border:0;border-radius:999px;background:rgba(255,255,255,.94);color:var(--ink);font-size:14.5px;font-weight:600;line-height:1.2;cursor:pointer;box-shadow:0 12px 26px -12px rgba(7,13,34,.6);transition:transform .2s,background .2s}
-.evp-more:hover{background:#fff;transform:translateY(-1px)}
+@media(hover:hover){.evp-more:hover{background:#fff;transform:translateY(-1px)}}
 .evp-more svg{width:19px;height:19px;color:var(--ht);flex:none}
 .evp-solo{grid-column:1/-1;max-width:760px}
 .evp-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;color:var(--muted);font-size:15px}
@@ -707,12 +716,12 @@ body.menu-open .top .lang-sw{border-color:rgba(127,140,180,.42)}
 .evp-nav a:only-child{grid-column:1/-1}
 .evp-nav .pic{border-radius:12px;overflow:hidden;background:var(--hs)}
 .evp-nav img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 30%;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-.evp-nav a:hover img{transform:scale(1.05)}
+@media(hover:hover){.evp-nav a:hover img{transform:scale(1.05)}}
 .evp-nav small{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:14px}
 .evp-nav .nx small{justify-content:flex-end}
 .evp-nav small svg{width:16px;height:16px;flex:none}
 .evp-nav b{display:block;margin-top:4px;font-family:var(--fd);font-weight:600;font-size:19px;line-height:1.3;text-wrap:balance;text-decoration:underline 2px transparent;text-underline-offset:4px;transition:text-decoration-color .2s}
-.evp-nav a:hover b{text-decoration-color:var(--h)}
+@media(hover:hover){.evp-nav a:hover b{text-decoration-color:var(--h)}}
 /* на планшеті прев’ю менші, щоб назва в половині ширини не йшла в чотири рядки */
 @media(max-width:960px){
   .evp-nav a{grid-template-columns:96px minmax(0,1fr);gap:16px}
@@ -720,7 +729,7 @@ body.menu-open .top .lang-sw{border-color:rgba(127,140,180,.42)}
   .evp-nav b{font-size:17px}
 }
 /* без анімацій прев’ю не зсуваються при наведенні: підказкою лишаються підкреслення й тло */
-@media(prefers-reduced-motion:reduce){.ev:hover .ev-pic img,.evp-nav a:hover img{transform:none}}
+@media(prefers-reduced-motion:reduce){@media(hover:hover){.ev:hover .ev-pic img,.evp-nav a:hover img{transform:none}}}
 body.evp-open{overflow:hidden}
 /* фото з події: ряди однакової висоти на всю ширину, кожне фото ціле, без обрізання. Ряди рахує galLayout() */
 .eg{background:var(--paper);padding:64px 0 72px;scroll-margin-top:24px}
@@ -732,8 +741,8 @@ body.evp-open{overflow:hidden}
 .eg-row{display:flex;align-items:flex-start;gap:var(--gap,12px)}
 .eg-t{position:relative;flex:1 1 0;min-width:0;padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--hs);cursor:zoom-in;transition:transform .3s,box-shadow .3s}
 .eg-t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-.eg-t:hover{transform:translateY(-3px);box-shadow:0 22px 36px -22px var(--h)}
-.eg-t:hover img{transform:scale(1.04)}
+@media(hover:hover){.eg-t:hover{transform:translateY(-3px);box-shadow:0 22px 36px -22px var(--h)}}
+@media(hover:hover){.eg-t:hover img{transform:scale(1.04)}}
 .eg-t:focus-visible{border-radius:14px}
 /* одне фото на широкому екрані не розтягується: заголовок стає ліворуч від нього, кнопка одразу під заголовком */
 .eg-side .eg-in{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr}
@@ -752,7 +761,7 @@ body.evp-open{overflow:hidden}
 .lb-pv{grid-area:p;justify-self:center}
 .lb-nx{grid-area:q;justify-self:center}
 .lb-x,.lb-b{display:grid;place-items:center;width:52px;height:52px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#fff;cursor:pointer;transition:background .2s,border-color .2s}
-.lb-x:hover,.lb-b:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.45)}
+@media(hover:hover){.lb-x:hover,.lb-b:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.45)}}
 .lb-x svg,.lb-b svg{width:24px;height:24px}
 .lb-pv svg{transform:scaleX(-1)}
 .lb.one .lb-b,.lb.one .lb-n{display:none}
@@ -816,8 +825,8 @@ body.evp-open{overflow:hidden}
 .modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:28px;border:0}
 .modes label{position:relative;cursor:pointer}
 .modes input{position:absolute;opacity:0}
-.modes label>span{display:block;padding:16px 18px;border-radius:var(--r);border:1.5px solid var(--line);font-weight:600;font-size:16px;line-height:1.3;height:100%;transition:.15s}
-.modes label:hover>span{border-color:#B9C2E6}
+.modes label>span{display:block;padding:16px 18px;border-radius:var(--r);border:1.5px solid var(--line);font-weight:600;font-size:16px;line-height:1.3;height:100%;transition:border-color .15s,background-color .15s,box-shadow .15s}
+@media(hover:hover){.modes label:hover>span{border-color:#B9C2E6}}
 .modes small{display:block;font-weight:400;color:var(--muted);font-size:14px;margin-top:3px}
 .modes input:checked+span{border-color:var(--ultra);background:var(--ultra-soft);box-shadow:inset 0 0 0 1px var(--ultra)}
 .modes input:focus-visible+span{outline:3px solid var(--ultra);outline-offset:2px}
@@ -827,7 +836,7 @@ body.evp-open{overflow:hidden}
 .f{margin-bottom:18px}
 .f label{display:block;font-weight:600;font-size:15px;margin-bottom:7px}
 .f .opt{font-weight:400;color:var(--muted)}
-.f input,.f select,.f textarea{width:100%;padding:14px 16px;border-radius:var(--r);border:1.5px solid #C9CFE0;background:#fff;outline:none;transition:.15s}
+.f input,.f select,.f textarea{width:100%;padding:14px 16px;border-radius:var(--r);border:1.5px solid #C9CFE0;background:#fff;outline:none;caret-color:var(--ultra);transition:border-color .15s,box-shadow .15s}
 .f input:not([type=checkbox]):not([type=radio]),.f select{height:56px}
 .f select{appearance:none;-webkit-appearance:none;padding-right:46px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235A6484' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center/16px 16px}
 .f input:focus,.f select:focus,.f textarea:focus{border-color:var(--ultra);box-shadow:0 0 0 4px rgba(47,75,218,.14)}
@@ -867,9 +876,9 @@ body.evp-open{overflow:hidden}
 .side-links{list-style:none;margin:0 -10px -10px}
 .side-links li+li{border-top:1px solid rgba(255,255,255,.1)}
 .side-links a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;min-height:56px;padding:9px 10px;border-radius:var(--r);text-decoration:none;transition:background .2s}
-.side-links a:hover{background:rgba(255,255,255,.07)}
+@media(hover:hover){.side-links a:hover{background:rgba(255,255,255,.07)}}
 .side-links a::after{content:"";grid-column:2;grid-row:1/3;width:8px;height:8px;margin-right:6px;border-top:2px solid var(--gold2);border-right:2px solid var(--gold2);transform:rotate(45deg);transition:transform .2s}
-.side-links a:hover::after{transform:translateX(3px) rotate(45deg)}
+@media(hover:hover){.side-links a:hover::after{transform:translateX(3px) rotate(45deg)}}
 .side-links b{font-size:15.5px;line-height:1.3}
 .side-links small{color:#AEB7D4;font-size:14px;font-weight:400;line-height:1.35}
 
@@ -881,7 +890,7 @@ body.evp-open{overflow:hidden}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::before{content:"";position:absolute;right:0;top:17px;width:36px;height:36px;border-radius:50%;background:var(--ultra-soft);transition:background .2s}
 .faq summary::after{content:"";position:absolute;right:13px;top:29px;width:9px;height:9px;border-right:2px solid var(--ultra);border-bottom:2px solid var(--ultra);transform:rotate(45deg);transition:transform .2s,border-color .2s,top .2s}
-.faq summary:hover{color:var(--ultra)}
+@media(hover:hover){.faq summary:hover{color:var(--ultra)}}
 .faq details[open] summary::before{background:var(--ultra)}
 .faq details[open] summary::after{transform:rotate(-135deg);top:33px;border-color:#fff}
 .faq details p{color:var(--muted);padding:0 56px 24px 0}
@@ -903,9 +912,9 @@ body.evp-open{overflow:hidden}
 .foot-about{max-width:380px;font-size:15.5px}
 .foot h3{color:#fff;font-family:var(--ft);font-size:15px;font-weight:600;margin-bottom:12px}
 .foot ul{list-style:none;display:grid;gap:8px;font-size:15.5px}
-.foot a{text-decoration:none;transition:color .2s}.foot a:hover{color:#fff}
+.foot a{text-decoration:none;transition:color .2s}@media(hover:hover){.foot a:hover{color:#fff}}
 .foot .foot-lang{color:#fff;white-space:nowrap;text-decoration:underline;text-decoration-color:rgba(255,255,255,.4);text-underline-offset:3px}
-.foot .foot-lang:hover{text-decoration-color:#fff}
+@media(hover:hover){.foot .foot-lang:hover{text-decoration-color:#fff}}
 .foot-bottom{margin-top:48px;font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 /* поле дотику 44 px; розділи у дві колонки, щоб футер не був довжелезним */
 @media(max-width:640px){
@@ -927,7 +936,7 @@ body.evp-open{overflow:hidden}
 @media(min-width:641px) and (max-width:1180px) and (max-height:500px) and (orientation:landscape){
   .mobile-cta{display:block;position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));z-index:90;transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .3s}
   .mobile-cta .btn{padding:12px 26px;box-shadow:0 18px 34px -14px rgba(7,13,34,.7),0 0 0 1px rgba(123,90,16,.16),inset 0 1px 0 rgba(255,255,255,.45)}
-  .mobile-cta.off,.menu-open .mobile-cta{transform:translateY(calc(100% + 24px));opacity:0;visibility:hidden;transition:transform .3s ease-in,opacity .2s,visibility 0s .3s}
+  .mobile-cta.off,.menu-open .mobile-cta{transform:translateY(calc(100% + 24px));opacity:0;visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .2s,visibility 0s .3s}
 }
 
 @media(max-width:1240px){
@@ -943,13 +952,14 @@ body.evp-open{overflow:hidden}
     background:radial-gradient(520px 360px at 100% 0%,rgba(47,75,218,.42),rgba(47,75,218,0) 70%),var(--night);
     box-shadow:inset 1px 0 0 rgba(255,255,255,.09);visibility:hidden;opacity:0;transform:translateX(32px);transition:opacity .25s,transform .4s cubic-bezier(.2,.8,.2,1),visibility 0s .4s}
   .menu-open .nav{visibility:visible;opacity:1;transform:none;transition:opacity .25s,transform .4s cubic-bezier(.2,.8,.2,1)}
+  .nav{color-scheme:dark}
   /* скло шапки тут вимкнене: з ним шапка стала б рамкою для шухляди, і та не дістала б до низу екрана */
   body.menu-open .top{background:var(--night);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.09);-webkit-backdrop-filter:none;backdrop-filter:none}
   body.menu-open .top::after{opacity:0}
   .scrim{display:block;position:fixed;inset:0;z-index:99;background:rgba(7,13,34,.6);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
   .menu-open .scrim{opacity:1;visibility:visible;transition:opacity .3s}
   .nav>a{display:flex;align-items:center;gap:12px;min-height:60px;padding:6px 0;border-radius:0;border-bottom:1px solid rgba(255,255,255,.1);font-family:var(--fd);font-size:24px;font-weight:600;line-height:1.2;letter-spacing:-.01em;white-space:normal;opacity:1;color:rgba(255,255,255,.86)}
-  .nav>a:hover{background:none;color:#fff}
+  @media(hover:hover){.nav>a:hover{background:none;color:#fff}}
   .nav>a[aria-current="true"]{background:none;color:var(--gold2)}
   /* золота цятка біля розділу, який зараз на екрані */
   .nav>a[aria-current="true"]::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(226,180,79,.2)}
@@ -959,10 +969,10 @@ body.evp-open{overflow:hidden}
   .nav-foot{position:sticky;bottom:0;display:grid;gap:12px;margin:auto -32px 0;padding:28px 32px calc(28px + env(safe-area-inset-bottom));
     background:radial-gradient(120% 100% at 0% 100%,rgba(226,180,79,.15),rgba(226,180,79,0) 72%),linear-gradient(rgba(14,26,58,0),var(--night) 28px)}
   .nav .nav-cta{display:flex;align-items:center;justify-content:center;min-height:58px;padding:15px 24px;border-radius:999px;font-size:17px;font-weight:600;opacity:1;color:var(--night);background:linear-gradient(180deg,#F1CB6C,var(--gold));box-shadow:0 14px 30px -14px rgba(226,180,79,.8),inset 0 1px 0 rgba(255,255,255,.45);transition:background .2s,box-shadow .2s}
-  .nav .nav-cta:hover{background:linear-gradient(180deg,#F8DD98,#EBC162);box-shadow:0 18px 36px -14px rgba(226,180,79,.95),inset 0 1px 0 rgba(255,255,255,.5)}
+  @media(hover:hover){.nav .nav-cta:hover{background:linear-gradient(180deg,#F8DD98,#EBC162);box-shadow:0 18px 36px -14px rgba(226,180,79,.95),inset 0 1px 0 rgba(255,255,255,.5)}}
   .nav-soc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .nav-soc a{display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 12px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(255,255,255,.04);font-size:15.5px;font-weight:600;opacity:1;transition:border-color .2s,background .2s}
-  .nav-soc a:hover{border-color:rgba(255,255,255,.46);background:rgba(255,255,255,.09)}
+  @media(hover:hover){.nav-soc a:hover{border-color:rgba(255,255,255,.46);background:rgba(255,255,255,.09)}}
   .nav-soc svg{width:20px;height:20px;flex:none;color:var(--gold2)}
   .burger{display:block}
   .top-act{margin-left:auto}
@@ -1132,7 +1142,7 @@ body.evp-open{overflow:hidden}
   .faq details p{padding-right:0}
   .mobile-cta{display:block;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:90;transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .3s}
   .mobile-cta .btn{width:100%;box-shadow:0 18px 34px -14px rgba(7,13,34,.7),0 0 0 1px rgba(123,90,16,.16),inset 0 1px 0 rgba(255,255,255,.45)}
-  .mobile-cta.off,.menu-open .mobile-cta{transform:translateY(calc(100% + 24px));opacity:0;visibility:hidden;transition:transform .3s ease-in,opacity .2s,visibility 0s .3s}
+  .mobile-cta.off,.menu-open .mobile-cta{transform:translateY(calc(100% + 24px));opacity:0;visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .2s,visibility 0s .3s}
   /* кнопки однакової ширини; реєстрація з датою займає весь рядок, «Усі події» стає під нею */
   .hero-act{gap:10px;margin-top:18px}
   .hero-act .btn{flex:1 1 0;min-width:0;padding-inline:18px}
