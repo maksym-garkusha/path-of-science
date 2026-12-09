@@ -260,8 +260,7 @@ body.menu-open .top .lang-sw{border-color:rgba(127,140,180,.42)}
 .hero-social a:hover{color:#fff;text-decoration-color:var(--gold2)}
 .hero-social svg{width:18px;height:18px;flex:none;color:var(--gold2)}
 /* кого запрошуємо: кожна мітка веде до свого рядка в розділі «Кому тут буде цікаво» */
-/* цифри: скляна картка під героєм. Згори її освітлює стрічка чотирьох кольорів, бо тут про всіх одразу.
-   Стрічка прокреслюється, а числа дораховуються тоді, коли картка справді на екрані */
+/* цифри: скляна картка під героєм. Згори її освітлює стрічка чотирьох кольорів, бо тут про всіх одразу */
 .facts{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(min-content,1.55fr);margin-top:64px;border:1px solid rgba(255,255,255,.12);border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.025));box-shadow:0 30px 60px -44px rgba(0,0,0,.8)}
 .fx-rib{position:absolute;left:0;right:0;top:-1px;height:46px;overflow:hidden;pointer-events:none;--rib:linear-gradient(90deg,rgba(235,196,106,0),#EBC46A 12%,#F27A5E 38%,#7C8FFF 63%,#45CFA6 88%,rgba(69,207,166,0))}
 .fx-rib i{position:absolute;inset:0}
@@ -271,10 +270,7 @@ body.menu-open .top .lang-sw{border-color:rgba(127,140,180,.42)}
 .fx{position:relative;display:flex;flex-direction:column;gap:10px;padding:28px 30px 26px;min-width:0;text-decoration:none}
 .fx+.fx::before{content:"";position:absolute;left:0;top:26px;bottom:26px;width:1px;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.15),rgba(255,255,255,0))}
 .fx b{font-family:var(--fd);font-size:58px;font-weight:600;line-height:1;letter-spacing:-.02em;color:var(--hl);filter:drop-shadow(0 0 18px color-mix(in srgb,var(--hl) 32%,transparent))}
-/* видима копія лічить поверх невидимого кінцевого числа: ширина від першого кадру остаточна, нічого не стрибає */
-.fx .n{display:inline-grid}
-.fx .n>*{grid-area:1/1}
-.fx .n i{font-style:normal;visibility:hidden}
+.fx .n{display:inline-block}
 @supports ((-webkit-background-clip:text) or (background-clip:text)){
   .fx .n{background:linear-gradient(180deg,#fff 12%,var(--hl) 78%);-webkit-background-clip:text;background-clip:text;color:transparent}
 }
@@ -291,11 +287,6 @@ body.menu-open .top .lang-sw{border-color:rgba(127,140,180,.42)}
 .fx-p:hover .fx-l{color:#fff}
 .fx-p:hover .coins span{box-shadow:0 0 0 2px #17244C,0 0 0 3px rgba(244,216,143,.85)}
 .fx-p:focus-visible{outline-offset:-3px}
-/* стрічка прокреслюється зліва направо. Рухається лише зсув: обгортка їде праворуч, а вміст назустріч їй
-   стоїть на місці, тож слабкий телефон не перемальовує її щокадру */
-.fx-wait .fx-rib{transform:translateX(-100%)}
-.fx-wait .fx-rib i{transform:translateX(100%)}
-.fx-go .fx-rib,.fx-go .fx-rib i{transition:transform 1.6s cubic-bezier(.3,.7,.2,1)}
 
 /* ---------- шлях подій: лінія світла від першої конференції до наступної ---------- */
 .path-wrap{position:relative;margin-top:30px;height:352px}
@@ -624,6 +615,8 @@ body.menu-open .top .lang-sw{border-color:rgba(127,140,180,.42)}
 /* світло кольору виду події у верхньому куті */
 .evp::before{content:"";position:absolute;left:0;right:0;top:0;height:640px;pointer-events:none;background:radial-gradient(900px 520px at 0% 0%,var(--hs),rgba(255,255,255,0) 72%),radial-gradient(700px 420px at 100% 0%,var(--paper),rgba(255,255,255,0) 70%)}
 @keyframes evIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* за прямим посиланням сторінка події стоїть з першого кадру: плавний вхід лише показав би під нею головну */
+.evp.now{animation:none}
 .evp-bar{position:sticky;top:0;z-index:2;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .evp-bar::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--ribbon)}
 /* у смузі: назад до списку, знак сайту для тих, хто відкрив подію за посиланням, і мова.
@@ -662,6 +655,10 @@ body.menu-open .top .lang-sw{border-color:rgba(127,140,180,.42)}
   .evp-in.tall .evp-tx{max-width:680px}
   /* довга назва в половині екрана інакше йде в п’ять рядків; над широким кадром їй вистачає місця і так */
   .evp-in:not(.wide) h1.long{font-size:clamp(30px,2.6vw,38px)}
+}
+/* висока обкладинка з відомим розміром (COVER): колонка одразу така, якою її зробив би файл, тож текст не зсувається, коли фото приходить */
+@media(min-width:961px) and (min-height:501px){
+  .evp-in.tall.sized{grid-template-columns:min(calc(50% - 28px),var(--cw) * 1px,78vh * var(--cw) / var(--ch)) minmax(0,1fr)}
 }
 /* на планшеті й телефоні висока обкладинка не забирає весь перший екран: під нею видно вид, дату й заголовок */
 @media(max-width:960px){
@@ -1682,6 +1679,9 @@ const DATA = {
    Прев’ю з тими самими назвами лежать в img/ev/g/t/ (довша сторона 640 px). Обкладинки події (img) тут немає.
    Рядок між мітками перезаписує скрипт зі списку розмірів, тому він лишається одним рядком. */
 /*GAL*/const GAL = {"2026-11-22":[[1183,633],[1280,685],[1280,684],[1280,684],[1280,685],[1280,684],[1280,684],[1280,685]],"2026-11-03":[[1080,580],[1080,1350],[1080,1350],[720,600],[720,620],[720,570],[810,712]],"2026-04-18":[[1280,752]],"2026-02-07":[[1080,1350],[1080,1350],[1080,1350],[1080,1350],[1080,1350],[1080,1350],[1080,1350],[1080,1350],[1080,1350],[1080,1350]],"2026-02-06":[[970,720],[970,720],[970,720],[970,720],[970,720]],"2026-01-30":[[1080,720],[1080,720],[1080,720],[1080,720]],"2025-12-19":[[720,900],[720,900],[720,900],[720,900],[720,900]],"2025-10-09":[[1080,810],[996,810],[996,810]],"2025-05-09":[[720,900],[720,900],[720,900],[720,900]],"2025-04-03":[[1280,856],[1280,856],[1280,856],[1280,856],[1280,855],[1280,856],[1280,856],[1280,856],[1280,856]],"2024-12-13":[[1280,960],[1280,960],[1280,960],[1280,960],[1280,960],[1280,960],[1280,960],[1280,960],[1280,960]],"2024-03-15":[[720,900],[720,900],[720,900],[720,900],[720,900],[720,900]],"2023-11-24":[[1080,763],[1080,789],[1080,809],[1080,809],[1080,764],[1080,809]],"2023-11-21":[[960,720],[1280,960],[1280,960],[960,720],[1280,960]],"2023-11-18":[[1080,1350],[1080,1350],[1080,1350],[800,598],[800,452]],"2023-03-31":[[800,600],[800,600],[800,600],[800,600],[800,600],[800,600]],"2023-03-11":[[800,600],[800,600],[800,600],[800,600],[720,900]],"2022-11-25":[[800,600],[800,600],[800,600],[800,600],[800,600],[800,600],[800,600]],"2021-12-02":[[800,600]]};/*/GAL*/
+/* Розміри обкладинок img/ev/<img>.jpg: сторінка події одразу знає, широка обкладинка чи висока, і не чекає на файл.
+   Нову обкладинку варто дописати сюди; без неї сторінка теж працює, лише до 0,4 с чекає, поки прийдуть розміри файлу. */
+/*COVER*/const COVER = {"DgDrwVKlSLs":[1280,684],"DffQOPZjHy2":[1280,1024],"DaYkf-NstDl":[1023,1280],"DYSYpFfswG3":[1280,960],"DVwWzRijN6x":[594,792],"DV3ohtrDOhY":[1022,1280],"DUim9LXjDyq":[1024,1280],"DUsq-qFDDBM":[1080,720],"DUQxqxxDDtg":[1024,1280],"DShNUWQjKM-":[640,1136],"DRmolF_DLIo":[1078,566],"DP03MdejCFL":[1080,810],"DJybop6to8C-zoom":[640,480],"DIHlPv3NhAM":[1280,854],"DHS66JeNGga":[1070,1070],"DDohbpqt_s8":[1280,960],"C6zEHcdNo-N":[1280,814],"C4nKbC-tv9Z":[720,1280],"C0G2GrXNM6K":[720,1280],"CxYe642NITX":[960,1200],"C0LoVJKt5qd":[960,720],"CthQtzjtSlO":[1080,1080],"CoiD1GLNB5U":[1080,1080],"CksOnqDNkum":[1080,1080],"Cmjks3_JNBF":[480,854]};/*/COVER*/
 
 /* ================= ЛОГІКА (нижче можна не чіпати) ================= */
 const $ = (s, r = document) => r.querySelector(s);
@@ -1724,36 +1724,13 @@ const KHUE = { conf:"gold", lec:"red", course:"jade", dip:"ultra" };
   const first = Math.min(...DATA.events.map(e => +e.date.slice(0, 4)));
   const n = new Date().getFullYear() - first, confs = DATA.events.filter(e => e.kind === "conf").length;
   const ev = DATA.events.length, np = DATA.partners.length, box = $("#facts");
-  /* число для читача екрана стоїть одразу, а видима копія дораховується від нуля */
-  const num = v => `<b><span class="vh">${v}</span><span class="n" aria-hidden="true"><i>${v}</i><span class="cnt">${v}</span></span></b>`;
+  /* числа кінцеві з першого кадру: на знімку екрана, у прев’ю посилання й на повільному телефоні немає «0 організацій» */
+  const num = v => `<b><span class="n">${v}</span></b>`;
   box.innerHTML = `<i class="fx-rib" aria-hidden="true"><i></i></i>` + (EN
     ? [[confs, pl(confs, "academic conference", "academic conferences")], [n, pl(n, "year of events", "years of events")], [ev, pl(ev, "event so far", "events so far")]]
     : [[confs, plural(confs, "наукова конференція", "наукові конференції", "наукових конференцій")], [n, plural(n, "рік", "роки", "років") + " проводимо події"], [ev, plural(ev, "подія", "події", "подій") + " за цей час"]])
     .map((f, i) => `<div class="fx h-${["gold", "red", "ultra"][i]}">${num(f[0])}<span class="fx-l">${f[1]}</span></div>`).join("") +
     `<a class="fx fx-p h-jade" href="#partners">${num(np)}<span class="fx-l">${EN ? pl(np, "organisation we’ve worked with", "organisations we’ve worked with") : plural(np, "організація, з якою ми працювали", "організації, з якими ми працювали", "організацій, з якими ми працювали")}</span><span class="coins" aria-hidden="true">${DATA.partners.filter(p => p.logo).slice(0, 5).map(p => `<span><img src="img/partners/${p.logo}.jpg" alt="" width="44" height="44" decoding="async"${p.zoom ? ` style="transform:scale(${p.zoom})"` : ""}></span>`).join("")}</span></a>`;
-  /* без анімації стрічка вже прокреслена, а числа одразу кінцеві */
-  if (reduce || !window.IntersectionObserver) return;
-  const cnt = $$(".cnt", box);
-  box.classList.add("fx-wait"); cnt.forEach(el => el.textContent = 0);
-  /* лічба йде тоді, коли картку видно: одразу, якщо її край уже на першому екрані (нулі там не стоять),
-     а якщо картка нижче, то коли з’явилася хоча б половина */
-  let atLoad = true;
-  const io = new IntersectionObserver(([e]) => {
-    const go = atLoad ? e.isIntersecting : e.intersectionRatio >= .5;
-    atLoad = false;
-    if (!go) return;
-    io.disconnect(); box.classList.replace("fx-wait", "fx-go");
-    cnt.forEach((el, i) => {
-      const to = +el.previousElementSibling.textContent, t0 = performance.now() + 120 + i * 240;
-      let shown = 0;
-      /* текст міняємо лише тоді, коли число справді змінилось: менше перерахунків сторінки на слабкому телефоні */
-      const tick = t => { const k = Math.min(1, Math.max(0, (t - t0) / 1000)), v = Math.round(to * (1 - (1 - k) ** 3));
-        if (v !== shown) el.textContent = shown = v;
-        if (k < 1) requestAnimationFrame(tick); };
-      requestAnimationFrame(tick);
-    });
-  }, { threshold: [0, .5] });
-  io.observe(box);
 })();
 
 /* ===== шлях науки ===== */
@@ -2218,7 +2195,8 @@ function galLayout() {
   grid.replaceChildren(...rows.map(([i, j]) => {
     const row = document.createElement("div"), h = (GW - gap * (j - i - 1)) / R.slice(i, j).reduce((a, b) => a + b);
     row.className = "eg-row";
-    for (let k = i; k < j; k++) { tiles[k].style.flexGrow = R[k]; tiles[k].firstChild.sizes = Math.ceil(R[k] * h) + "px"; row.append(tiles[k]); }
+    /* частки ряду множимо на 100: якщо їхня сума менша за 1, флекс роздає лише таку частку місця, і одне високе фото в ряду займало б 80 % ширини */
+    for (let k = i; k < j; k++) { tiles[k].style.flexGrow = R[k] * 100; tiles[k].firstChild.sizes = Math.ceil(R[k] * h) + "px"; row.append(tiles[k]); }
     return row;
   }));
   if (had >= 0) tiles[had].focus({ preventScroll: true });
@@ -2301,7 +2279,13 @@ function lbShow(k, dir) {
   [k + 1, k - 1].forEach(j => { new Image().src = GSRC(gal.date, (j + gal.n) % gal.n); });
   if (dir && !reduce) ph.animate([{ opacity: 0, transform: `translateX(${dir * 56}px)` }, { opacity: 1, transform: "none" }], { duration: 280, easing: "cubic-bezier(.2,.7,.2,1)" });
 }
+/* перший виклик route() іде під час завантаження: сторінка події тоді з’являється одразу, без плавного входу поверх головної */
+let routed = false;
+/* широка обкладинка стає під заголовком, висока займає лише свою ширину, решта ділить екран навпіл */
+const SHAPE = r => r >= 1.45 ? "wide" : r < .95 ? "tall" : "";
 function route() {
+  const first = !routed;
+  routed = true;
   if (lb && lb.open) lb.close();
   const m = location.hash.match(/^#\/podiia\/(\d{4}-\d{2}-\d{2})$/);
   const i = m ? byDate.findIndex(e => e.date === m[1]) : -1;
@@ -2310,9 +2294,11 @@ function route() {
   evpFrom = evp.hidden ? location.hash : evpFrom;
   const about = L(e, "about") || L(e, "text"), g = GAL[e.date];
   gal = g ? { date: e.date, show: D(e.show), sizes: g, n: g.length, title: L(e, "title"), short: L(e, "short") || L(e, "title"), hue: KHUE[e.kind], post: e.post } : null;
-  evp.className = "evp h-" + KHUE[e.kind];
+  const cs = e.img && !e.fit && COVER[e.img], cr = cs && cs[0] / cs[1];
+  const shape = !e.img || e.fit ? "" : cs ? " sized " + SHAPE(cr) : " wait";
+  evp.className = "evp h-" + KHUE[e.kind] + (first ? " now" : "");
   evp.innerHTML = `<div class="evp-bar"><div class="wrap"><a class="evp-back" href="#events">${ICON_BACK}${T("Усі події", "All events")}</a><a class="evp-logo" href="#hero" aria-label="${T("Path of Science, на головну", "Path of Science, home page")}"><img src="img/brand/mark.svg" width="25" height="32" alt=""><span>Path of Science</span></a>${langLink(location.hash)}</div></div>
-    <div class="wrap evp-in${e.img && !e.fit ? " wait" : ""}">
+    <div class="wrap evp-in${shape.trimEnd()}"${cs ? ` style="--cw:${cs[0]};--ch:${cs[1]}"` : ""}>
       ${e.img ? `<div class="evp-photo${e.fit ? " crop" : ""}"><img src="${IMG(e.img)}" alt="${esc(L(e, "title"))}"${e.fit ? ` style="object-position:50% ${e.fit}"` : ""}>${gal ? `<button class="evp-more" type="button">${ICON_PHOTOS}${EN ? `${gal.n} more ${pl(gal.n, "photo", "photos")}` : `Ще ${gal.n} фото`}</button>` : ""}</div>` : ""}
       <div class="${e.img ? "evp-tx" : "evp-solo"}">
         <p class="evp-meta"><span class="evp-kind k-${e.kind}">${KIND(e)}</span><time datetime="${e.date}">${D(e.show)}</time></p>
@@ -2328,11 +2314,14 @@ function route() {
   const box = $(".evp-in", evp), im = box.classList.contains("wait") && $(".evp-photo img", box), t0 = performance.now();
   const look = () => {
     const w = im.naturalWidth, r = w / im.naturalHeight;
-    if (r >= 1.45 || r < .95) box.classList.add(r >= 1.45 ? "wide" : "tall");
+    if (SHAPE(r)) box.classList.add(SHAPE(r));
     if (w || im.complete || performance.now() - t0 > 400) box.classList.remove("wait");
     if (!w && !im.complete && im.isConnected) requestAnimationFrame(look);
   };
   if (im) look();
+  /* обкладинку замінили, а COVER ні: сітку ставлять справжні розміри файлу */
+  const ci = cs && $(".evp-photo img", box);
+  if (ci) ci.addEventListener("load", () => { const r = ci.naturalWidth / ci.naturalHeight; if (Math.abs(r - cr) > .02) { box.classList.remove("sized", "wide", "tall"); SHAPE(r) && box.classList.add(SHAPE(r)); } }, { once: true });
   evp.hidden = false; behind(true); evp.scrollTop = 0; document.body.classList.add("evp-open");
   galRO.disconnect();
   if (gal) { galLayout(); galRO.observe($(".eg-in", evp)); }
