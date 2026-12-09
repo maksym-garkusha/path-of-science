@@ -1715,7 +1715,7 @@ const NB_EN = /(^|[\s(‘])(on|in|at|by|to|from|until|since|of|and) +(?=\d)/gi;
 const NB_PREFIX = /(^|[\s(‘])([A-Za-z]{2,5})-(?=[a-z])/g;
 function nbsp(root) {
   if (!root) return;
-  const wide = innerWidth > 640;
+  const wide = matchMedia("(min-width: 641px)").matches;
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => !n.parentElement || n.parentElement.closest("script,style,svg,textarea,pre,select") || (wide && n.parentElement.closest(".hero h1")) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
   for (let n = w.nextNode(); n; n = w.nextNode()) {
     const t = n.nodeValue, tile = n.parentElement.closest(".gal"), r = (EN ? t.replace(NB_EN, "$1$2\u00A0").replace(NB_PREFIX, "$1$2-\u2060") : t.replace(NB_SHORT, "$1$2\u00A0").replace(NB_SHORT, "$1$2\u00A0")).replace(/ +—/g, "\u00A0—").replace(/ +–(?=\s)/g, "\u00A0–").replace(/(Latin|Латинськ[а-яії]*) +(?=Americ|Америк)/g, "$1\u00A0").replace(/(Юрі[яйюї]|пам’яті|честь|Yuri) +(?=Кнорозов|Knorozov)/g, tile ? "$1 " : "$1\u00A0").replace(/(^|[\s(«])(з|із)-(за|під|понад)/gi, "$1$2\u2060-\u2060$3").replace(/(\d) +(?=[^\s\d–—-])/g, "$1\u00A0").replace(/([\p{L}\d])–(?=[\p{L}\d])/gu, "$1\u2060–\u2060");
@@ -2044,7 +2044,7 @@ $("#editions").innerHTML = DATA.knorozov.map((k, i) => { const o = (ORD[k.n] || 
 const ICON_PHOTOS = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="14" height="14" rx="2.5"/><path d="M3 7.5V18a3 3 0 0 0 3 3h10.5M7 13.5l3.5-3.5 3 3 2-2 3.5 3.5"/></svg>`;
 
 /* архів подій */
-let evFilter = "all", evAll = false;
+let evFilter = "all", evAll = false, evDrawn = false;
 const mqS = matchMedia("(max-width: 640px)");
 /* прев’ю: афішу видно цілою (img/ev/p/), фото обрізане до 4:3 */
 const PIC = e => DATA.posters.includes(e.img) ? "img/ev/p/" + e.img + ".jpg" : THUMB(e.img);
@@ -2059,9 +2059,10 @@ evF.addEventListener("scroll", evEdge, { passive: true });
 new ResizeObserver(evEdge).observe(evF);
 function drawEvents() {
   $$(".chip", evF).forEach(b => b.setAttribute("aria-pressed", b.dataset.k === evFilter));
-  /* вибраний чип, що стоїть під згасаючим краєм рядка, виїжджає на середину */
-  const on = $('[aria-pressed="true"]', evF), a = on.getBoundingClientRect(), r = evF.getBoundingClientRect();
-  if (evF.scrollWidth > evF.clientWidth && (a.left < r.left + 44 || a.right > r.right - 44)) evF.scrollTo({ left: evF.scrollLeft + a.left - r.left - (r.width - a.width) / 2, behavior: reduce ? "auto" : "smooth" });
+  /* вибраний чип, що стоїть під згасаючим краєм рядка, виїжджає на середину. На старті вибрано «Усі», перший чип,
+     тож тоді не міряємо: вимір посеред скрипта змусив би браузер верстати всю сторінку */
+  if (evDrawn) { const on = $('[aria-pressed="true"]', evF), a = on.getBoundingClientRect(), r = evF.getBoundingClientRect();
+  if (evF.scrollWidth > evF.clientWidth && (a.left < r.left + 44 || a.right > r.right - 44)) evF.scrollTo({ left: evF.scrollLeft + a.left - r.left - (r.width - a.width) / 2, behavior: reduce ? "auto" : "smooth" }); }
   let list = DATA.events.filter(e => evFilter === "all" || e.kind === evFilter).sort((a, b) => b.date.localeCompare(a.date));
   const lim = mqS.matches ? 5 : 8, hidden = Math.max(0, list.length - lim), total = list.length;
   if (!evAll) list = list.slice(0, lim);
@@ -2088,7 +2089,7 @@ $("#evMore").addEventListener("click", () => {
   if (!evAll) { const h = document.documentElement; h.style.scrollBehavior = "auto"; scrollBy(0, b.getBoundingClientRect().top - y); h.style.scrollBehavior = ""; }
 });
 mqS.addEventListener && mqS.addEventListener("change", () => { if (!evAll) drawEvents(); });
-drawEvents();
+drawEvents(); evDrawn = true;
 
 /* шлях спільноти */
 /* у підписах назви латиницею не рвуться посередині: «Snake Island Institute», «Youth Connect for Ukraine» */
@@ -2119,7 +2120,7 @@ heroIO.observe($("#hero .hero-copy"));
 /* щойно сторінку зрушили, прозора шапка темніє склом */
 let lifted = false;
 const lift = () => { if (lifted !== scrollY > 8) topEl.classList.toggle("lift", lifted = !lifted); };
-addEventListener("scroll", lift, { passive: true }); requestAnimationFrame(lift);
+addEventListener("scroll", lift, { passive: true }); requestAnimationFrame(() => setTimeout(lift)); /* після першого кадру: scrollY посеред скрипта змусив би верстати сторінку зарано */
 /* меню: поки шухляда відкрита, решта сторінки недоступна клавіатурі й читачу екрана.
    Escape або дотик повз шухляду закривають її, і фокус вертається на кнопку меню */
 const burger = $("#burger"), menuOn = () => document.body.classList.contains("menu-open");
