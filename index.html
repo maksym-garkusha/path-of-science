@@ -397,7 +397,7 @@ body.menu-open .top .lang-sw{border-color:rgba(127,140,180,.42)}
 @keyframes pFade{from{opacity:0}}
 /* над лінією: що це за лінія й легенда з кількістю подій кожного виду */
 .path-top{position:absolute;z-index:1;left:0;right:0;top:-10px;display:flex;justify-content:space-between;align-items:center;gap:10px 24px;flex-wrap:wrap;font-size:14px;color:#9BA5C6}
-.path-hint b{margin-right:10px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2)}
+.path-hint b{margin-right:10px;font-size:14px;font-weight:600;color:var(--gold2)}
 .path-top>*{transition:opacity .2s}
 .tip-over .path-top>*{opacity:.12}
 /* на широкому екрані лінія піднімається зліва направо, тож заголовок і легенда стоять у куті над її початком, а не окремим рядком над усім графіком */
@@ -505,20 +505,18 @@ body.menu-open .top .lang-sw{border-color:rgba(127,140,180,.42)}
 /* до 1180 px вступ іде під заголовком: поруч H2 опинявся внизу під порожнім кутом, а вступ тягнувся на сім рядків */
 @media(max-width:1180px){.head{grid-template-columns:minmax(0,1fr);gap:16px;max-width:780px}}
 
-/* кому тут буде цікаво: у кожної аудиторії свої двері */
+/* кому тут буде цікаво: рядки як у таблиці, без значків і кольору. Колір на сайті означає лише вид події */
 .who-list{list-style:none;border-top:2px solid var(--ink)}
 .who-row{position:relative;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.25fr) 272px;gap:8px 40px;align-items:center;padding:26px 22px 26px 14px;border-bottom:1px solid var(--line);transition:background .25s}
 .who-row,#filters{scroll-margin-top:12px}
 .who-row h3{display:flex;align-items:center;gap:18px;font-size:clamp(21px,1.95vw,26px);line-height:1.2}
-.who-row h3::before{content:"";flex:none;width:24px;height:32px;border-radius:12px 12px 3px 3px;background:linear-gradient(180deg,var(--h),var(--ht));box-shadow:0 8px 18px -6px var(--h);transition:transform .25s}
 .who-row p{color:var(--muted);font-size:16px}
-.who-row a{justify-self:end;display:inline-flex;align-items:center;gap:10px;color:var(--ht);font-weight:600;font-size:15.5px;text-decoration:none;white-space:nowrap}
-.who-row a svg{width:30px;height:30px;padding:7px;border-radius:50%;background:var(--hs);flex:none;transition:background .2s,color .2s,transform .2s}
+.who-row a{justify-self:end;display:inline-flex;align-items:center;gap:10px;color:var(--ink);font-weight:600;font-size:15.5px;text-decoration:none;white-space:nowrap}
+.who-row a svg{width:16px;height:16px;flex:none;transition:transform .2s}
 /* посилання займає весь рядок, щоб натиснути можна було будь-де */
 .who-row a::after{content:"";position:absolute;inset:0}
-.who-row:target{background:linear-gradient(90deg,var(--hs),rgba(255,255,255,0) 86%)}@media(hover:hover){.who-row:hover{background:linear-gradient(90deg,var(--hs),rgba(255,255,255,0) 86%)}}
-@media(hover:hover){.who-row:hover h3::before{transform:translateY(-3px)}}
-@media(hover:hover){.who-row:hover a svg{background:var(--ht);color:#fff;transform:translateX(3px)}}
+.who-row:target{background:var(--paper)}@media(hover:hover){.who-row:hover{background:var(--paper)}}
+@media(hover:hover){.who-row:hover a svg{transform:translateX(3px)}}
 @supports selector(:has(a)){
   .who-row a:focus-visible{outline:none}
   .who-row:has(a:focus-visible){outline:3px solid var(--ultra);outline-offset:-3px;border-radius:var(--r-s)}
@@ -908,11 +906,9 @@ body.evp-open{overflow:hidden}
 .faq details{border-bottom:1px solid var(--line)}
 .faq summary{list-style:none;cursor:pointer;padding:22px 56px 22px 0;font-weight:600;font-size:18px;position:relative;transition:color .2s}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::before{content:"";position:absolute;right:0;top:17px;width:36px;height:36px;border-radius:50%;background:var(--ultra-soft);transition:background .2s}
-.faq summary::after{content:"";position:absolute;right:13px;top:29px;width:9px;height:9px;border-right:2px solid var(--ultra);border-bottom:2px solid var(--ultra);transform:rotate(45deg);transition:transform .2s,border-color .2s,top .2s}
+.faq summary::after{content:"";position:absolute;right:6px;top:29px;width:9px;height:9px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg);transition:transform .2s,top .2s}
 @media(hover:hover){.faq summary:hover{color:var(--ultra)}}
-.faq details[open] summary::before{background:var(--ultra)}
-.faq details[open] summary::after{transform:rotate(-135deg);top:33px;border-color:#fff}
+.faq details[open] summary::after{transform:rotate(-135deg);top:33px}
 .faq details p{color:var(--muted);padding:0 56px 24px 0}
 .faq details a{color:var(--ultra);font-weight:600}
 /* заголовок і підказка, куди писати, лишаються поруч із відповідями */
@@ -1617,11 +1613,11 @@ const DATA = {
       en:{ title:"Experts and organisations", chip:"experts and organisations", text:"Think tanks, foundations, universities, embassies and media. We run conferences, lectures and courses together: suggest a topic, a format or a speaker.", go:"Propose a partnership" } }
   ],
 
-  /* Формати. hue: колір крапки, ті самі назви, що й в audiences. go: куди веде приклад, подія #/podiia/РРРР-ММ-ДД або розділ. */
+  /* Формати. hue: колір крапки за видом події (gold конференції, red лекції, jade курси, ultra діалоги), night для решти. go: куди веде приклад, подія #/podiia/РРРР-ММ-ДД або розділ. */
   formats: [
     { hue:"gold", go:"#knorozov", title:"Міжнародні наукові конференції", text:"Подайте тези, виступіть перед дослідниками з України та з-за кордону, обговоріть свою роботу у фаховій секції. Можна прийти й слухачем.", ex:"Конференція пам’яті Юрія Кнорозова, щороку з 2022 року.",
       en:{ title:"International academic conferences", text:"Submit an abstract, present your research to scholars from Ukraine and abroad, and discuss your work in a thematic session. You are also welcome simply to attend.", ex:"the conference in memory of Yuri Knorozov, held every year since 2022." } },
-    { hue:"violet", go:"#/podiia/2022-11-25", title:"Збірники та публікації", text:"За підсумками конференцій видаємо збірники тез. Для багатьох учасників це перша наукова публікація.", ex:"Збірник тез конференції «Україна – Латинська Америка: 30 років співпраці» із ISBN.",
+    { hue:"night", go:"#/podiia/2022-11-25", title:"Збірники та публікації", text:"За підсумками конференцій видаємо збірники тез. Для багатьох учасників це перша наукова публікація.", ex:"Збірник тез конференції «Україна – Латинська Америка: 30 років співпраці» із ISBN.",
       en:{ title:"Books of abstracts and publications", text:"We publish books of abstracts from our conferences. For many participants, this is their first academic publication.", ex:"the book of abstracts from ‘Ukraine – Latin America: 30 Years of Cooperation’, with an ISBN." } },
     { hue:"red", go:"#/podiia/2026-05-13", title:"Відкриті лекції та дискусії", text:"Запрошуємо до університету дослідників, аналітиків і журналістів. Послухати їх може кожен: вхід вільний за реєстрацією.", ex:"«Чи ефективна ООН сьогодні?», травень 2026.",
       en:{ title:"Open lectures and discussions", text:"We invite researchers, analysts and journalists to the university. Anyone can come and listen: admission is free, just register in advance.", ex:"‘Is the UN Effective Today?’, May 2026." } },
@@ -1629,7 +1625,7 @@ const DATA = {
       en:{ title:"Short courses", text:"One or two days of practical learning about how the state, advocacy and foreign policy work.", ex:"the Young Politician’s Course, two days in Kyiv." } },
     { hue:"ultra", go:"#/podiia/2025-12-01", title:"Міжнародні діалоги", text:"Телемости та спільні проєкти зі студентами й науковцями інших країн, передусім Латинської Америки. Іноді проводимо камерні зустрічі з дипломатами для найактивніших учасників.", ex:"Телеміст Україна – Еквадор.",
       en:{ title:"International dialogues", text:"Video link-ups and joint projects with students and researchers from other countries, especially in Latin America. Occasionally, small meetings with diplomats for our most active participants.", ex:"the Ukraine–Ecuador video link-up." } },
-    { hue:"teal", title:"Перша доповідь", text:"Допомагаємо підготувати перший науковий виступ: пояснюємо вимоги до тез, радимо щодо структури, коментуємо текст до конференції.",
+    { hue:"night", title:"Перша доповідь", text:"Допомагаємо підготувати перший науковий виступ: пояснюємо вимоги до тез, радимо щодо структури, коментуємо текст до конференції.",
       en:{ title:"Your first paper", text:"We help you prepare your first academic talk: we explain the requirements for abstracts, advise on structure and comment on your text before the conference." } }
   ],
 
