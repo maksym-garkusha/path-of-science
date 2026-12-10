@@ -612,8 +612,6 @@ body.menu-open .top .lang-sw{border-color:rgba(127,140,180,.42)}
 .k-conf{background:var(--gold-soft);color:#6E500C}.k-dip{background:var(--ultra-soft);color:#2238A8}.k-lec{background:var(--red-soft);color:#8A2A21}.k-course{background:var(--jade-soft);color:#0A5B4C}
 .ev-empty{padding:30px 0;color:var(--muted)}
 .ev-more{margin-top:30px}
-#events .head a{color:var(--ultra);font-weight:600;text-underline-offset:3px;padding:12px 0}
-#events .head a:focus-visible{padding:0}
 /* на вузькому екрані фільтри стоять в один рядок, який гортається вбік, а не розсипаються на три-чотири.
    Рядок заходить на поля сторінки: чипи доїжджають до краю екрана, а рамці фокуса є де стати */
 @media(max-width:1080px){
@@ -1323,7 +1321,7 @@ body.evp-open{overflow:hidden}
   <div class="wrap">
     <div class="head">
       <h2 data-en="Who it’s for">Кому тут буде цікаво</h2>
-      <p data-en="We started as a student community. Now everyone who wants to hear from researchers, or do research of their own, is welcome, from school pupils to established academics. Find your group below and see where to start.">Починали ми як студентська спільнота, а тепер чекаємо всіх, хто хоче слухати дослідників і досліджувати самостійно: від школярів до науковців. Оберіть, хто ви, і подивіться, з чого почати.</p>
+      <p data-en="We started as a student community. Now everyone who wants to hear from researchers, or do research of their own, is welcome, from school pupils to established academics.">Починали ми як студентська спільнота, а тепер чекаємо всіх, хто хоче слухати дослідників і досліджувати самостійно: від школярів до науковців.</p>
     </div>
     <ul class="who-list" id="whoList"></ul>
   </div>
@@ -1341,9 +1339,8 @@ body.evp-open{overflow:hidden}
 
 <section class="sec dark" id="gallery" hidden>
   <div class="wrap">
-    <div class="head">
+    <div class="head solo">
       <h2 data-en="A look inside">Як це виглядає</h2>
-      <p data-en="Photos from our conferences, lectures and courses. Open any photo to read about the event.">Кадри з наших конференцій, лекцій і курсів. Натисніть на фото, щоб прочитати про подію.</p>
     </div>
     <div class="gal" id="gal"></div>
   </div>
@@ -1367,9 +1364,8 @@ body.evp-open{overflow:hidden}
 
 <section class="sec" id="events">
   <div class="wrap">
-    <div class="head">
+    <div class="head solo">
       <h2 data-en="Events we have held">Події, які ми вже провели</h2>
-      <p><span data-en="Open any event to see photos and a description. New events are announced here, in our ">Відкрийте будь-яку подію, щоб побачити фото й опис. Анонси нових подій з’являються тут, у&nbsp;</span><a href="https://t.me/science_woc" target="_blank" rel="noopener" data-en="Telegram channel">Telegram-каналі</a> <span data-en="and on">та в</span> <a href="https://www.instagram.com/path_of_science/" target="_blank" rel="noopener">Instagram</a>.</p>
     </div>
     <div class="filters" id="filters" role="group" aria-label="Фільтр подій" data-en-aria-label="Filter events"></div>
     <div id="evList"></div>
@@ -1391,9 +1387,8 @@ body.evp-open{overflow:hidden}
 
 <section class="sec" id="partners">
   <div class="wrap">
-    <div class="head">
+    <div class="head solo">
       <h2 data-en="Who we have worked with">З ким ми працювали</h2>
-      <p data-en="Universities, think tanks, foundations and international programmes we have worked with. Interested in a joint project? Choose ‘Partnership’ in the form.">Університети, аналітичні центри, фонди та міжнародні програми, з якими ми співпрацювали. Хочете зробити спільний проєкт? Оберіть у формі «Співпраця».</p>
     </div>
     <ul class="seals" id="seals"></ul>
   </div>
