@@ -232,16 +232,18 @@ body:not(.menu-open) .top.dark.lift{background:rgba(14,26,58,.72);backdrop-filte
 @media(hover:hover){.btn:hover{transform:translateY(-1px)}}
 .btn:active{transform:scale(.98)}
 .btn:disabled{cursor:progress;opacity:.7;transform:none;box-shadow:none}
-.btn-gold{background:linear-gradient(180deg,#F1CB6C,var(--gold));color:var(--night);box-shadow:0 14px 30px -14px rgba(226,180,79,.8),inset 0 1px 0 rgba(255,255,255,.45)}
-@media(hover:hover){.btn-gold:hover{background:linear-gradient(180deg,#F8DD98,#EBC162);box-shadow:0 18px 36px -14px rgba(226,180,79,.95),inset 0 1px 0 rgba(255,255,255,.5)}}
-.btn-ultra{background:linear-gradient(180deg,#3F5BEA,#2A45CF);color:#fff;box-shadow:0 14px 30px -14px rgba(47,75,218,.85),inset 0 1px 0 rgba(255,255,255,.22)}
-@media(hover:hover){.btn-ultra:hover{background:linear-gradient(180deg,#4560EC,#2F4BDA)}}
+/* заповнена кнопка одного рецепта: рівне золото на темному тлі, рівна ніч на світлому. Без градієнтів і світіння */
+.btn-gold{background:var(--gold);color:var(--night)}
+@media(hover:hover){.btn-gold:hover{background:#EBC162}}
+.btn-navy{background:var(--night);color:#fff}
+@media(hover:hover){.btn-navy:hover{background:var(--night2)}}
 .btn-ghost{border-color:rgba(255,255,255,.3);color:#fff;background:rgba(255,255,255,.05)}
 @media(hover:hover){.btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.1)}}
 .btn-line{border-color:var(--line);color:var(--ink);background:#fff}
 @media(hover:hover){.btn-line:hover{border-color:var(--ink)}}
 .btn-sm{padding:10px 18px;font-size:15px}
-.top .btn-sm{background:linear-gradient(180deg,#F1CB6C,var(--gold));color:var(--night);box-shadow:0 10px 24px -12px rgba(226,180,79,.8),inset 0 1px 0 rgba(255,255,255,.45)}
+.top .btn-sm{background:var(--gold);color:var(--night)}
+@media(hover:hover){.top .btn-sm:hover{background:#EBC162}}
 /* над героєм золота кнопка одна, реєстрація в самому герої. Кнопка шапки тут тиха і стає золотою, коли шапка біла */
 .top.dark .btn-sm{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.34);color:#fff;box-shadow:none}
 @media(hover:hover){.top.dark .btn-sm:hover{background:rgba(255,255,255,.12);border-color:#fff}}
@@ -452,7 +454,7 @@ body.menu-open .top .lang-sw{border-color:rgba(127,140,180,.42)}
 .next h2{font-size:clamp(26px,3vw,40px);line-height:1.12}
 .next p{margin-top:14px;color:#353E5E;max-width:640px}
 /* скільки лишилось до кінця реєстрації */
-.next-left{display:inline-flex;align-items:center;gap:9px;margin-top:22px;padding:7px 15px 7px 11px;border-radius:999px;background:var(--wine);color:#fff;font-size:14.5px;font-weight:600;box-shadow:0 12px 24px -12px rgba(163,53,43,.9)}
+.next-left{display:inline-flex;align-items:center;gap:9px;margin-top:22px;padding:7px 15px 7px 11px;border-radius:999px;background:var(--wine);color:#fff;font-size:14.5px;font-weight:600}
 .next-left::before{content:"";width:8px;height:8px;border-radius:50%;background:#FFD9A0;box-shadow:0 0 0 4px rgba(255,217,160,.25)}
 /* корінець квитка: пунктир по лінії відриву, вирізи на ній зроблено маскою картки */
 .next-meta{position:relative;display:grid;gap:14px;align-content:center;padding:44px 44px 40px;border-left:2px dashed rgba(14,26,58,.26)}
@@ -949,7 +951,7 @@ body.evp-open{overflow:hidden}
 /* телефон лежачи: кнопки в шапці немає, тож заявка лишається компактною капсулою справа внизу */
 @media(min-width:641px) and (max-width:1180px) and (max-height:500px) and (orientation:landscape){
   .mobile-cta{display:block;position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));z-index:90;transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .3s}
-  .mobile-cta .btn{padding:12px 26px;box-shadow:0 18px 34px -14px rgba(7,13,34,.7),0 0 0 1px rgba(123,90,16,.16),inset 0 1px 0 rgba(255,255,255,.45)}
+  .mobile-cta .btn{padding:12px 26px;box-shadow:0 18px 34px -14px rgba(7,13,34,.7),0 0 0 1px rgba(123,90,16,.16)}
   .mobile-cta.off,.menu-open .mobile-cta{transform:translateY(calc(100% + 24px));opacity:0;visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .2s,visibility 0s .3s}
 }
 
@@ -982,8 +984,8 @@ body.evp-open{overflow:hidden}
   /* кнопка й соцмережі внизу шухляди, під великим пальцем. На низькому екрані вони не ховаються за край: пункти гортаються під ними */
   .nav-foot{position:sticky;bottom:0;display:grid;gap:12px;margin:auto -32px 0;padding:28px 32px calc(28px + env(safe-area-inset-bottom));
     background:linear-gradient(rgba(14,26,58,0),var(--night) 28px)}
-  .nav .nav-cta{display:flex;align-items:center;justify-content:center;min-height:58px;padding:15px 24px;border-radius:999px;font-size:17px;font-weight:600;opacity:1;color:var(--night);background:linear-gradient(180deg,#F1CB6C,var(--gold));box-shadow:0 14px 30px -14px rgba(226,180,79,.8),inset 0 1px 0 rgba(255,255,255,.45);transition:background .2s,box-shadow .2s}
-  @media(hover:hover){.nav .nav-cta:hover{background:linear-gradient(180deg,#F8DD98,#EBC162);box-shadow:0 18px 36px -14px rgba(226,180,79,.95),inset 0 1px 0 rgba(255,255,255,.5)}}
+  .nav .nav-cta{display:flex;align-items:center;justify-content:center;min-height:58px;padding:15px 24px;border-radius:999px;font-size:17px;font-weight:600;opacity:1;color:var(--night);background:var(--gold);transition:background .2s}
+  @media(hover:hover){.nav .nav-cta:hover{background:#EBC162}}
   .nav-soc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .nav-soc a{display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 12px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(255,255,255,.04);font-size:15.5px;font-weight:600;opacity:1;transition:border-color .2s,background .2s}
   @media(hover:hover){.nav-soc a:hover{border-color:rgba(255,255,255,.46);background:rgba(255,255,255,.09)}}
@@ -1153,7 +1155,7 @@ body.evp-open{overflow:hidden}
   .faq summary{padding-right:50px}
   .faq details p{padding-right:0}
   .mobile-cta{display:block;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:90;transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .3s}
-  .mobile-cta .btn{width:100%;box-shadow:0 18px 34px -14px rgba(7,13,34,.7),0 0 0 1px rgba(123,90,16,.16),inset 0 1px 0 rgba(255,255,255,.45)}
+  .mobile-cta .btn{width:100%;box-shadow:0 18px 34px -14px rgba(7,13,34,.7),0 0 0 1px rgba(123,90,16,.16)}
   .mobile-cta.off,.menu-open .mobile-cta{transform:translateY(calc(100% + 24px));opacity:0;visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .2s,visibility 0s .3s}
   /* кнопки однакової ширини; реєстрація з датою займає весь рядок, «Усі події» стає під нею */
   .hero-act{gap:10px;margin-top:18px}
@@ -1445,7 +1447,7 @@ body.evp-open{overflow:hidden}
           <label class="agree"><input type="checkbox" name="agree" id="fAgree" required><span data-en="I agree that the Path of Science team may use these details to reply to my application. We do not share them with anyone, except on guest lists given to the organisers of invitation-only meetings.">Погоджуюся, що команда Path of Science використає ці дані, щоб відповісти на заявку. Ми нікому їх не передаємо, крім списку гостей для організаторів закритих зустрічей.</span></label>
           <div class="f f-agree" id="agreeErr"><div class="err" data-en="We can’t keep your application without your consent.">Без згоди ми не маємо права зберегти заявку.</div></div>
           <div class="form-foot">
-            <button class="btn btn-ultra" type="submit" id="submitBtn" data-en="Send application">Надіслати заявку</button>
+            <button class="btn btn-navy" type="submit" id="submitBtn" data-en="Send application">Надіслати заявку</button>
             <small id="formStatus" role="status"></small>
           </div>
         </form>
@@ -2006,7 +2008,7 @@ const daysTo = iso => { const m = String(iso).match(/^(\d{4})-(\d\d)-(\d\d).*([+
     : EN ? `${d} days left to register` : `До кінця реєстрації ${d} ${plural(d, "день", "дні", "днів")}`;
   $("#nextCard").innerHTML = `<div class="next-main"><h2 id="nextTitle"><span class="next-tag">${esc(L(u, "tag"))}</span> ${EN ? esc(L(u, "title")) : "«" + esc(u.title) + "»"}</h2><p>${esc(L(u, "text"))}</p>${left ? `<div class="next-left">${left}</div>` : ""}</div>
     <div class="next-meta"><dl>${L(u, "meta").map(m => `<dt>${esc(m[0])}</dt><dd>${esc(m[1])}</dd>`).join("")}</dl>
-    ${open ? `<a class="btn btn-ultra" href="${u.url}" target="_blank" rel="noopener">${esc(L(u, "cta"))}</a>
+    ${open ? `<a class="btn btn-navy" href="${u.url}" target="_blank" rel="noopener">${esc(L(u, "cta"))}</a>
     <small>${T("Форма відкриється в Google Forms.", "The form opens in Google Forms.")}</small>` : `<a class="btn btn-line" href="${postUrl(u.post)}" target="_blank" rel="noopener">${T("Програма й деталі в Instagram", "Programme and details on Instagram")}</a>
     <small>${T("Реєстрацію закрито. Дякуємо всім, хто зареєструвався.", "Registration has closed. Thank you to everyone who registered.")}</small>`}</div>`;
   $("#next").hidden = false;
@@ -2480,12 +2482,12 @@ function done(kind, d) {
       <p>${EN
         ? (d.mode === "partner" ? `Thank you! We will reply ${to} soon.` : `Thank you, ${first}! We will message you ${to} when registration opens.`) + ` Your reference: ${d.id}.`
         : (d.mode === "partner" ? `Дякуємо! Відповімо ${to} найближчим часом.` : `Дякуємо, ${first}! Ми напишемо ${to}, коли відкриється реєстрація.`) + ` Номер заявки: ${d.id}.`}</p>
-      <div class="acts"><a class="btn btn-ultra" href="${DATA.tg}" target="_blank" rel="noopener">${T("Підписатися в Telegram", "Follow on Telegram")}</a><a class="btn btn-line" href="${DATA.ig}" target="_blank" rel="noopener">Instagram</a><button class="btn btn-line" type="button" data-again="1">${T("Подати ще одну", "Send another")}</button></div>`;
+      <div class="acts"><a class="btn btn-navy" href="${DATA.tg}" target="_blank" rel="noopener">${T("Підписатися в Telegram", "Follow on Telegram")}</a><a class="btn btn-line" href="${DATA.ig}" target="_blank" rel="noopener">Instagram</a><button class="btn btn-line" type="button" data-again="1">${T("Подати ще одну", "Send another")}</button></div>`;
   } else {
     res.innerHTML = `<div class="badge wait">${ICON_SEND}</div><h3>${T("Залишився один крок", "One more step")}</h3>
       <p>${T("Сервер зараз не відповідає, тож надішліть заявку нам в Instagram. Натисніть кнопку нижче: текст скопіюється, а Instagram відкриється в новій вкладці.", "Our server isn’t responding at the moment, so please send us your application on Instagram. Press the button below: the text will be copied and Instagram will open in a new tab.")}</p>
       <pre id="appText">${esc(buildText(d))}</pre>
-      <div class="acts"><button class="btn btn-ultra" type="button" data-send>${T("Скопіювати й відкрити Instagram", "Copy and open Instagram")}</button><button class="btn btn-line" type="button" data-copy>${T("Лише скопіювати", "Copy only")}</button></div>
+      <div class="acts"><button class="btn btn-navy" type="button" data-send>${T("Скопіювати й відкрити Instagram", "Copy and open Instagram")}</button><button class="btn btn-line" type="button" data-copy>${T("Лише скопіювати", "Copy only")}</button></div>
       <p class="copy-note" id="copyNote" role="status"></p>
       <div class="acts"><button class="btn btn-line btn-sm" type="button" data-again="0">${T("Повернутися до форми", "Back to the form")}</button></div>`;
   }
