@@ -289,13 +289,13 @@ body.menu-open .top .lang-sw{border-color:rgba(127,140,180,.42)}
 .sky .a-blue,.sky .a-violet,.sky .a-gold,.hero-photo::before{animation:bloom 2.6s cubic-bezier(.16,.8,.24,1) backwards}
 .sky .a-violet{animation-delay:.2s}.sky .a-gold{animation-delay:.45s}
 .hero-copy{position:relative;display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);grid-template-areas:"photo head" "photo side";column-gap:76px;row-gap:26px;padding-top:60px}
-/* фото в арці дверей. Світло за ним червоне, як стіна за спиною засновника */
+/* фото з події в арці дверей, за ним тепле червоне світло */
 .hero-photo{grid-area:photo;position:relative;align-self:center;aspect-ratio:4/5;isolation:isolate}
 .hero-photo::before{content:"";position:absolute;z-index:-2;left:-78%;right:-78%;top:-50%;bottom:-50%;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(240,84,58,.78),rgba(226,66,48,.4) 34%,rgba(216,64,47,.14) 62%,rgba(216,64,47,0))}
 .hero-photo::after{content:"";position:absolute;z-index:-1;inset:-14px;border:1.5px solid var(--gold2);border-radius:50% 50% 36px 36px/calc(40% + 3px) calc(40% + 3px) 36px 36px;opacity:.65;-webkit-mask-image:linear-gradient(#000 26%,transparent 94%);mask-image:linear-gradient(#000 26%,transparent 94%);pointer-events:none}
 .hero-photo picture{position:absolute;inset:0;display:block;overflow:hidden;border-radius:50% 50% 24px 24px/40% 40% 24px 24px;background:var(--night2);box-shadow:0 0 0 1px rgba(255,255,255,.18),0 0 70px 4px rgba(255,112,78,.34),0 46px 80px -38px rgba(0,0,0,.9)}
 .hero-photo picture::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(180deg,rgba(9,16,38,0),rgba(9,16,38,.72) 58%,rgba(9,16,38,.94));pointer-events:none}
-.hero-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.hero-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .hero-photo figcaption{position:absolute;inset:auto 0 0 0;z-index:1;display:flex;flex-direction:column;gap:5px;padding:0 30px 26px}
 .hp-role{font-size:14px;font-weight:600;color:var(--gold2)}
 .hero-photo b{font-family:var(--fd);font-size:27px;font-weight:600;line-height:1.15;letter-spacing:-.01em;color:#fff}
@@ -1107,7 +1107,7 @@ body.evp-open{overflow:hidden}
   .evp-more{min-height:44px;right:12px;bottom:12px}
   .head p{font-size:16.5px}
 
-  /* фото в арці стоїть поруч із заголовком: засновник і кнопка реєстрації вміщаються в перший екран навіть на 375×667 */
+  /* фото в арці стоїть поруч із заголовком: фото й кнопка реєстрації вміщаються в перший екран навіть на 375×667 */
   .hero-copy{grid-template-columns:minmax(0,.84fr) minmax(0,1fr);grid-template-areas:"photo head" "side side";column-gap:18px;row-gap:20px;padding-top:16px}
   .hero-photo{align-self:start}
   .hero-photo::after{inset:-7px;border-radius:50% 50% 21px 21px/calc(40% + 3px) calc(40% + 3px) 21px 21px}
@@ -1339,12 +1339,14 @@ body.evp-open{overflow:hidden}
   <div class="sky" aria-hidden="true"><i class="a-blue"></i><i class="a-violet"></i><i class="a-gold"></i><i class="stars"></i><i class="lantern"></i></div>
   <div class="wrap">
     <div class="hero-copy">
+      <!-- запитання із зали на зустрічі з Владленом Мараєвим, 21 листопада 2023. Те саме фото стоїть на картці посилання (tools/og.html).
+           Кадр з img/ev/g/2023-11-21-03.webp: x 508–1216, y 75–960; верх притемнено на 0,6 EV, щоб світла стіна не перебивала світло за аркою -->
       <figure class="hero-photo">
         <picture>
-          <source type="image/webp" srcset="img/team/eduard-kuzmenko-400.webp 400w, img/team/eduard-kuzmenko-640.webp 640w, img/team/eduard-kuzmenko-1000.webp 1000w" sizes="(max-height:500px) and (orientation:landscape) 30vw, (max-width:640px) 46vw, (max-width:960px) 40vw, 460px">
-          <img src="img/team/eduard-kuzmenko-1000.jpg" srcset="img/team/eduard-kuzmenko-400.jpg 400w, img/team/eduard-kuzmenko-640.jpg 640w, img/team/eduard-kuzmenko-1000.jpg 1000w" sizes="(max-height:500px) and (orientation:landscape) 30vw, (max-width:640px) 46vw, (max-width:960px) 40vw, 460px" width="1000" height="1250" alt="Едуард Кузьменко, засновник Path of Science, біля студійного мікрофона" data-en-alt="Eduard Kuzmenko, founder of Path of Science, next to a studio microphone" loading="eager" fetchpriority="high">
+          <source type="image/webp" srcset="img/hero/zapytannia-iz-zaly-400.webp 400w, img/hero/zapytannia-iz-zaly-640.webp 640w, img/hero/zapytannia-iz-zaly-842.webp 842w" sizes="(max-height:500px) and (orientation:landscape) 30vw, (max-width:640px) 46vw, (max-width:960px) 40vw, 460px">
+          <img src="img/hero/zapytannia-iz-zaly-842.jpg" srcset="img/hero/zapytannia-iz-zaly-400.jpg 400w, img/hero/zapytannia-iz-zaly-640.jpg 640w, img/hero/zapytannia-iz-zaly-842.jpg 842w" sizes="(max-height:500px) and (orientation:landscape) 30vw, (max-width:640px) 46vw, (max-width:960px) 40vw, 460px" width="842" height="1052" alt="Слухачка з мікрофоном ставить запитання із зали, довкола сидять інші учасники зустрічі в аудиторії КНУ" data-en-alt="An audience member asks a question into a microphone in a KNU lecture hall in Kyiv, with other listeners seated around her" loading="eager" fetchpriority="high">
         </picture>
-        <figcaption><span class="hp-role" data-en="Project founder">Засновник проєкту</span> <b data-en="Eduard Kuzmenko">Едуард Кузьменко</b></figcaption>
+        <figcaption><span class="hp-role" data-en="Kyiv, 2023">КНУ, 2023</span> <b data-en="Audience Q&amp;A">Запитання із зали</b></figcaption>
       </figure>
       <div class="hero-head">
       <h1><span class="vh">Path of Science. </span><span class="h1-a" data-en="Science is open.">Наука відкрита.</span> <span class="h1-b" data-en="Come in.">Заходьте.</span></h1>
@@ -1435,7 +1437,7 @@ body.evp-open{overflow:hidden}
   <div class="wrap about">
     <div>
       <h2 data-en="About Path of Science">Про Path of Science</h2>
-      <p class="big" data-en="We first came together at the Faculty of History of Taras Shevchenko National University of Kyiv. Today international experts, students, PhD students, lecturers and researchers from many universities and cities take part in our events. Path of Science is a project of the NGO ‘Wind of Change’ Initiative Group.">Нас об’єднав історичний факультет КНУ імені Тараса Шевченка, а сьогодні до подій долучаються міжнародні експерти, студенти, аспіранти, викладачі й науковці з різних університетів та міст. Ми проєкт громадської організації «Ініціативна група „Вітер змін“».</p>
+      <p class="big" data-en="We first came together at the Faculty of History of Taras Shevchenko National University of Kyiv. Today international experts, students, PhD students, lecturers and researchers from many universities and cities take part in our events. Path of Science is a project of the NGO ‘Wind of Change’ Initiative Group. It was founded by Eduard Kuzmenko.">Нас об’єднав історичний факультет КНУ імені Тараса Шевченка, а сьогодні до подій долучаються міжнародні експерти, студенти, аспіранти, викладачі й науковці з різних університетів та міст. Ми проєкт громадської організації «Ініціативна група „Вітер змін“». Заснував його Едуард Кузьменко.</p>
       <p class="sub" data-en="Research shouldn’t stay in the lecture hall, so we introduce anyone curious to the people who study the world and make decisions in it: academics, analysts, civil servants and diplomats.">Наука не має лишатися в аудиторії, тому ми знайомимо кожного, хто хоче знати більше, з тими, хто досліджує світ і ухвалює рішення: науковцями, аналітиками, державними службовцями й дипломатами.</p>
     </div>
     <ol class="road" id="road"></ol>
