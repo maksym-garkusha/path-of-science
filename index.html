@@ -58,26 +58,6 @@
       "url": "https://pathscience.me/",
       "inLanguage": ["uk", "en"],
       "publisher": { "@id": "https://pathscience.me/#organization" }
-    },
-    {
-      "@type": "Event",
-      "@id": "https://pathscience.me/#knorozov-2026",
-      "name": "V Міжнародна конференція пам’яті Юрія Кнорозова «Україна – Латинська Америка: українські студії та дипломатія знань»",
-      "description": "Говоритимемо про академічну співпрацю та дипломатію знань між Україною й Латинською Америкою. Ключова панель: «Українські студії в Латинській Америці: досвід, виклики та перспективи». Участь і публікація безкоштовні.",
-      "startDate": "2026-12-18T16:00:00+02:00",
-      "endDate": "2026-12-19",
-      "eventStatus": "https://schema.org/EventScheduled",
-      "eventAttendanceMode": "https://schema.org/MixedEventAttendanceMode",
-      "location": [
-        { "@type": "Place", "name": "Київ", "address": { "@type": "PostalAddress", "addressLocality": "Київ", "addressCountry": "UA" } },
-        { "@type": "VirtualLocation", "url": "https://pathscience.me/#next" }
-      ],
-      "isAccessibleForFree": true,
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "UAH", "availability": "https://schema.org/InStock", "validFrom": "2026-12-07T00:00:00+02:00", "validThrough": "2026-12-15T23:59:59+02:00", "url": "https://forms.gle/d27a11WjNejwUasb8" },
-      "organizer": { "@id": "https://pathscience.me/#organization" },
-      "performer": { "@id": "https://pathscience.me/#organization" },
-      "url": "https://pathscience.me/#next",
-      "image": "https://pathscience.me/og-2026.jpg"
     }
   ]
 }
@@ -108,26 +88,6 @@
       "url": "https://pathscience.me/",
       "inLanguage": ["uk", "en"],
       "publisher": { "@id": "https://pathscience.me/#organization" }
-    },
-    {
-      "@type": "Event",
-      "@id": "https://pathscience.me/#knorozov-2026",
-      "name": "5th International Conference in Memory of Yuri Knorozov: Ukraine – Latin America: Ukrainian Studies and Knowledge Diplomacy",
-      "description": "We will discuss academic cooperation and knowledge diplomacy between Ukraine and Latin America. Key panel: ‘Ukrainian Studies in Latin America: Experiences, Challenges and Prospects’. Attending and publishing are free.",
-      "startDate": "2026-12-18T16:00:00+02:00",
-      "endDate": "2026-12-19",
-      "eventStatus": "https://schema.org/EventScheduled",
-      "eventAttendanceMode": "https://schema.org/MixedEventAttendanceMode",
-      "location": [
-        { "@type": "Place", "name": "Kyiv", "address": { "@type": "PostalAddress", "addressLocality": "Kyiv", "addressCountry": "UA" } },
-        { "@type": "VirtualLocation", "url": "https://pathscience.me/en#next" }
-      ],
-      "isAccessibleForFree": true,
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "UAH", "availability": "https://schema.org/InStock", "validFrom": "2026-12-07T00:00:00+02:00", "validThrough": "2026-12-15T23:59:59+02:00", "url": "https://forms.gle/d27a11WjNejwUasb8" },
-      "organizer": { "@id": "https://pathscience.me/#organization" },
-      "performer": { "@id": "https://pathscience.me/#organization" },
-      "url": "https://pathscience.me/en#next",
-      "image": "https://pathscience.me/og-2026-en.jpg"
     }
   ]
 }
@@ -792,6 +752,31 @@ body.menu-open .top .lang-sw{border-color:rgba(127,140,180,.42)}
 }
 /* без анімацій прев’ю не зсуваються при наведенні: підказкою лишаються підкреслення й тло */
 @media(prefers-reduced-motion:reduce){@media(hover:hover){.ev:hover .ev-pic img,.evp-nav a:hover img{transform:none}}}
+/* докладний звіт про подію між описом і фото: рядок на тему, назва ліворуч, текст і списки праворуч */
+.evd{position:relative;padding-bottom:76px}
+.evd-r{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:16px 56px;padding:34px 0 40px;border-top:1px solid var(--line)}
+.evd-r:first-child{border-top:2px solid var(--ink)}
+.evd-r:last-child{padding-bottom:0}
+.evd h2{font-size:clamp(23px,2vw,28px);line-height:1.2}
+.evd p{max-width:720px}
+.evd p+p{margin-top:12px}
+.evd :is(ul,ol){list-style:none;display:grid;gap:20px 40px}
+.evd p+:is(ul,ol),.evd :is(ul,ol)+p{margin-top:26px}
+.evd-who{grid-template-columns:repeat(2,minmax(0,1fr))}
+.evd b{display:block;font-weight:600;line-height:1.4;text-wrap:balance}
+.evd span{display:block;margin-top:3px;color:var(--muted);font-size:15.5px;line-height:1.5;text-wrap:pretty}
+/* секції пронумеровані: номер того ж кольору, що й вид події */
+.evd-list{counter-reset:n}
+.evd-list li{position:relative;padding-left:36px;counter-increment:n}
+.evd-list li::before{content:counter(n);position:absolute;left:0;top:0;font-family:var(--fd);font-weight:600;font-size:20px;line-height:1.2;color:var(--ht)}
+@media(max-width:960px){.evd-r{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){
+  .evd{padding-bottom:44px}
+  .evd-r{gap:12px;padding:26px 0 28px}
+  .evd-who{grid-template-columns:minmax(0,1fr);gap:15px}
+  .evd p+:is(ul,ol),.evd :is(ul,ol)+p{margin-top:20px}
+  .evd-list li{padding-left:30px}
+}
 body.evp-open{overflow:hidden}
 /* фото з події: ряди однакової висоти на всю ширину, кожне фото ціле, без обрізання. Ряди рахує galLayout() */
 .eg{background:var(--paper);padding:64px 0 72px;scroll-margin-top:24px}
@@ -799,6 +784,8 @@ body.evp-open{overflow:hidden}
 .eg-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px}
 .eg-head h2{font-size:clamp(26px,2.6vw,36px);line-height:1.12}
 .eg-head span{color:var(--muted);font-size:15.5px}
+/* чиї фото: праворуч у рядку заголовка, на телефоні під ним */
+.eg-head .eg-by{margin-left:auto}
 .eg-grid{display:grid;gap:var(--gap,12px)}
 .eg-row{display:flex;align-items:flex-start;gap:var(--gap,12px)}
 .eg-t{position:relative;flex:1 1 0;min-width:0;padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--hs);cursor:zoom-in;transition:transform .3s,box-shadow .3s}
@@ -1563,17 +1550,96 @@ const DATA = {
      Якщо порожньо або сервер недоступний — форма готує текст і відкриває Direct. */
   formEndpoint: "https://script.google.com/macros/s/AKfycbxsv1ukqnYhUT8zoGMTrPb_1JyhLnKuBSwalO319baIZbJgW_ymIi-xTGN9HUIvlds/exec",
 
-  /* Анонс найближчої події. Блок сам ховається в момент until (дата й час за Києвом). Порожній масив — анонсу немає. */
-  upcoming: [
-    { until:"2026-12-18T09:00:00+02:00", regUntil:"2026-12-15T23:59:59+02:00", tag:"V Міжнародна конференція пам’яті Юрія Кнорозова", title:"Україна – Латинська Америка: українські студії та дипломатія знань", short:"V конференція пам’яті Кнорозова, 18–19 грудня",
-      text:"Говоритимемо про академічну співпрацю та дипломатію знань між Україною й Латинською Америкою. Ключова панель: «Українські студії в Латинській Америці: досвід, виклики та перспективи».",
-      meta:[["Коли","18–19 грудня 2026, відкриття 18 грудня о 16:00"],["Де","Київ і онлайн. Адресу повідомимо зареєстрованим"],["Реєстрація","доповідачі й слухачі, до 15 грудня"],["Збірник","матеріали до 31 грудня, за бажанням"],["Оргвнесок","немає: участь і публікація безкоштовні"]],
-      cta:"Зареєструватися", heroCta:"Реєстрація на конференцію 18–19 грудня", formNote:"Ця форма не реєструє на конференцію 18–19 грудня: на неї окрема реєстрація, до 15 грудня включно.", url:"https://forms.gle/d27a11WjNejwUasb8", post:"p/DgpSnXzDSXQ",
-      en:{ tag:"5th International Conference in Memory of Yuri Knorozov", title:"Ukraine – Latin America: Ukrainian Studies and Knowledge Diplomacy", short:"5th Knorozov conference, 18–19 December", text:"We will discuss academic cooperation and knowledge diplomacy between Ukraine and Latin America. Key panel: ‘Ukrainian Studies in Latin America: Experiences, Challenges and Prospects’.", meta:[["When","18–19 December 2026, opening at 16:00 Kyiv time on 18 December"],["Where","Kyiv and online. We’ll share the address with those who register"],["Registration","presenters and attendees, until 15 December"],["Proceedings","papers by 31 December, optional"],["Fee","none: attending and publishing are free"]], cta:"Register", heroCta:"Register for the conference on 18–19 December", formNote:"This form doesn’t register you for the conference on 18–19 December. It has its own registration, which closes on 15 December." } }
-  ],
+  /* Анонс найближчої події. Блок сам ховається в момент until (дата й час за Києвом). Порожній масив — анонсу немає.
+     Поля: until і regUntil (кінець реєстрації) у вигляді "2026-12-15T23:59:59+02:00", tag (рядок над назвою), title, short, text,
+     meta:[["Коли","…"],["Де","…"]], url (форма реєстрації), cta (кнопка в анонсі), heroCta (кнопка в першому екрані),
+     formNote (примітка над формою заявки), post, en:{…} з тими самими текстами. */
+  upcoming: [],
 
-  /* Події. Нову подію додавай зверху. kind: conf | dip | lec | course. date — РРРР-ММ-ДД. */
+  /* Події. Нову подію додавай зверху. kind: conf | dip | lec | course. date — РРРР-ММ-ДД.
+     more — докладний звіт на сторінці події, за потреби. Блок: h назва, p абзац або масив абзаців, who люди чи організації у дві колонки
+     [«Ім’я», «хто це»], list нумерований перелік [«Назва», «опис»], end останній рядок. credit — чиї фото, рядок біля галереї. */
   events: [
+    { date:"2026-12-18", show:"18–19 грудня 2026", kind:"conf", title:"V Міжнародна конференція пам’яті Юрія Кнорозова", text:"«Україна – Латинська Америка: українські студії та дипломатія знань». Ключова панель і п’ять секцій.", post:"p/DhQHdB5DeZS", img:"DhQHdB5DeZS", g:8, short:"V конференція пам’яті Кнорозова", about:"П’ятий рік поспіль конференція збирає дослідників, дипломатів, аналітиків, представників української діаспори та молодих науковців з України, Латинської Америки й інших країн. Цього разу участь узяли понад 150 людей. Найбільше говорили про розвиток українських студій у Латинській Америці, роль дипломатії знань у міжнародних відносинах і про те, як розширити академічну, освітню та культурну співпрацю.",
+      credit:"Частина фото: Центр комунікацій КНУ імені Тараса Шевченка",
+      more:[
+        { h:"Відкриття", p:"Учасників привітали науковці, дипломати й представники державних установ.", who:[
+          ["Вадим Попко", "професор, проректор КНУ імені Тараса Шевченка з науково-педагогічної роботи (міжнародне співробітництво)"],
+          ["Ігор Тумасов", "заступник директора Департаменту Латинської Америки та Карибського басейну МЗС України"],
+          ["Юрій Полюхович", "Надзвичайний і Повноважний Посол України в Перу, за сумісництвом у Колумбії та Еквадорі"],
+          ["Ольга Будник", "радниця – уповноважена Президента України з питань Фонду Президента України з підтримки освіти, науки та спорту"],
+          ["Дмитро Усов", "бригадний генерал, представник ГУР Міноборони, секретар Координаційного штабу з питань поводження з військовополоненими"],
+          ["Олег Власенко", "радник-посланник, тимчасовий повірений у справах України в Бразилії"],
+          ["Анастасія Косенко-Сологуб", "тимчасова повірена у справах України в Уругваї"],
+          ["Олег Машевський", "професор, в.\u00A0о.\u00A0декана історичного факультету КНУ імені Тараса Шевченка"]
+        ] },
+        { h:"ESPM у Глобальній коаліції українських студій", p:["Під час конференції бразильська вища школа ESPM із Сан-Паулу офіційно приєдналася до Глобальної коаліції українських студій. Це четвертий учасник коаліції в Латинській Америці й другий у Бразилії.",
+             "На церемонії виступили Ольга Будник і професор Деметріус Сезаріу Перейра, а після них учасникам представили підписаний меморандум про взаєморозуміння. Приєднання відкриває нові можливості для українських студій у Латинській Америці та для наукової співпраці України з Бразилією."] },
+        { h:"Ключова панель", p:"«Українські студії в Латинській Америці: досвід, виклики та перспективи». Говорили про академічні ініціативи, які вже працюють, труднощі розвитку українських студій у регіоні та можливості інституційної співпраці. А ще про те, як дипломатія знань допомагає краще зрозуміти Україну, її історію, культуру й сьогодення.", who:[
+          ["Даніель Вільялон", "Аргентина"],
+          ["Деметріус Сезаріу Перейра", "Бразилія"],
+          ["Хосе Хоель Пенья Льянес", "Мексика"],
+          ["Фабріціо Віторіно", "Бразилія"],
+          ["Науель Гонсалес Фругоні", "Уругвай"],
+          ["Іван Фечко", "Україна, модератор"]
+        ] },
+        { h:"П’ять секцій", p:"Секції тривали два дні й охопили історію, політику, дипломатію, економіку, суспільство та культуру.", list:[
+          ["Відносини України з країнами Латинської Америки та Карибського басейну, частина\u00A0I", "Історія і сучасний стан двосторонніх відносин, міжнародна безпека, торгівля та інвестиції, академічні обміни, енергетична й медична дипломатія, позиції країн Латинської Америки щодо війни росії проти України та російських воєнних злочинів. Модератор: Едуард Кузьменко."],
+          ["Латинська Америка: історія, політика та сучасні процеси", "Політичні трансформації, вибори, еволюція партійних систем, пріоритети зовнішньої політики, регіональна безпека, міграція, організована злочинність і те, як змінюється роль країн Латинської Америки у світі. Модератор: Іван Фечко."],
+          ["Українська діаспора в Латинській Америці: історія, ідентичність та сучасна динаміка", "Історія української міграції, збереження національної ідентичності, мови та культурної спадщини, україномовна освіта, релігійні й громадські організації, історична пам’ять, роль діаспори в публічній дипломатії, міждержавних відносинах і протидії гібридним загрозам. Учасників привітав професор Володимир Сергійчук, завідувач кафедри історії світового українства КНУ, а завершили секцію виступи Оскара Слущенка та Георгія Ермана з Посольства України в Бразилії. Модератор: Іван Фечко."],
+          ["Відносини України з країнами Латинської Америки та Карибського басейну, частина\u00A0II", "Розвиток та інституціоналізація українських і латиноамериканських студій, дипломатія знань і публічна дипломатія, академічна співпраця, деколонізація, участь громадянського суспільства і те, як повномасштабна війна змінює образ України в медіа та публічних дискусіях Латинської Америки. Модератор: Едуард Кузьменко."],
+          ["Латинська Америка: культурна спадщина, ідентичності та цивілізаційне розмаїття", "Історія та культурна спадщина цивілізації мая, національні й культурні ідентичності, історична пам’ять, демократичні перетворення, освіта, сталий розвиток, культурна дипломатія та міжнародні механізми захисту й збереження культурної спадщини. Модераторка: Ірина Чебан."]
+        ] },
+        { h:"Як з’явилася конференція", p:["Конференцію започаткували 2022 року, до 100-річчя від дня народження видатного українського вченого Юрія Кнорозова та 30-річчя дипломатичних відносин України з країнами Латинської Америки. Одна з її цілей від самого початку: розповідати про наукову й інтелектуальну спадщину України та протидіяти російським спробам привласнити доробок Кнорозова.",
+             "Відтоді вона стала міжнародним майданчиком для наукового обміну, міждисциплінарних досліджень і діалогу між Україною та Латинською Америкою."] },
+        { h:"Співорганізатори", p:"Проєкт, присвячений науковій спадщині Юрія Кнорозова, започаткувала наша ГО «Ініціативна група „Вітер змін“». П’яту конференцію ми провели разом із партнерами.", who:[
+          ["Київський національний університет імені Тараса Шевченка", "кафедра нової та новітньої історії зарубіжних країн, кафедра історії світового українства, кафедра історії стародавнього світу та середніх віків, Центр латиноамериканських та іберійських студій «Casa Iberoamericana»"],
+          ["Рада зовнішньої політики «Українська призма»"],
+          ["Посольства України", "у Перу, Бразилії та Уругваї"],
+          ["Фонд Президента України з підтримки освіти, науки та спорту"],
+          ["Глобальна коаліція українських студій"]
+        ], end:"Дякуємо всім співорганізаторам, гостям, доповідачам, модераторам і учасникам." }
+      ],
+      en:{ title:"5th International Conference in Memory of Yuri Knorozov", text:"‘Ukraine – Latin America: Ukrainian Studies and Knowledge Diplomacy’. A key panel and five academic sessions.", short:"5th Knorozov conference", about:"For the fifth year running, the conference brought together researchers, diplomats, analysts, members of the Ukrainian diaspora and early-career scholars from Ukraine, Latin America and beyond. More than 150 people took part this time. The focus was on developing Ukrainian studies in Latin America, on the role of knowledge diplomacy in international relations, and on closer academic, educational and cultural cooperation.",
+        credit:"Some of the photos: Communications Centre, Taras Shevchenko National University of Kyiv",
+        more:[
+          { h:"Opening", p:"Academics, diplomats and representatives of Ukrainian state institutions welcomed the participants.", who:[
+            ["Vadym Popko", "Professor, Vice-Rector for Academic Affairs (International Cooperation), Taras Shevchenko National University of Kyiv"],
+            ["Ihor Tumasov", "Deputy Director of the Department of Latin America and the Caribbean, Ministry of Foreign Affairs of Ukraine"],
+            ["Yuriy Polyukhovych", "Ambassador Extraordinary and Plenipotentiary of Ukraine to Peru, also accredited to Colombia and Ecuador"],
+            ["Olha Budnyk", "Adviser–Commissioner to the President of Ukraine for the Fund of the President of Ukraine for the Support of Education, Science and Sports"],
+            ["Dmytro Usov", "Brigadier General, officer of the Defence Intelligence of Ukraine, Secretary of the Coordination Headquarters for the Treatment of Prisoners of War"],
+            ["Oleg Vlasenko", "Minister-Counsellor, Chargé d’Affaires a.i. of Ukraine in Brazil"],
+            ["Anastasiia Kosenko-Solohub", "Chargé d’Affaires a.i. of Ukraine in Uruguay"],
+            ["Oleh Mashevskyi", "Professor, Acting Dean of the Faculty of History, Taras Shevchenko National University of Kyiv"]
+          ] },
+          { h:"ESPM joins the Global Coalition of Ukrainian Studies", p:["During the conference, ESPM, a Brazilian higher education institution based in São Paulo, officially joined the Global Coalition of Ukrainian Studies. It is the coalition’s fourth member in Latin America and its second in Brazil.",
+               "Olha Budnyk and Professor Demetrius Cesário Pereira spoke at the ceremony, and the signed Memorandum of Understanding was presented to the audience. This opens up new opportunities for Ukrainian studies in Latin America and for academic cooperation between Ukraine and Brazil."] },
+          { h:"Key panel", p:"‘Ukrainian Studies in Latin America: Experiences, Challenges and Prospects’. The speakers discussed the academic initiatives already under way, the challenges of developing Ukrainian studies in the region and the prospects for institutional cooperation. They also talked about how knowledge diplomacy fosters a deeper understanding of Ukraine, its history, its culture and contemporary developments.", who:[
+            ["Daniel Villalón", "Argentina"],
+            ["Demetrius Cesário Pereira", "Brazil"],
+            ["José Joel Peña Llanes", "Mexico"],
+            ["Fabricio Vitorino", "Brazil"],
+            ["Nahuel González Frugoni", "Uruguay"],
+            ["Ivan Fechko", "Ukraine, moderator"]
+          ] },
+          { h:"Five sessions", p:"Over two days, the sessions covered history, politics, diplomacy, the economy, society and culture.", list:[
+            ["Relations between Ukraine and the Countries of Latin America and the Caribbean, Part\u00A0I", "The history and current state of bilateral relations, international security, trade and investment, academic exchanges, energy and health diplomacy, and the positions of Latin American countries on Russia’s war against Ukraine and the war crimes committed by Russia. Moderator: Eduard Kuzmenko."],
+            ["Latin America: History, Politics and Contemporary Developments", "Political transformations, elections, the evolution of party systems, foreign policy priorities, regional security, migration, organised crime, and the changing role of Latin American countries in the world. Moderator: Ivan Fechko."],
+            ["The Ukrainian Diaspora in Latin America: History, Identity and Contemporary Dynamics", "The history of Ukrainian migration, the preservation of national identity, language and cultural heritage, Ukrainian-language education, religious and community institutions, historical memory, and the role of the diaspora in public diplomacy, interstate relations and countering hybrid threats. Professor Volodymyr Serhiichuk, Head of the Department of History of World Ukrainians at KNU, welcomed the participants, and Oskar Slushchenko and Heorhii Erman of the Embassy of Ukraine in Brazil gave the closing remarks. Moderator: Ivan Fechko."],
+            ["Relations between Ukraine and the Countries of Latin America and the Caribbean, Part\u00A0II", "The development and institutionalisation of Ukrainian and Latin American studies, knowledge and public diplomacy, academic cooperation, decolonisation, civil society engagement, and how Russia’s full-scale invasion is changing Ukraine’s image in Latin American media and public debate. Moderator: Eduard Kuzmenko."],
+            ["Latin America: Cultural Heritage, Identities and Civilisational Diversity", "The history and cultural heritage of the Maya civilisation, national and cultural identities, historical memory, democratic transformations, education, sustainable development, cultural diplomacy, and international mechanisms for protecting and preserving cultural heritage. Moderator: Iryna Cheban."]
+          ] },
+          { h:"How the conference began", p:["The conference was founded in 2022 to mark the centenary of the birth of the outstanding Ukrainian scholar Yuri Knorozov and 30 years of diplomatic relations between Ukraine and the countries of Latin America. One of its aims from the very start was to promote Ukraine’s scientific and intellectual heritage and to counter Russian attempts to appropriate Knorozov’s legacy.",
+               "Since then it has grown into an international platform for academic exchange, interdisciplinary research and dialogue between Ukraine and Latin America."] },
+          { h:"Co-organisers", p:"The project dedicated to Yuri Knorozov’s scholarly legacy was started by our NGO, the ‘Wind of Change’ Initiative Group. We held the fifth conference together with our partners.", who:[
+            ["Taras Shevchenko National University of Kyiv", "the Department of Modern and Contemporary History of Foreign Countries, the Department of History of World Ukrainians, the Department of History of the Ancient World and the Middle Ages, and the Casa Iberoamericana Centre for Latin American and Iberian Studies"],
+            ["Foreign Policy Council ‘Ukrainian Prism’"],
+            ["Embassies of Ukraine", "in Peru, Brazil and Uruguay"],
+            ["Fund of the President of Ukraine for the Support of Education, Science and Sports"],
+            ["Global Coalition of Ukrainian Studies"]
+          ], end:"Thank you to all our co-organisers, guests, speakers, moderators and participants." }
+        ] } },
     { date:"2026-11-22", show:"22 листопада 2026", kind:"dip", title:"Молодіжний діалог «Roots and Belonging»", text:"Разом із ГО «Ранганатха» в галереї «Скрипаль на даху»: молодь, дипломати кількох посольств і правозахисники про культурну спадщину та громадянську ідентичність в Україні.", post:"reel/DgGDfeTMS5_", img:"DgDrwVKlSLs", g:6, about:"Відкритий молодіжний діалог про те, як берегти культурне коріння і водночас формувати громадянську ідентичність. Серед спікерів були дипломати посольств Ізраїлю, Індії та Латвії, експертка Польського інституту, канадський журналіст і представниця Державної служби з етнополітики та свободи совісті. Модерував зустріч Едуард Кузьменко разом із Давідом Сурешваром.",
       en:{ title:"Youth dialogue ‘Roots and Belonging’", text:"With the NGO Ranganatha at the Fiddler on the Roof gallery: young people, diplomats from several embassies and human rights advocates on cultural heritage and civic identity in Ukraine.", about:"An open youth dialogue on how to preserve cultural roots while building a civic identity. The speakers included diplomats from the embassies of Israel, India and Latvia, an expert from the Polish Institute, a Canadian journalist and a representative of the State Service of Ukraine for Ethnic Affairs and Freedom of Conscience. Eduard Kuzmenko and David Sureshwar moderated the dialogue." } },
     { date:"2026-11-03", show:"3 листопада 2026", kind:"dip", title:"Зустріч із Послом Австрії в Україні Робертом Мюллером", text:"Говорили про українсько-австрійські відносини, дипломатію, безпеку та про те, як почати кар’єру в дипломатії.", post:"reel/DfRw-xyt7_j", img:"DffQOPZjHy2", about:"Студенти поспілкувалися з Послом Австрії Робертом Мюллером про зв’язки між Австрією та Україною, дипломатію, війну росії проти України і виклики для міжнародної безпеки. Окремо посол поділився досвідом і порадами для молоді, яка хоче працювати в дипломатії.",
@@ -1635,10 +1701,10 @@ const DATA = {
 
   /* Конференція пам’яті Кнорозова: випуски. */
   knorozov: [
-    { n:"V", date:"18–19 грудня 2026", title:"Українські студії та дипломатія знань", note:"Ювілейна конференція. Співорганізатори: КНУ, «Українська призма», посольства України в Перу, Бразилії та Уругваї, Фонд Президента України з підтримки освіти, науки та спорту.", post:"p/DgpSnXzDSXQ", soon:true,
-      en:{ title:"Ukrainian Studies and Knowledge Diplomacy", note:"Our fifth edition. Co-organisers: Taras Shevchenko National University of Kyiv (KNU), Ukrainian Prism, the Embassies of Ukraine in Peru, Brazil and Uruguay, and the Fund of the President of Ukraine for the Support of Education, Science and Sports." } },
-    { n:"IV", ev:"2025-12-19", date:"19–20 грудня 2025", title:"Геополітичні трансформації та нові форми взаємодії", note:"Найбільша за програмою: секції, панельна дискусія, круглий стіл.", post:"reel/DShNUWQjKM-",
-      en:{ title:"Geopolitical Transformations and New Forms of Interaction", note:"Our biggest programme so far: academic sessions, a panel discussion and a round table." } },
+    { n:"V", ev:"2026-12-18", date:"18–19 грудня 2026", title:"Українські студії та дипломатія знань", note:"Понад 150 учасників, ключова панель і п’ять секцій. Бразильська вища школа ESPM приєдналася до Глобальної коаліції українських студій.", post:"p/DhQHdB5DeZS",
+      en:{ title:"Ukrainian Studies and Knowledge Diplomacy", note:"More than 150 participants, a key panel and five academic sessions. The Brazilian institution ESPM joined the Global Coalition of Ukrainian Studies." } },
+    { n:"IV", ev:"2025-12-19", date:"19–20 грудня 2025", title:"Геополітичні трансформації та нові форми взаємодії", note:"Секції, панельна дискусія та круглий стіл.", post:"reel/DShNUWQjKM-",
+      en:{ title:"Geopolitical Transformations and New Forms of Interaction", note:"Academic sessions, a panel discussion and a round table." } },
     { n:"III", ev:"2024-12-13", date:"13–14 грудня 2024", title:"Публічна дипломатія на шляху до взаєморозуміння", note:"На відкритті виступили ректор КНУ та Посол Мексики в Україні. Чотири академічні секції.", post:"p/DDohbpqt_s8",
       en:{ title:"Public Diplomacy on the Path to Mutual Understanding", note:"Speakers at the opening included the Rector of KNU and the Ambassador of Mexico to Ukraine. Four academic sessions." } },
     { n:"II", ev:"2023-11-24", date:"24–25 листопада 2023", title:"Виклики та перспективи глобального партнерства", note:"Понад 100 учасників з університетів України, ЄС і Латинської Америки.", post:"reel/C0G2GrXNM6K",
@@ -1694,8 +1760,8 @@ const DATA = {
       en:{ b:"Memorandum with the NGO Naukovci", s:"A strategic partnership for joint educational and research projects." } },
     { t:"2026", b:"«Курс молодого політика»", s:"Перший власний курс, за підтримки British Council у межах Youth Connect for Ukraine.",
       en:{ b:"The Young Politician’s Course", s:"The first course we designed ourselves, supported by the British Council through Youth Connect for Ukraine." } },
-    { t:"2026", b:"П’ята конференція пам’яті Кнорозова", s:"18–19 грудня, Київ і онлайн.",
-      en:{ b:"The fifth Knorozov conference", s:"18–19 December, Kyiv and online." } }
+    { t:"2026", b:"П’ята конференція пам’яті Кнорозова", s:"Понад 150 учасників з України, Латинської Америки та інших країн.",
+      en:{ b:"The fifth Knorozov conference", s:"More than 150 participants from Ukraine, Latin America and beyond." } }
   ],
 
   /* Організації, з якими ми працювали. logo: файл img/partners/<logo>.jpg (150×150), zoom: збільшити лого в колі, mono і tone: монограма й колір, якщо лого немає.
@@ -1716,6 +1782,8 @@ const DATA = {
       en:{ name:"Casa Iberoamericana Centre", note:"KNU’s centre for Latin American and Iberian studies. Co-organiser of the Knorozov conference." } },
     { mono:"ФП", ring:"ФОНД ПРЕЗИДЕНТА УКРАЇНИ · ОСВІТА · НАУКА · СПОРТ ·", logo:"presidentfund", name:"Фонд Президента України з підтримки освіти, науки та спорту", note:"Співорганізатор V конференції пам’яті Кнорозова.", tone:"ultra",
       en:{ name:"Fund of the President of Ukraine for the Support of Education, Science and Sports", note:"Co-organiser of the fifth Knorozov conference." } },
+    { mono:"ГК", logo:"global-coalition", name:"Глобальна коаліція українських студій", note:"Міжнародна мережа університетів, де вивчають Україну. Співорганізатор V\u00A0конференції пам’яті Кнорозова.", tone:"ultra",
+      en:{ name:"Global Coalition of Ukrainian Studies", note:"An international network of universities that teach and research Ukraine. Co-organiser of the fifth Knorozov conference." } },
     { mono:"УСЛ", logo:"usl-org-ua", zoom:1.3, name:"Українська студентська ліга", note:"Співорганізатор конференції про роль студентського самоврядування у відбудові України.",
       en:{ name:"Ukrainian Student League", note:"Co-organiser of the conference on the role of student self-government in rebuilding Ukraine." } },
     { mono:"НТ", logo:"lnu-science", name:"Наукове товариство студентів та аспірантів ЛНУ імені Івана Франка", note:"Інформаційна підтримка наших конференцій для студентів і аспірантів.",
@@ -1750,10 +1818,10 @@ const DATA = {
 /* Фото з подій для галереї на сторінці події: дата → [ширина, висота] файлів img/ev/g/<дата>-01.webp, -02.webp… у порядку показу.
    Прев’ю з тими самими назвами лежать в img/ev/g/t/ (довша сторона 640 px). Обкладинки події (img) тут немає.
    Рядок між мітками перезаписує скрипт зі списку розмірів, тому він лишається одним рядком. */
-/*GAL*/const GAL = {"2026-11-22":[[1183,633],[1280,685],[1280,684],[1280,684],[1280,685],[1280,684],[1280,684],[1280,685]],"2026-11-03":[[1080,580],[1080,1350],[1080,1350],[720,600],[720,620],[720,570],[810,712]],"2026-04-18":[[1280,752]],"2026-02-07":[[1080,1350],[1080,1350],[1080,1350],[1080,1350],[1080,1350],[1080,1350],[1080,1350],[1080,1350],[1080,1350],[1080,1350]],"2026-02-06":[[970,720],[970,720],[970,720],[970,720],[970,720]],"2026-01-30":[[1080,720],[1080,720],[1080,720],[1080,720]],"2025-12-19":[[720,900],[720,900],[720,900],[720,900],[720,900]],"2025-10-09":[[1080,810],[996,810],[996,810]],"2025-05-09":[[720,900],[720,900],[720,900],[720,900]],"2025-04-03":[[1280,856],[1280,856],[1280,856],[1280,856],[1280,855],[1280,856],[1280,856],[1280,856],[1280,856]],"2024-12-13":[[1280,960],[1280,960],[1280,960],[1280,960],[1280,960],[1280,960],[1280,960],[1280,960],[1280,960]],"2024-03-15":[[720,900],[720,900],[720,900],[720,900],[720,900],[720,900]],"2023-11-24":[[1080,763],[1080,789],[1080,809],[1080,809],[1080,764],[1080,809]],"2023-11-21":[[960,720],[1280,960],[1280,960],[960,720],[1280,960]],"2023-11-18":[[1080,1350],[1080,1350],[1080,1350],[800,598],[800,452]],"2023-03-31":[[800,600],[800,600],[800,600],[800,600],[800,600],[800,600]],"2023-03-11":[[800,600],[800,600],[800,600],[800,600],[720,900]],"2022-11-25":[[800,600],[800,600],[800,600],[800,600],[800,600],[800,600],[800,600]],"2021-12-02":[[800,600]]};/*/GAL*/
+/*GAL*/const GAL = {"2026-12-18":[[1280,636],[1280,899],[940,840],[984,905],[1005,905],[1045,905],[1280,770],[1100,740],[1280,765],[960,1090]],"2026-11-22":[[1183,633],[1280,685],[1280,684],[1280,684],[1280,685],[1280,684],[1280,684],[1280,685]],"2026-11-03":[[1080,580],[1080,1350],[1080,1350],[720,600],[720,620],[720,570],[810,712]],"2026-04-18":[[1280,752]],"2026-02-07":[[1080,1350],[1080,1350],[1080,1350],[1080,1350],[1080,1350],[1080,1350],[1080,1350],[1080,1350],[1080,1350],[1080,1350]],"2026-02-06":[[970,720],[970,720],[970,720],[970,720],[970,720]],"2026-01-30":[[1080,720],[1080,720],[1080,720],[1080,720]],"2025-12-19":[[720,900],[720,900],[720,900],[720,900],[720,900]],"2025-10-09":[[1080,810],[996,810],[996,810]],"2025-05-09":[[720,900],[720,900],[720,900],[720,900]],"2025-04-03":[[1280,856],[1280,856],[1280,856],[1280,856],[1280,855],[1280,856],[1280,856],[1280,856],[1280,856]],"2024-12-13":[[1280,960],[1280,960],[1280,960],[1280,960],[1280,960],[1280,960],[1280,960],[1280,960],[1280,960]],"2024-03-15":[[720,900],[720,900],[720,900],[720,900],[720,900],[720,900]],"2023-11-24":[[1080,763],[1080,789],[1080,809],[1080,809],[1080,764],[1080,809]],"2023-11-21":[[960,720],[1280,960],[1280,960],[960,720],[1280,960]],"2023-11-18":[[1080,1350],[1080,1350],[1080,1350],[800,598],[800,452]],"2023-03-31":[[800,600],[800,600],[800,600],[800,600],[800,600],[800,600]],"2023-03-11":[[800,600],[800,600],[800,600],[800,600],[720,900]],"2022-11-25":[[800,600],[800,600],[800,600],[800,600],[800,600],[800,600],[800,600]],"2021-12-02":[[800,600]]};/*/GAL*/
 /* Розміри обкладинок img/ev/<img>.jpg: сторінка події одразу знає, широка обкладинка чи висока, і не чекає на файл.
    Нову обкладинку варто дописати сюди; без неї сторінка теж працює, лише до 0,4 с чекає, поки прийдуть розміри файлу. */
-/*COVER*/const COVER = {"DgDrwVKlSLs":[1280,684],"DffQOPZjHy2":[1280,1024],"DaYkf-NstDl":[1023,1280],"DYSYpFfswG3":[1280,960],"DVwWzRijN6x":[594,792],"DV3ohtrDOhY":[1022,1280],"DUim9LXjDyq":[1024,1280],"DUsq-qFDDBM":[1080,720],"DUQxqxxDDtg":[1024,1280],"DShNUWQjKM-":[640,1136],"DRmolF_DLIo":[1078,566],"DP03MdejCFL":[1080,810],"DJybop6to8C-zoom":[640,480],"DIHlPv3NhAM":[1280,854],"DHS66JeNGga":[1070,1070],"DDohbpqt_s8":[1280,960],"C6zEHcdNo-N":[1280,814],"C4nKbC-tv9Z":[720,1280],"C0G2GrXNM6K":[720,1280],"CxYe642NITX":[960,1200],"C0LoVJKt5qd":[960,720],"CthQtzjtSlO":[1080,1080],"CoiD1GLNB5U":[1080,1080],"CksOnqDNkum":[1080,1080],"Cmjks3_JNBF":[480,854]};/*/COVER*/
+/*COVER*/const COVER = {"DhQHdB5DeZS":[1280,764],"DgDrwVKlSLs":[1280,684],"DffQOPZjHy2":[1280,1024],"DaYkf-NstDl":[1023,1280],"DYSYpFfswG3":[1280,960],"DVwWzRijN6x":[594,792],"DV3ohtrDOhY":[1022,1280],"DUim9LXjDyq":[1024,1280],"DUsq-qFDDBM":[1080,720],"DUQxqxxDDtg":[1024,1280],"DShNUWQjKM-":[640,1136],"DRmolF_DLIo":[1078,566],"DP03MdejCFL":[1080,810],"DJybop6to8C-zoom":[640,480],"DIHlPv3NhAM":[1280,854],"DHS66JeNGga":[1070,1070],"DDohbpqt_s8":[1280,960],"C6zEHcdNo-N":[1280,814],"C4nKbC-tv9Z":[720,1280],"C0G2GrXNM6K":[720,1280],"CxYe642NITX":[960,1200],"C0LoVJKt5qd":[960,720],"CthQtzjtSlO":[1080,1080],"CoiD1GLNB5U":[1080,1080],"CksOnqDNkum":[1080,1080],"Cmjks3_JNBF":[480,854]};/*/COVER*/
 
 /* ================= ЛОГІКА (нижче можна не чіпати) ================= */
 const $ = (s, r = document) => r.querySelector(s);
@@ -1782,7 +1850,7 @@ function nbsp(root) {
   const wide = matchMedia("(min-width: 641px)").matches;
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => !n.parentElement || n.parentElement.closest("script,style,svg,textarea,pre,select") || (wide && n.parentElement.closest(".hero h1")) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
   for (let n = w.nextNode(); n; n = w.nextNode()) {
-    const t = n.nodeValue, tile = n.parentElement.closest(".gal"), r = (EN ? t.replace(NB_EN, "$1$2\u00A0").replace(NB_PREFIX, "$1$2-\u2060") : t.replace(NB_SHORT, "$1$2\u00A0").replace(NB_SHORT, "$1$2\u00A0")).replace(/ +—/g, "\u00A0—").replace(/ +–(?=\s)/g, "\u00A0–").replace(/(Latin|Латинськ[а-яії]*) +(?=Americ|Америк)/g, "$1\u00A0").replace(/(Юрі[яйюї]|пам’яті|честь|Yuri) +(?=Кнорозов|Knorozov)/g, tile ? "$1 " : "$1\u00A0").replace(/(^|[\s(«])(з|із)-(за|під|понад)/gi, "$1$2\u2060-\u2060$3").replace(/(\d) +(?=[^\s\d–—-])/g, "$1\u00A0").replace(/([\p{L}\d])–(?=[\p{L}\d])/gu, "$1\u2060–\u2060");
+    const t = n.nodeValue, tile = n.parentElement.closest(".gal"), r = (EN ? t.replace(NB_EN, "$1$2\u00A0").replace(NB_PREFIX, "$1$2-\u2060") : t.replace(NB_SHORT, "$1$2\u00A0").replace(NB_SHORT, "$1$2\u00A0")).replace(/ +—/g, "\u00A0—").replace(/ +–(?=\s)/g, "\u00A0–").replace(/(Latin|Латинськ[а-яії]*) +(?=Americ|Америк)/g, "$1\u00A0").replace(/(Юрі[яйюї]|пам’яті|честь|Yuri) +(?=Кнорозов|Knorozov)/g, tile ? "$1 " : "$1\u00A0").replace(/(^|[\s(«])(з|із)-(за|під|понад)/gi, "$1$2\u2060-\u2060$3").replace(/(\d)-(?=річч)/g, "$1-\u2060").replace(/(\d) +(?=[^\s\d–—-])/g, "$1\u00A0").replace(/([\p{L}\d])–(?=[\p{L}\d])/gu, "$1\u2060–\u2060");
     if (r !== t) n.nodeValue = r;
   }
 }
@@ -2252,8 +2320,11 @@ const evNb = (x, nx) => { const pic = x.img ? `<span class="pic"><img src="${PIC
 /* поки відкрита сторінка події, решта сайту під нею недоступна ні клавіатурі, ні читачу екрана */
 const behind = on => $$("body > :not(#evp):not(dialog):not(script)").forEach(el => { el.inert = on; });
 const galAlt = k => EN ? `${gal.short}: photo ${k + 1} of ${gal.n}` : `${gal.short}: фото ${k + 1} з ${gal.n}`;
-const galHTML = () => `<section class="eg" aria-labelledby="egTitle"><div class="wrap"><div class="eg-in"><div class="eg-head"><h2 id="egTitle">${T("Фото з події", "Photos from the event")}</h2><span>${gal.n} ${EN ? pl(gal.n, "photo", "photos") : "фото"}</span></div>
+const galHTML = () => `<section class="eg" aria-labelledby="egTitle"><div class="wrap"><div class="eg-in"><div class="eg-head"><h2 id="egTitle">${T("Фото з події", "Photos from the event")}</h2><span>${gal.n} ${EN ? pl(gal.n, "photo", "photos") : "фото"}</span>${gal.credit ? `<span class="eg-by">${esc(gal.credit)}</span>` : ""}</div>
     <div class="eg-grid">${gal.sizes.map(([w, h], k) => `<button class="eg-t" type="button" data-k="${k}" style="aspect-ratio:${w}/${h}"><img src="${GSRC(gal.date, k, 1)}" srcset="${GSRC(gal.date, k, 1)} ${Math.round(w * Math.min(1, 640 / Math.max(w, h)))}w, ${GSRC(gal.date, k)} ${w}w" sizes="(max-width:640px) 50vw, 400px" width="${w}" height="${h}" alt="${esc(galAlt(k))}" loading="lazy" decoding="async"></button>`).join("")}</div>${IG(gal.post, " eg-ig")}</div></div></section>`;
+/* докладний звіт про подію (поле more) */
+const evdLi = ([b, t]) => `<li><b>${esc(b)}</b>${t ? `<span>${esc(t)}</span>` : ""}</li>`;
+const evdHTML = more => `<div class="evd"><div class="wrap">${more.map(r => `<section class="evd-r"><h2>${esc(r.h)}</h2><div>${[].concat(r.p || []).map(t => `<p>${esc(t)}</p>`).join("")}${r.who ? `<ul class="evd-who">${r.who.map(evdLi).join("")}</ul>` : ""}${r.list ? `<ol class="evd-list">${r.list.map(evdLi).join("")}</ol>` : ""}${r.end ? `<p>${esc(r.end)}</p>` : ""}</div></section>`).join("")}</div></div>`;
 /* розбиття на ряди: кожне фото має дістати площу, близьку до цільової (на телефоні фото 4:3 по два в ряд, на широкому екрані по три-чотири),
    перший ряд більший, бо перші фото найкращі. Фото в події небагато, тож перебираються всі розбиття */
 function galRows(R, W, gap) {
@@ -2383,7 +2454,7 @@ function route() {
   const e = byDate[i], newer = byDate[i - 1], older = byDate[i + 1];
   evpFrom = evp.hidden ? location.hash : evpFrom;
   const about = L(e, "about") || L(e, "text"), g = GAL[e.date];
-  gal = g ? { date: e.date, show: D(e.show), sizes: g, n: g.length, title: L(e, "title"), short: L(e, "short") || L(e, "title"), hue: KHUE[e.kind], post: e.post } : null;
+  gal = g ? { date: e.date, show: D(e.show), sizes: g, n: g.length, title: L(e, "title"), short: L(e, "short") || L(e, "title"), hue: KHUE[e.kind], post: e.post, credit: L(e, "credit") } : null;
   const cs = e.img && !e.fit && COVER[e.img], cr = cs && cs[0] / cs[1];
   const shape = !e.img || e.fit ? "" : cs ? " sized " + SHAPE(cr) : " wait";
   evp.className = "evp h-" + KHUE[e.kind] + (first ? " now" : "");
@@ -2397,7 +2468,7 @@ function route() {
         <div class="evp-acts">${gal ? "" : IG(e.post, "", T("Допис в Instagram", "Instagram post"))}
           <p class="evp-follow">${T("Про наступні події пишемо в", "We post about upcoming events on")} <a href="${DATA.tg}" target="_blank" rel="noopener">Telegram</a> ${T("та", "and")} <a href="${DATA.ig}" target="_blank" rel="noopener">Instagram</a>.</p></div>
       </div>
-    </div>${gal ? galHTML() : ""}
+    </div>${e.more ? evdHTML(L(e, "more")) : ""}${gal ? galHTML() : ""}
     ${older || newer ? `<nav class="evp-nav" aria-label="${T("Інші події", "Other events")}"><div class="wrap">${older ? evNb(older) : ""}${newer ? evNb(newer, 1) : ""}</div></nav>` : ""}`;
   nbsp(evp);
   /* розміри обкладинки відомі, щойно прийшли перші байти файлу: тоді сітка знає, широка вона чи висока */
