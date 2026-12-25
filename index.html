@@ -186,8 +186,8 @@ body:not(.menu-open) .top.dark.lift{background:rgba(14,26,58,.72);backdrop-filte
 /* логотип веде нагору; на телефоні значок менший, а поле дотику все одно не нижче 44 px */
 .logo{display:flex;align-items:center;gap:12px;min-height:44px;font-family:var(--fd);font-weight:700;font-size:20px;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
 .logo img{width:32px;height:41px;flex:none;filter:drop-shadow(0 4px 14px rgba(226,180,79,.28))}
-.nav{display:flex;gap:4px}
-.nav a{padding:9px 15px;border-radius:999px;font-size:15.5px;font-weight:500;text-decoration:none;opacity:.82;transition:opacity .2s,background .2s;white-space:nowrap}
+.nav{display:flex;gap:2px}
+.nav a{padding:9px 11px;border-radius:999px;font-size:15.5px;font-weight:500;text-decoration:none;opacity:.82;transition:opacity .2s,background .2s;white-space:nowrap}
 .nav a[aria-current="true"]{opacity:1;background:rgba(127,140,180,.16)}@media(hover:hover){.nav a:hover{opacity:1;background:rgba(127,140,180,.16)}}
 .nav .nav-more,.nav-foot{display:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 26px;border-radius:999px;border:1.5px solid transparent;font-weight:600;font-size:16px;text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .2s,box-shadow .2s;white-space:nowrap;text-wrap:balance}
@@ -856,6 +856,27 @@ body.evp-open{overflow:hidden}
 .io .road li::before{transform:scale(0);transition:transform .4s cubic-bezier(.2,1.5,.4,1);transition-delay:calc(var(--i)*180ms + 100ms)}
 .io .road.in::before,.io .road.in li::before{transform:none}
 
+/* команда: троє дверей поруч. Арка, золота лінія й підпис ті самі, що в засновника на першому екрані, а світло за кожним свого кольору, у тон його фото.
+   Засновник у списку перший, на екрані стоїть посередині й вищий. Іван дивиться праворуч, тож він ліворуч, обличчям до решти */
+#team{background:var(--night);color:#fff;--lamp:linear-gradient(180deg,rgba(7,13,34,0) 40%,rgba(7,13,34,.7))}
+.team{position:relative;isolation:isolate;list-style:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.17fr) minmax(0,1fr);column-gap:clamp(24px,5.2vw - 14px,60px);align-items:end}
+.team li:nth-child(1){order:2}.team li:nth-child(2){order:3}.team li:nth-child(3){order:1}
+.tm{position:relative;aspect-ratio:4/5}
+/* світло й лінія лежать під усіма фото разом, тож сяйво сусіда не лягає на обличчя */
+.tm::before{content:"";position:absolute;z-index:-2;inset:-40% -58%;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,color-mix(in srgb,var(--h) 72%,transparent),color-mix(in srgb,var(--h) 35%,transparent) 36%,color-mix(in srgb,var(--h) 11%,transparent) 66%,transparent)}
+.tm::after{content:"";position:absolute;z-index:-1;inset:-12px;border:1.5px solid var(--gold2);border-radius:50% 50% 32px 32px/calc(40% + 3px) calc(40% + 3px) 32px 32px;opacity:.6;-webkit-mask-image:linear-gradient(#000 26%,transparent 94%);mask-image:linear-gradient(#000 26%,transparent 94%);pointer-events:none}
+.tm picture{position:absolute;inset:0;display:block;overflow:hidden;border-radius:50% 50% 22px 22px/40% 40% 22px 22px;background:var(--night2);box-shadow:0 0 0 1px rgba(255,255,255,.18),0 0 60px 2px color-mix(in srgb,var(--h) 34%,transparent),0 40px 70px -36px rgba(0,0,0,.9)}
+.tm picture::after{content:"";position:absolute;inset:auto 0 0 0;height:42%;background:linear-gradient(180deg,rgba(9,16,38,0),rgba(9,16,38,.74) 58%,rgba(9,16,38,.95));pointer-events:none}
+.tm img{display:block;width:100%;height:100%;object-fit:cover}
+/* розмір імені рахується від ширини підпису (cqi), тож ім’я лишається в один рядок і в телефоні, і англійською */
+.tm figcaption{container-type:inline-size;position:absolute;inset:auto 0 0 0;z-index:1;display:flex;flex-direction:column;gap:4px;padding:0 clamp(14px,1.9vw,26px) clamp(16px,1.8vw,24px)}
+.tm figcaption span{font-size:14px;font-weight:600;color:var(--gold2)}
+.tm b{font-family:var(--fd);font-size:min(25px,10.2cqi);font-weight:600;line-height:1.15;letter-spacing:-.01em;color:#fff}
+/* світло розгоряється один раз, коли доходиш до розділу; самі фото й підписи видно завжди */
+.io .team:not(.in) .tm::before{opacity:0}
+.io .team.in .tm::before{animation:bloom 2s cubic-bezier(.16,.8,.24,1) backwards}
+.io .team.in li:nth-child(n+2) .tm::before{animation-delay:.25s}
+
 /* партнери-печатки */
 #partners{--lamp:radial-gradient(640px 350px at 100% 370px,rgba(18,149,124,.15),rgba(18,149,124,0)),radial-gradient(560px 320px at 0% calc(100% - 340px),rgba(118,84,224,.08),rgba(118,84,224,0))}
 .seals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;list-style:none}
@@ -989,8 +1010,8 @@ body.evp-open{overflow:hidden}
 }
 
 @media(max-width:1240px){
-  .nav{gap:2px}
-  .nav a{padding:9px 11px}
+  .nav{gap:1px}
+  .nav a{padding:9px 8px}
   .hero-copy{column-gap:56px}
 }
 /* меню ховається в бургер, коли поруч із ним уже не вміщаються мова й кнопка заявки */
@@ -1047,6 +1068,8 @@ body.evp-open{overflow:hidden}
 }
 @media(max-width:960px){
   .head,.knor-grid,.about,.apply-grid,.faq{grid-template-columns:minmax(0,1fr)}
+  .tm::after{inset:-8px;border-radius:50% 50% 28px 28px/calc(40% + 3px) calc(40% + 3px) 28px 28px}
+  .tm picture::after{height:50%}
   .knor-grid>div:first-child,.faq-side{position:static}
   .hero-copy{grid-template-columns:minmax(0,.7fr) minmax(0,1fr);grid-template-areas:"photo head" "side side";column-gap:44px;row-gap:36px;padding-top:44px}
   .hero-head{align-self:center}
@@ -1143,6 +1166,17 @@ body.evp-open{overflow:hidden}
   .editions .roman{font-size:30px}
   .maya .mb{width:30px}
   .about .big{font-size:19px;line-height:1.45}
+  /* засновник угорі, співголови поруч під ним */
+  .team{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 20px}
+  .team li:nth-child(1){order:0;grid-column:1/-1;justify-self:center;width:min(64%,260px)}
+  .tm::after{inset:-6px;border-radius:50% 50% 20px 20px/calc(40% + 3px) calc(40% + 3px) 20px 20px}
+  .tm picture{border-radius:50% 50% 14px 14px/40% 40% 14px 14px}
+  .tm picture::after{height:52%;background:linear-gradient(180deg,rgba(9,16,38,0),rgba(9,16,38,.78) 54%,rgba(9,16,38,.96))}
+  .tm figcaption{gap:1px;padding:0 6px 12px;align-items:center;text-align:center;text-shadow:0 1px 10px rgba(9,16,38,.9)}
+  .tm figcaption span{font-size:13px;line-height:1.3}
+  .tm b{font-size:min(16px,10.2cqi);line-height:1.2}
+  .team li:nth-child(1) figcaption{padding-bottom:16px}
+  .team li:nth-child(1) b{font-size:min(20px,10.2cqi)}
   .seals{grid-template-columns:minmax(0,1fr)}
   .seals li{padding:18px 0 20px;grid-template-columns:52px minmax(0,1fr);gap:0 14px}.seals .lg{width:52px;height:52px}
   /* на телефоні фото стоїть поруч із датою, а назва й опис ідуть на всю ширину */
@@ -1204,11 +1238,15 @@ body.evp-open{overflow:hidden}
   .nav{top:64px}
 }
 /* низький екран у застосунку (Instagram, Telegram): пункти меню щільніші, і кнопка вміщається без гортання */
-@media(max-width:640px) and (max-height:620px){
+@media(max-width:640px) and (max-height:660px){
   .nav>a{min-height:48px;font-size:21px}
   .nav-foot{gap:10px;padding-top:20px}
   .nav .nav-cta{min-height:52px;padding-block:12px}
   .nav-soc a{min-height:48px}
+}
+@media(max-width:640px) and (max-height:600px){
+  .nav>a{min-height:44px;font-size:20px}
+  .nav-foot{padding-top:14px}
 }
 /* телефон лежачи: пункти у дві колонки, кнопка й соцмережі одним рядком, тож усе меню на одному екрані. Ширше 1180 меню стоїть у шапці рядком, і правило його не стосується */
 @media(max-width:1180px) and (max-height:500px) and (orientation:landscape){
@@ -1249,6 +1287,9 @@ body.evp-open{overflow:hidden}
   .fx b{font-size:30px}
   .fx-l{font-size:12.5px}
   .fx-p{padding:14px 11px 16px}
+  .team{column-gap:16px}
+  .tm figcaption{padding-inline:3px}
+  .tm figcaption span{font-size:12px}
   .hp-role{font-size:11px}
   .hero-photo b{font-size:14px}
   .hero-social{font-size:14px}
@@ -1301,6 +1342,7 @@ body.evp-open{overflow:hidden}
       <a href="#knorozov" data-en="Conferences">Конференції</a>
       <a href="#events" data-en="Events">Події</a>
       <a href="#about" data-en="About us">Про нас</a>
+      <a href="#team" data-en="Team">Команда</a>
       <a href="#partners" data-en="Collaborations">Співпраця</a>
       <a class="nav-more" href="#faq" data-en="FAQ">Запитання</a>
       <div class="nav-foot">
@@ -1429,6 +1471,15 @@ body.evp-open{overflow:hidden}
   </div>
 </section>
 
+<section class="sec dark" id="team">
+  <div class="wrap">
+    <div class="head solo">
+      <h2 data-en="Our team">Команда проєкту</h2>
+    </div>
+    <ul class="team" id="teamList"></ul>
+  </div>
+</section>
+
 <section class="sec" id="partners">
   <div class="wrap">
     <div class="head">
@@ -1526,7 +1577,7 @@ body.evp-open{overflow:hidden}
     <div class="foot-word" aria-hidden="true">Path of Science</div>
     <div class="foot-grid">
       <div><p class="foot-about" data-en="A research community open to everyone, from school pupils to established researchers. A project of the NGO ‘Wind of Changes’ Initiative Group. Kyiv, Ukraine.">Наукова спільнота, відкрита для всіх: від школярів до науковців. Проєкт ГО «Ініціативна група „Вітер змін“». Київ, Україна.</p></div>
-      <div><h3 data-en="On this site">На сайті</h3><ul class="foot-nav"><li><a href="#who" data-en="Who it’s for">Для кого</a></li><li><a href="#formats" data-en="What we do">Що ми робимо</a></li><li><a href="#knorozov" data-en="Conferences">Конференції</a></li><li><a href="#events" data-en="Events">Події</a></li><li><a href="#about" data-en="About us">Про нас</a></li><li><a href="#partners" data-en="Who we’ve worked with">З ким працювали</a></li><li><a href="#faq" data-en="FAQ">Запитання</a></li><li><a href="#apply" data-en="Get involved">Долучитися</a></li></ul></div>
+      <div><h3 data-en="On this site">На сайті</h3><ul class="foot-nav"><li><a href="#who" data-en="Who it’s for">Для кого</a></li><li><a href="#formats" data-en="What we do">Що ми робимо</a></li><li><a href="#knorozov" data-en="Conferences">Конференції</a></li><li><a href="#events" data-en="Events">Події</a></li><li><a href="#about" data-en="About us">Про нас</a></li><li><a href="#team" data-en="Team">Команда</a></li><li><a href="#partners" data-en="Who we’ve worked with">З ким працювали</a></li><li><a href="#faq" data-en="FAQ">Запитання</a></li><li><a href="#apply" data-en="Get involved">Долучитися</a></li></ul></div>
       <div><h3 data-en="Contact">Контакти</h3><ul><li><a href="https://t.me/science_woc" target="_blank" rel="noopener">Telegram: @science_woc</a></li><li><a href="https://www.instagram.com/path_of_science/" target="_blank" rel="noopener">Instagram: @path_of_science</a></li><li><a href="https://ig.me/m/path_of_science" target="_blank" rel="noopener" data-en="Message us on Instagram">Написати в Instagram</a></li><li><a href="https://linktr.ee/science_woc" target="_blank" rel="noopener" data-en="All our links on Linktree">Усі посилання в Linktree</a></li></ul></div>
     </div>
     <div class="foot-bottom"><span>© <span id="yr"></span> Path of Science</span><span data-en="Conferences, lectures and courses since 2021">Конференції, лекції та курси з 2021 року</span><a class="foot-lang" href="/en" hreflang="en" lang="en" data-en-href="/" data-en-hreflang="uk" data-en-lang="uk" data-en="Українська версія">English version</a></div>
@@ -1762,6 +1813,17 @@ const DATA = {
       en:{ b:"The Young Politician’s Course", s:"The first course we designed ourselves, supported by the British Council through Youth Connect for Ukraine." } },
     { t:"2026", b:"П’ята конференція пам’яті Кнорозова", s:"Понад 150 учасників з України, Латинської Америки та інших країн.",
       en:{ b:"The fifth Knorozov conference", s:"More than 150 participants from Ukraine, Latin America and beyond." } }
+  ],
+
+  /* Команда проєкту, перший засновник. img: фото 4:5 у img/team, файли <img>-400, -640 і -1000 у .jpg та .webp. hue: колір світла за аркою, у тон фото.
+     Розкладка на головній розрахована на трьох. */
+  team: [
+    { hue:"red", img:"eduard-kuzmenko", name:"Едуард Кузьменко", role:"Засновник проєкту", alt:"Едуард Кузьменко біля студійного мікрофона",
+      en:{ name:"Eduard Kuzmenko", role:"Project founder", alt:"Eduard Kuzmenko next to a studio microphone" } },
+    { hue:"ultra", img:"yevheniia-zemliana", name:"Євгенія Земляна", role:"Співголова проєкту", alt:"Портрет Євгенії Земляної на синьому тлі",
+      en:{ name:"Yevheniia Zemliana", role:"Project co-chair", alt:"Portrait of Yevheniia Zemliana against a blue wall" } },
+    { hue:"gold", img:"ivan-fechko", name:"Іван Фечко", role:"Співголова проєкту", alt:"Іван Фечко у вишиванці говорить у мікрофон",
+      en:{ name:"Ivan Fechko", role:"Project co-chair", alt:"Ivan Fechko in an embroidered shirt, speaking into a microphone" } }
   ],
 
   /* Організації, з якими ми працювали. logo: файл img/partners/<logo>.jpg (150×150), zoom: збільшити лого в колі, mono і tone: монограма й колір, якщо лого немає.
@@ -2235,6 +2297,12 @@ $("#road").innerHTML = DATA.road.map((r, i) => `<li style="--i:${i}"><time>${r.t
 /* лінія шляху закінчується на останній точці, а не під текстом останнього пункту */
 (() => { const road = $("#road"); if ("ResizeObserver" in window) new ResizeObserver(() => road.style.setProperty("--tail", road.lastElementChild.offsetHeight - 14 + "px")).observe(road); })();
 
+/* команда */
+$("#teamList").innerHTML = DATA.team.map((p, i) => {
+  const set = ext => [400, 640, 1000].map(w => `img/team/${p.img}-${w}.${ext} ${w}w`).join(", "), sizes = i ? "(max-width:640px) 44vw, (max-width:1240px) 28vw, 334px" : "(max-width:640px) 58vw, (max-width:1240px) 33vw, 391px";
+  return `<li class="h-${p.hue}"><figure class="tm"><picture><source type="image/webp" srcset="${set("webp")}" sizes="${sizes}"><img src="img/team/${p.img}-640.jpg" srcset="${set("jpg")}" sizes="${sizes}" width="640" height="800" alt="${esc(L(p, "alt"))}" loading="lazy" decoding="async"></picture><figcaption><span>${esc(L(p, "role"))}</span> <b>${esc(L(p, "name"))}</b></figcaption></figure></li>`;
+}).join("");
+
 /* печатки партнерів */
 $("#seals").innerHTML = DATA.partners.map(p => `<li><span class="lg${p.logo?"":" t-"+(p.tone||"navy")}" aria-hidden="true">${p.logo?`<img src="img/partners/${p.logo}.jpg" alt="" width="60" height="60" loading="lazy" decoding="async"${p.zoom?` style="transform:scale(${p.zoom})"`:""}>`:`<i>${esc(p.mono||"")}</i>`}</span><div><b>${esc(L(p, "name"))}</b><span>${brand(esc(L(p, "note")))}</span></div></li>`).join("");
 
@@ -2282,11 +2350,11 @@ document.addEventListener("click", e => {
   if (a.dataset.filter) { evFilter = a.dataset.filter; evAll = false; evSay(drawEvents()); }
   if (a.dataset.mode) setMode(a.dataset.mode);
 });
-/* цифри мая і лінія «Хто ми» оживають, коли до них доходиш. Текст при цьому видно завжди: рухаються лише прикраси */
+/* цифри мая, лінія «Хто ми» і світло за командою оживають, коли до них доходиш. Текст при цьому видно завжди: рухаються лише прикраси */
 if (!reduce && "IntersectionObserver" in window) {
   document.documentElement.classList.add("io");
   const seenIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); seenIO.unobserve(e.target); } }), { threshold: .2 });
-  $$(".editions,.road").forEach(el => seenIO.observe(el));
+  $$(".editions,.road,.team").forEach(el => seenIO.observe(el));
 }
 /* старі посилання виду #/join */
 (() => { const m = { join:"apply", events:"events", about:"about", directions:"formats", mentorship:"formats", news:"events", home:"hero", embassy:"formats" }[location.hash.replace(/^#\/?/, "")]; if (m && location.hash !== "#" + m) location.replace("#" + m); })();
