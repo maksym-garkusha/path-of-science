@@ -856,26 +856,64 @@ body.evp-open{overflow:hidden}
 .io .road li::before{transform:scale(0);transition:transform .4s cubic-bezier(.2,1.5,.4,1);transition-delay:calc(var(--i)*180ms + 100ms)}
 .io .road.in::before,.io .road.in li::before{transform:none}
 
-/* команда: троє дверей поруч. Арка, золота лінія й підпис ті самі, що в засновника на першому екрані, а світло за кожним свого кольору, у тон його фото.
-   Засновник у списку перший, на екрані стоїть посередині й вищий. Іван дивиться праворуч, тож він ліворуч, обличчям до решти */
-#team{background:var(--night);color:#fff;--lamp:linear-gradient(180deg,rgba(7,13,34,0) 40%,rgba(7,13,34,.7))}
-.team{position:relative;isolation:isolate;list-style:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.17fr) minmax(0,1fr);column-gap:clamp(24px,5.2vw - 14px,60px);align-items:end}
-.team li:nth-child(1){order:2}.team li:nth-child(2){order:3}.team li:nth-child(3){order:1}
-.tm{position:relative;aspect-ratio:4/5}
-/* світло й лінія лежать під усіма фото разом, тож сяйво сусіда не лягає на обличчя */
-.tm::before{content:"";position:absolute;z-index:-2;inset:-40% -58%;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,color-mix(in srgb,var(--h) 72%,transparent),color-mix(in srgb,var(--h) 35%,transparent) 36%,color-mix(in srgb,var(--h) 11%,transparent) 66%,transparent)}
-.tm::after{content:"";position:absolute;z-index:-1;inset:-12px;border:1.5px solid var(--gold2);border-radius:50% 50% 32px 32px/calc(40% + 3px) calc(40% + 3px) 32px 32px;opacity:.6;-webkit-mask-image:linear-gradient(#000 26%,transparent 94%);mask-image:linear-gradient(#000 26%,transparent 94%);pointer-events:none}
-.tm picture{position:absolute;inset:0;display:block;overflow:hidden;border-radius:50% 50% 22px 22px/40% 40% 22px 22px;background:var(--night2);box-shadow:0 0 0 1px rgba(255,255,255,.18),0 0 60px 2px color-mix(in srgb,var(--h) 34%,transparent),0 40px 70px -36px rgba(0,0,0,.9)}
-.tm picture::after{content:"";position:absolute;inset:auto 0 0 0;height:42%;background:linear-gradient(180deg,rgba(9,16,38,0),rgba(9,16,38,.74) 58%,rgba(9,16,38,.95));pointer-events:none}
-.tm img{display:block;width:100%;height:100%;object-fit:cover}
-/* розмір імені рахується від ширини підпису (cqi), тож ім’я лишається в один рядок і в телефоні, і англійською */
-.tm figcaption{container-type:inline-size;position:absolute;inset:auto 0 0 0;z-index:1;display:flex;flex-direction:column;gap:4px;padding:0 clamp(14px,1.9vw,26px) clamp(16px,1.8vw,24px)}
-.tm figcaption span{font-size:14px;font-weight:600;color:var(--gold2)}
-.tm b{font-family:var(--fd);font-size:min(25px,10.2cqi);font-weight:600;line-height:1.15;letter-spacing:-.01em;color:#fff}
-/* світло розгоряється один раз, коли доходиш до розділу; самі фото й підписи видно завжди */
-.io .team:not(.in) .tm::before{opacity:0}
-.io .team.in .tm::before{animation:bloom 2s cubic-bezier(.16,.8,.24,1) backwards}
-.io .team.in li:nth-child(n+2) .tm::before{animation-delay:.25s}
+/* команда: зала нічної обсерваторії. Тло одне й порожнє, люди стоять у його арках: вирізані фото лежать рівно над прорізами, імена на камені під ними.
+   Усі місця у відсотках від картинки тла, тож зала більшає й меншає цілою. Засновник у списку перший, на екрані посередині й вищий */
+#team{background:var(--night);color:#fff;padding-top:clamp(52px,5vw,78px);padding-bottom:clamp(12px,1.6vw,26px)}
+#team .head{position:relative;z-index:1;max-width:none;margin:0;text-align:center}
+.hall{position:relative;isolation:isolate;overflow:clip;width:min(100%,1480px);aspect-ratio:878/593;margin:calc(min(100vw,1480px)*-.066) auto 0}
+/* шари знизу вгору: картинка тла, світло ламп, ліхтарик, темрява по краях, зорі, люди з іменами */
+.hall-bg{position:absolute;inset:0;z-index:-3}
+.hall-bg img{display:block;width:100%;height:100%}
+/* краї зали губляться в темряві розділу, тож картинка не має видимої межі */
+.hall::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,var(--night),rgba(14,26,58,0) 8%,rgba(14,26,58,0) 92%,var(--night)),linear-gradient(180deg,var(--night),rgba(14,26,58,0) 12%),linear-gradient(0deg,var(--night),rgba(14,26,58,0) 4%)}
+/* ліхтарик за курсором проявляє камінь */
+.hall::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;mix-blend-mode:overlay;background:radial-gradient(circle clamp(200px,22vw,340px) at var(--mx,50%) var(--my,50%),rgba(214,224,255,.62),rgba(214,224,255,0));transition:opacity .6s}
+.hall.lit::before{opacity:1}
+/* зоряний шлях над арками */
+.starway{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.starway.tall{display:none}
+.starway path{stroke-linecap:round;stroke-linejoin:round}
+.starway .ln{fill:none;stroke:var(--gold2);stroke-dasharray:1;stroke-width:1.1;opacity:.8}
+.starway .ln.g{stroke:var(--gold);stroke-width:7;opacity:.13}
+.starway .st{fill:#FFF1C6;transform-box:fill-box;transform-origin:center}
+.starway .gl{fill:url(#skyGlow)}
+.team{list-style:none}
+.team li{position:absolute;left:var(--l);top:var(--t);width:var(--w);height:var(--hh)}
+.team li:nth-child(1){--l:37.007%;--t:24.25%;--w:25.895%;--hh:50.145%;--r:38.23%;--on:.7s;--cl:-7.14%;--ct:109.79%;--cw:114.29%;--ch:24.11%}
+.team li:nth-child(2){--l:71.082%;--t:29.933%;--w:23.121%;--hh:46.121%;--r:37.11%;--on:1.25s;--cl:-7.14%;--ct:109.51%;--cw:114.29%;--ch:23.4%}
+.team li:nth-child(3){--l:5.752%;--t:30.101%;--w:23.121%;--hh:45.953%;--r:37.25%;--on:.15s;--cl:-7.14%;--ct:109.54%;--cw:114.29%;--ch:23.49%}
+/* світло лампи, що виходить з арки на стіну */
+.team li::before{content:"";position:absolute;z-index:-2;inset:-26% -46% -24%;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(closest-side,color-mix(in srgb,var(--h) 52%,transparent),color-mix(in srgb,var(--h) 26%,transparent) 52%,transparent);transition:opacity .5s}
+.tm{position:absolute;inset:0}
+.tm picture{position:absolute;inset:0;display:block;overflow:hidden;border-radius:50% 50% 0 0/var(--r) var(--r) 0 0}
+.tm img{position:absolute;left:50%;bottom:0;display:block;width:auto;height:100%;max-width:none;transform:translate3d(calc(-50% + var(--px,0)*var(--dx,.5vw)),0,0);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+/* у засновника фото обрізане впритул до рукава, тож зсув менший */
+.team li:nth-child(1){--dx:.16vw}
+.team li:nth-child(1) img{height:98.4%}
+/* край арки кидає тінь на людину, лампа вгорі лишає серпанок */
+.tm picture::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(74% 34% at 50% 0,color-mix(in srgb,var(--hl) 30%,transparent),transparent);box-shadow:inset 0 0 1.6vw .15vw rgba(5,9,24,.62),inset 0 -1.4vw 2.4vw -.9vw rgba(5,9,24,.8)}
+/* вимкнена лампа */
+.tm::before{content:"";position:absolute;z-index:1;inset:-1.6% -2.4% -.6%;border-radius:50% 50% 0 0/var(--r) var(--r) 0 0;background:#0A132C;opacity:0;pointer-events:none;transition:opacity .5s}
+.tm figcaption{container-type:inline-size;position:absolute;left:var(--cl);top:var(--ct);width:var(--cw);height:var(--ch);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(1px,.35vw,5px);text-align:center;text-shadow:0 -1px 0 rgba(3,7,20,.75),0 0 22px color-mix(in srgb,var(--h) 60%,transparent)}
+.tm figcaption span{font-size:clamp(12.5px,4.3cqi,16px);font-weight:600;line-height:1.3;color:var(--gold2)}
+/* розмір імені рахується від ширини таблички (cqi), тож ім’я лишається в один рядок і англійською */
+.tm b{font-family:var(--fd);font-size:min(31px,9.3cqi);font-weight:600;line-height:1.12;letter-spacing:-.01em;color:#fff}
+.tm b br{display:none}
+/* лампи загоряються по черзі, коли зоряний шлях доходить до кожної арки. Імена видно завжди */
+@keyframes skyDraw{from{stroke-dashoffset:1}}
+@keyframes lampOn{from{opacity:.95}}
+@keyframes twinkle{50%{opacity:.2}}
+.io .hall:not(.in) .starway{opacity:0}
+.io .hall.in .ln{animation:skyDraw 2.1s cubic-bezier(.4,.1,.5,1) backwards}
+.io .hall.in .ln.sm{animation-duration:.5s;animation-delay:calc(var(--i)*2s)}
+.io .hall.in :is(.st,.gl){animation:pPop .55s cubic-bezier(.2,1.4,.4,1) calc(var(--i)*2s) backwards}
+.io .team li:not(.in)::before{opacity:0}
+.io .team li:not(.in) .tm::before{opacity:.95}
+.io .team li.in::before{animation:pFade 1.8s ease-out var(--on) backwards}
+.io .team li.in .tm::before{animation:lampOn 1.5s cubic-bezier(.3,.1,.2,1) var(--on) backwards}
+.hall.live .gl.tw{animation:twinkle 3.8s ease-in-out calc(var(--i)*-23s) infinite}
+/* наведеш на арку, і світло лишається на ній */
+@media(hover:hover) and (pointer:fine){.team:has(li:hover) li:not(:hover) .tm::before{opacity:.42}.team:has(li:hover) li:not(:hover)::before{opacity:.3}}
 
 /* партнери-печатки */
 #partners{--lamp:radial-gradient(640px 350px at 100% 370px,rgba(18,149,124,.15),rgba(18,149,124,0)),radial-gradient(560px 320px at 0% calc(100% - 340px),rgba(118,84,224,.08),rgba(118,84,224,0))}
@@ -1068,8 +1106,6 @@ body.evp-open{overflow:hidden}
 }
 @media(max-width:960px){
   .head,.knor-grid,.about,.apply-grid,.faq{grid-template-columns:minmax(0,1fr)}
-  .tm::after{inset:-8px;border-radius:50% 50% 28px 28px/calc(40% + 3px) calc(40% + 3px) 28px 28px}
-  .tm picture::after{height:50%}
   .knor-grid>div:first-child,.faq-side{position:static}
   .hero-copy{grid-template-columns:minmax(0,.7fr) minmax(0,1fr);grid-template-areas:"photo head" "side side";column-gap:44px;row-gap:36px;padding-top:44px}
   .hero-head{align-self:center}
@@ -1166,17 +1202,24 @@ body.evp-open{overflow:hidden}
   .editions .roman{font-size:30px}
   .maya .mb{width:30px}
   .about .big{font-size:19px;line-height:1.45}
-  /* засновник угорі, співголови поруч під ним */
-  .team{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 20px}
-  .team li:nth-child(1){order:0;grid-column:1/-1;justify-self:center;width:min(64%,260px)}
-  .tm::after{inset:-6px;border-radius:50% 50% 20px 20px/calc(40% + 3px) calc(40% + 3px) 20px 20px}
-  .tm picture{border-radius:50% 50% 14px 14px/40% 40% 14px 14px}
-  .tm picture::after{height:52%;background:linear-gradient(180deg,rgba(9,16,38,0),rgba(9,16,38,.78) 54%,rgba(9,16,38,.96))}
-  .tm figcaption{gap:1px;padding:0 6px 12px;align-items:center;text-align:center;text-shadow:0 1px 10px rgba(9,16,38,.9)}
-  .tm figcaption span{font-size:13px;line-height:1.3}
-  .tm b{font-size:min(16px,10.2cqi);line-height:1.2}
-  .team li:nth-child(1) figcaption{padding-bottom:16px}
-  .team li:nth-child(1) b{font-size:min(20px,10.2cqi)}
+  /* у телефоні зала вища: засновник угорі, співголови поруч під ним */
+  #team{padding-block:44px 0}
+  .hall{width:min(100%,540px);aspect-ratio:564/1270;margin-top:calc(min(100vw,540px)*-.1)}
+  .hall::after{background:linear-gradient(180deg,var(--night),rgba(14,26,58,0) 6%),linear-gradient(0deg,var(--night),rgba(14,26,58,0) 5%)}
+  @media(min-width:541px){.hall::after{background:linear-gradient(90deg,var(--night),rgba(14,26,58,0) 7%,rgba(14,26,58,0) 93%,var(--night)),linear-gradient(180deg,var(--night),rgba(14,26,58,0) 6%),linear-gradient(0deg,var(--night),rgba(14,26,58,0) 5%)}}
+  .starway.wide{display:none}.starway.tall{display:block}
+  .starway .ln{stroke-width:1.5}.starway .ln.g{stroke-width:9}
+  .team li:nth-child(1){--l:23.686%;--t:12.298%;--w:52.982%;--hh:30.862%;--r:38.12%;--on:.2s;--cl:-7.13%;--ct:108.89%;--cw:113.72%;--ch:28.03%}
+  .team li:nth-child(2){--l:57.092%;--t:59.882%;--w:35.638%;--hh:21.929%;--r:36.09%;--on:.45s;--cl:-7.61%;--ct:109.69%;--cw:115.23%;--ch:41.29%}
+  .team li:nth-child(3){--l:7.535%;--t:59.882%;--w:35.638%;--hh:21.929%;--r:36.09%;--on:.15s;--cl:-7.61%;--ct:109.69%;--cw:115.23%;--ch:41.29%}
+  .tm picture::after{box-shadow:inset 0 0 12px 1px rgba(5,9,24,.6),inset 0 -12px 20px -8px rgba(5,9,24,.8)}
+  .tm figcaption{gap:3px}
+  .tm figcaption span{font-size:max(12px,8cqi)}
+  .tm b{font-size:12.2cqi;line-height:1.08}
+  .tm b br{display:inline}
+  .team li:nth-child(1) figcaption span{font-size:max(12.5px,6cqi)}
+  .team li:nth-child(1) b{font-size:9.5cqi;line-height:1.15}
+  .team li:nth-child(1) b br{display:none}
   .seals{grid-template-columns:minmax(0,1fr)}
   .seals li{padding:18px 0 20px;grid-template-columns:52px minmax(0,1fr);gap:0 14px}.seals .lg{width:52px;height:52px}
   /* на телефоні фото стоїть поруч із датою, а назва й опис ідуть на всю ширину */
@@ -1287,9 +1330,6 @@ body.evp-open{overflow:hidden}
   .fx b{font-size:30px}
   .fx-l{font-size:12.5px}
   .fx-p{padding:14px 11px 16px}
-  .team{column-gap:16px}
-  .tm figcaption{padding-inline:3px}
-  .tm figcaption span{font-size:12px}
   .hp-role{font-size:11px}
   .hero-photo b{font-size:14px}
   .hero-social{font-size:14px}
@@ -1476,6 +1516,15 @@ body.evp-open{overflow:hidden}
     <div class="head solo">
       <h2 data-en="Our team">Команда проєкту</h2>
     </div>
+  </div>
+  <div class="hall" id="hall">
+    <picture class="hall-bg">
+      <source media="(max-width:640px)" type="image/webp" srcset="img/team/hall-tall-800.webp 800w, img/team/hall-tall-1200.webp 1200w" sizes="min(100vw,540px)" width="564" height="1270">
+      <source media="(max-width:640px)" srcset="img/team/hall-tall-800.jpg" width="564" height="1270">
+      <source type="image/webp" srcset="img/team/hall-1280.webp 1280w, img/team/hall-1920.webp 1920w, img/team/hall-2560.webp 2560w" sizes="min(100vw,1480px)">
+      <img src="img/team/hall-1280.jpg" width="1280" height="865" alt="" loading="lazy" decoding="async">
+    </picture>
+    <div id="starway" aria-hidden="true"></div>
     <ul class="team" id="teamList"></ul>
   </div>
 </section>
@@ -1815,8 +1864,8 @@ const DATA = {
       en:{ b:"The fifth Knorozov conference", s:"More than 150 participants from Ukraine, Latin America and beyond." } }
   ],
 
-  /* Команда проєкту, перший засновник. img: фото 4:5 у img/team, файли <img>-400, -640 і -1000 у .jpg та .webp. hue: колір світла за аркою, у тон фото.
-     Розкладка на головній розрахована на трьох. */
+  /* Команда проєкту, перший засновник. img: людина без тла, 4:5, файли <img>-cut-480 і <img>-cut-800 у .webp, і звичайне фото <img>-640.jpg для браузерів без webp.
+     hue: колір лампи в арці, він намальований і на тлі, тож місця трьох закріплені. */
   team: [
     { hue:"red", img:"eduard-kuzmenko", name:"Едуард Кузьменко", role:"Засновник проєкту", alt:"Едуард Кузьменко біля студійного мікрофона",
       en:{ name:"Eduard Kuzmenko", role:"Project founder", alt:"Eduard Kuzmenko next to a studio microphone" } },
@@ -2299,8 +2348,29 @@ $("#road").innerHTML = DATA.road.map((r, i) => `<li style="--i:${i}"><time>${r.t
 
 /* команда */
 $("#teamList").innerHTML = DATA.team.map((p, i) => {
-  const set = ext => [400, 640, 1000].map(w => `img/team/${p.img}-${w}.${ext} ${w}w`).join(", "), sizes = i ? "(max-width:640px) 44vw, (max-width:1240px) 28vw, 334px" : "(max-width:640px) 58vw, (max-width:1240px) 33vw, 391px";
-  return `<li class="h-${p.hue}"><figure class="tm"><picture><source type="image/webp" srcset="${set("webp")}" sizes="${sizes}"><img src="img/team/${p.img}-640.jpg" srcset="${set("jpg")}" sizes="${sizes}" width="640" height="800" alt="${esc(L(p, "alt"))}" loading="lazy" decoding="async"></picture><figcaption><span>${esc(L(p, "role"))}</span> <b>${esc(L(p, "name"))}</b></figcaption></figure></li>`;
+  const sizes = i ? "(max-width:540px) 40vw, (max-width:640px) 216px, (max-width:1480px) 25vw, 368px" : "(max-width:540px) 56vw, (max-width:640px) 302px, (max-width:1480px) 28vw, 401px";
+  return `<li class="h-${p.hue}"><figure class="tm"><picture><source type="image/webp" srcset="img/team/${p.img}-cut-480.webp 480w, img/team/${p.img}-cut-800.webp 800w" sizes="${sizes}"><img src="img/team/${p.img}-640.jpg" width="640" height="800" alt="${esc(L(p, "alt"))}" loading="lazy" decoding="async"></picture><figcaption><span>${esc(L(p, "role"))}</span> <b>${esc(L(p, "name")).replace(" ", " <br>")}</b></figcaption></figure></li>`;
+}).join("");
+/* зоряний шлях: від арки до арки. Точка [x, y, розмір зорі] у координатах картинки тла; найбільші зорі стоять над людьми, лінії з двох точок це відгалуження */
+const SKY = {
+  wide: { box: "0 0 878 593", lines: [
+    [[18,204,1.2],[38,170,1.9],[70,152,1.2],[104,130,1.5],[152,119,2.7],[210,131,1.4],[250,160,1.2],[286,200,1.9],[322,158,1.3],[368,127,1.6],[438.6,107.5,3.1],[508,126,1.4],[556,160,1.7],[590,202,1.9],[630,166,1.2],[672,136,1.5],[725.6,118,2.7],[776,128,1.3],[818,150,1.9],[846,122,1.3],[866,96,1.1]],
+    [[38,170],[16,140,1.3]], [[286,200],[298,228,1.2]], [[818,150],[852,188,1.4]]] },
+  tall: { box: "0 0 564 1270", lines: [
+    [[283,109,3.8],[222,118,1.7],[164,141,2.1],[116,180,1.6],[80,236,2.4],[62,304,1.6],[78,370,2],[52,438,2.5],[66,508,1.6],[38,574,2.2],[58,642,1.7],[42,704,2.2],[92,739,1.5],[143,729.5,3.3],[196,741,1.5],[248,778,1.7],[283,816,2.3]],
+    [[283,109],[344,118,1.7],[402,142,2.1],[450,181,1.6],[484,232,2.3],[502,298,1.6],[486,368,1.8],[514,432,2.4],[500,502,1.6],[530,566,2.3],[508,636,1.7],[524,700,2.2],[474,739,1.5],[422.5,729.5,3.3],[370,741,1.5],[318,776,1.6],[283,816]]] }
+};
+$("#starway").innerHTML = `<svg width="0" height="0"><radialGradient id="skyGlow"><stop stop-color="#F9DC92" stop-opacity=".62"/><stop offset=".35" stop-color="#E2B44F" stop-opacity=".2"/><stop offset="1" stop-color="#E2B44F" stop-opacity="0"/></radialGradient></svg>` + Object.entries(SKY).map(([k, v]) => {
+  /* when: на якій частці шляху запалюється зоря; відгалуження чекає на свою */
+  const when = {}, stars = [], n = x => +x.toFixed(1);
+  const lines = v.lines.map(l => {
+    const small = l.length < 3, from = when[l[0].slice(0, 2)] || 0, d = "M" + l.map(p => p[0] + " " + p[1]).join("L");
+    l.forEach((p, j) => { if (p[2]) stars.push([...p, when[p.slice(0, 2)] = from + (small ? .1 : j / l.length)]); });
+    return ["ln g", "ln"].map(c => `<path class="${c}${small ? " sm" : ""}" style="--i:${from.toFixed(2)}" pathLength="1" d="${d}"/>`).join("");
+  });
+  /* чотирипроменева зоря: промінь a, талія c */
+  return `<svg class="starway ${k}" viewBox="${v.box}">` + lines.join("") + stars.map(([x, y, r, i]) => { const a = n(r * 3.1), c = n(r * .42), e = n(a - c), t = `style="--i:${i.toFixed(2)}"`;
+    return `<circle class="gl${r > 1.8 ? " tw" : ""}" ${t} cx="${x}" cy="${y}" r="${n(r * 7)}"/><path class="st" ${t} d="M${x} ${n(y - a)}q${c} ${e} ${a} ${a}q${-e} ${c} ${-a} ${a}q${-c} ${-e} ${-a} ${-a}q${e} ${-c} ${a} ${-a}z"/>`; }).join("") + `</svg>`;
 }).join("");
 
 /* печатки партнерів */
@@ -2350,12 +2420,22 @@ document.addEventListener("click", e => {
   if (a.dataset.filter) { evFilter = a.dataset.filter; evAll = false; evSay(drawEvents()); }
   if (a.dataset.mode) setMode(a.dataset.mode);
 });
-/* цифри мая, лінія «Хто ми» і світло за командою оживають, коли до них доходиш. Текст при цьому видно завжди: рухаються лише прикраси */
+/* цифри мая, лінія «Хто ми», лампи й зоряний шлях у залі команди оживають, коли до них доходиш. Текст при цьому видно завжди: рухаються лише прикраси */
 if (!reduce && "IntersectionObserver" in window) {
   document.documentElement.classList.add("io");
   const seenIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); seenIO.unobserve(e.target); } }), { threshold: .2 });
-  $$(".editions,.road,.team").forEach(el => seenIO.observe(el));
+  $$(".editions,.road,.hall,.team li").forEach(el => seenIO.observe(el));
+  /* зорі мерехтять, лише поки зала на екрані */
+  new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("live", e.isIntersecting))).observe($("#hall"));
 }
+/* у залі світло йде за курсором, а люди ледь зсуваються відносно арок: від цього з’являється глибина */
+if (!reduce && matchMedia("(hover:hover) and (pointer:fine)").matches) (() => {
+  const hall = $("#hall"); let ev, wait = 0;
+  const draw = () => { wait = 0; const b = hall.getBoundingClientRect(), x = (ev.clientX - b.left) / b.width, y = (ev.clientY - b.top) / b.height;
+    hall.style.setProperty("--mx", (x * 100).toFixed(1) + "%"); hall.style.setProperty("--my", (y * 100).toFixed(1) + "%"); hall.style.setProperty("--px", (x * 2 - 1).toFixed(3)); };
+  hall.addEventListener("pointermove", e => { ev = e; hall.classList.add("lit"); wait = wait || requestAnimationFrame(draw); });
+  hall.addEventListener("pointerleave", () => { hall.classList.remove("lit"); hall.style.setProperty("--px", 0); });
+})();
 /* старі посилання виду #/join */
 (() => { const m = { join:"apply", events:"events", about:"about", directions:"formats", mentorship:"formats", news:"events", home:"hero", embassy:"formats" }[location.hash.replace(/^#\/?/, "")]; if (m && location.hash !== "#" + m) location.replace("#" + m); })();
 /* посилання на розділ (і перемикач мови) відкриваються одразу на місці, без прокрутки через усю сторінку */
